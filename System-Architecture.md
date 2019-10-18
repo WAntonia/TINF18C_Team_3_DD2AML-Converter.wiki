@@ -1,0 +1,1 @@
+Aufbau des Systems, als Diagramm mit Verlinkung zu den einzelnen Modulen in Modulbeschreibungen
