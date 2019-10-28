@@ -28,6 +28,9 @@ The following functionalities shall be supported by the system
 # Non-Functional Requirements
 This section describes the non-functional requirements for the product. 
 
+4.x./NFx0/ Portable Program
+The  software  shall  exist  as  a  portable  program. This means, that there is no installation required.
+This can be achieved by packing the necessary files and the runable program in a ZIP file.
 # References
 
 # Glossary
