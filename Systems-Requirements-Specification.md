@@ -1,6 +1,3 @@
-als Tabelle darstellen 
-mit Verlinkung auf Kapitel
-
 **Table of Contents**
 - [Introduction](#introduction)
   * [Product Environment](#product-environment)
