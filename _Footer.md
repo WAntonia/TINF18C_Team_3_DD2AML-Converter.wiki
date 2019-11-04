@@ -1,1 +1,0 @@
-by Lara Mack - Team 3 (Nora Baitinger, Antonia Wermerskirch, Carl Beese, Lara Mack, Bastiane Storz)
