@@ -12,6 +12,22 @@
 The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD, CSP+, and ESI to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the three mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more user-friendly.
 
 ## Product Environment
+The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD, ESI and CSP+ are supported, whereby already an independent program exists only for the conversion of GSD files, which is extended now with the transformation rules mentioned above.
+
+An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, communication and more. It is written in XML format, like AML, which ensures a conversion.
+
+The ESI (EtherCAT Slave Information) file is also written in XML. It is used in networking hardware to specify information which is necessary for the use of the EtherCAT protocol.
+
+CSP+ (Control & Communication Profile) is used to describe components of the CC-Link Family or those which are compatible with them.
+
+When working with different device description files, it may be useful to normalize them to make it easier to continue working with them. In this case, the files could be converted to AML, an exchange format developed as an open standard. During conversion, all important data and information is read from the device description file and stored in AML.
+
+AutomationML (AML) is short for Automation MarkUp Language and is used to describe parts of automation plants as objects. These objects can consist of multiple other objects and be part of a larger assembly of objects. That way AML can be used to describe a single screw or an entire robot with the necessary level of detail. AML makes use of various standards to describe plant components. 
+1. CAEX (Computer Aided Engineering Exchange) to describe attributes of objects and their relations in a hierarchical structure. This is called a system topology. In this respect, CAEX forms the overarching integration framework of AutomationML. 
+2. COLLADA to describe the geometry and 3D models of a objects 
+3. COLLADA also integrates motion planning. It describes the connections and relations of moveable objects, which is called Kinematics 
+4. PLCopen XML describes the logic. Internal behavior and states if objects, action-sequences and I/O connections are implemented via this format.
+
 ![Product Enviroment](https://user-images.githubusercontent.com/56505951/68145196-90406680-ff35-11e9-97ac-e1d065d7f79e.png)
 
 
