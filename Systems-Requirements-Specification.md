@@ -35,6 +35,23 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 <img width="450" alt="UseCases_Library_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152369-cc7ac380-ff43-11e9-93df-6d248be79425.png">
 <img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
 
+### 1. <UC.001> File conversion command line
+|Related Business Process: | |
+|-|
+|Related Business Process: | |
+|Related Business Process: | |
+|Related Business Process: | |
+|Related Business Process: | |
+|Related Business Process: | |
+
+<img width="1000" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153102-42cbf580-ff45-11e9-9e21-9522f966505b.png">
+
+### 2. <UC.002> File conversion GUI
+<img width="1000" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68153118-48c1d680-ff45-11e9-877c-86f86a85a6ae.png">
+
+### 3. <UC.003> Library usage
+<img width="1000" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153128-4d868a80-ff45-11e9-9b79-c711109fcdac.png">
+
 
 # Product Requirements
 The following functionalities shall be supported by the system.
