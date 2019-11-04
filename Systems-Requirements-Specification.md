@@ -16,15 +16,15 @@ The software is mainly used by manufacturers and other companies who need to man
 
 An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, communication and more. It is written in XML format, like AML, which ensures a conversion.
 
-The ESI (EtherCAT Slave Information) file is also written in XML. It is used in networking hardware to specify information which is necessary for the use of the EtherCAT protocol.
+The ESI (EtherCAT Slave Information) file is also written in XML. It is used in networking hardware to specify the information which is necessary for the use of the EtherCAT protocol.
 
 CSP+ (Control & Communication Profile) is used to describe components of the CC-Link Family or those which are compatible with them.
 
-When working with different device description files, it may be useful to normalize them to make it easier to continue working with them. In this case, the files could be converted to AML, an exchange format developed as an open standard. During conversion, all important data and information is read from the device description file and stored in AML.
+When working with different device description files, it may be useful to normalize them to make it easier to continue working with them. In this case, the files could be converted to AML, an exchange format developed as an open standard. During conversion, all important data and information are read from the device description file and stored in AML.
 
 AutomationML (AML) is short for Automation MarkUp Language and is used to describe parts of automation plants as objects. These objects can consist of multiple other objects and be part of a larger assembly of objects. That way AML can be used to describe a single screw or an entire robot with the necessary level of detail. AML makes use of various standards to describe plant components. 
-1. CAEX (Computer Aided Engineering Exchange) to describe attributes of objects and their relations in a hierarchical structure. This is called a system topology. In this respect, CAEX forms the overarching integration framework of AutomationML. 
-2. COLLADA to describe the geometry and 3D models of a objects 
+1. CAEX (Computer-Aided Engineering Exchange) to describe attributes of objects and their relations in a hierarchical structure. This is called a system topology. In this respect, CAEX forms the overarching integration framework of AutomationML. 
+2. COLLADA to describe the geometry and 3D models of objects 
 3. COLLADA also integrates motion planning. It describes the connections and relations of moveable objects, which is called Kinematics 
 4. PLCopen XML describes the logic. Internal behavior and states if objects, action-sequences and I/O connections are implemented via this format.
 
@@ -36,21 +36,41 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 <img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
 
 ### 1. <UC.001> File conversion command line
-|Related Business Process: | |
-|-|
-|Related Business Process: | |
-|Related Business Process: | |
-|Related Business Process: | |
-|Related Business Process: | |
-|Related Business Process: | |
 
-<img width="1000" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153102-42cbf580-ff45-11e9-9e21-9522f966505b.png">
+|Related Business Process:|<BP.001>: File conversion|
+|--------------------------|-|
+|**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the command line.|
+|**System Boundary:**|Program itself is the system boundary.|
+|**Precondition:**| - The program must be installed on the device. <br> - “dd2aml” needs to be registered as an environment variable <br> - The DD file must be without errors.|
+|**Postcondition on success:**|The command line should not be closed before the conversion is finished.|
+|**Involved roles:**|User and Converter|
+|**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the com-mand line|
+
+<img width="5000" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153102-42cbf580-ff45-11e9-9e21-9522f966505b.png">
 
 ### 2. <UC.002> File conversion GUI
-<img width="1000" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68153118-48c1d680-ff45-11e9-877c-86f86a85a6ae.png">
+|Related Business Process:|<BP.001>: File conversion|
+|--------------------------|-|
+|**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the GUI.|
+|**System Boundary:**|Program itself is the system boundary.|
+|**Precondition:**|- The program must be installed on the device. <br> - The DD file must be without errors.|
+|**Postcondition on success:**|The program should not be closed before the conversion is finished.|
+|**Involved roles:**|User and Converter|
+|**Triggering Event:**|Program is started.|
+
+<img width="5000" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68153118-48c1d680-ff45-11e9-877c-86f86a85a6ae.png">
 
 ### 3. <UC.003> Library usage
-<img width="1000" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153128-4d868a80-ff45-11e9-9b79-c711109fcdac.png">
+|Related Business Process:|<BP.002>: Library implementation|
+|--------------------------|-|
+|**Use Cases Objective:**|Possibility for a developer to implement this project in their software.|
+|**System Boundary:**|Program itself is the system boundary.|
+|**Precondition:**|The library needs to have a clearly documented interface and must be downloadable from GitHub or via NuGet. It needs to be published under the AGPL-license.|
+|**Postcondition on success:**|The DD file was successfully converted into an AMLX package.|
+|**Involved roles:**|Developer and library|
+|**Triggering Event:**|Developer wants to implement a conversion function to his project.|
+
+<img width="5000" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153128-4d868a80-ff45-11e9-9b79-c711109fcdac.png">
 
 
 # Product Requirements
@@ -58,14 +78,14 @@ The following functionalities shall be supported by the system.
 
 ### 1. /LF10/ File import
 Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD, ESI or CSP+ file. 
-The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation the user is asked to import another file.  Otherwise it will continue with the “Input validation".
+The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file.  Otherwise, it will continue with the “Input validation".
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 
 ### 2. /LF20/ Input validation
-The „Input validation“ shall check if the import file is serializable. In case of a successful serialization the import file is considered valid and the file shall be checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise the file will be accepted.
+The „Input validation“ shall check if the import file is serializable. In case of a successful serialization, the import file is considered valid and the file shall be checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise, the file will be accepted.
 
 | Input field | Value Range |
 |------------|----------------|
@@ -91,14 +111,14 @@ The Compressor shall collect all files and resources and create the required AML
 | filename (optional)| filename of resulting AMLX package |
 
 ### 5. /LF50/ File conversion library
-The library shall provide an API for the file conversion. After acceptance the conversion shall be performed. The resulting AML file will be either returned as a string or stored with its dependencies in an AMLX package. For this, the library uses the “File import” and the “Conversion” component and eventually the “Compressor” to create the AMLX package. 
+The library shall provide an API for the file conversion. After acceptance, the conversion shall be performed. The resulting AML file will be either returned as a string or stored with its dependencies in an AMLX package. For this, the library uses the “File import” and the “Conversion” component and eventually the “Compressor” to create the AMLX package. 
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 
 ### 6. /LF60/ File conversion command line
-The user can start the conversion with the command line interface to interact with the program. The conversion will use the API of the library. The command line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
+The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
 <img width="582" alt="CLI DD2AML Converter" src="https://user-images.githubusercontent.com/50714940/68146434-41480080-ff38-11e9-9f08-63b075eb0e06.png">
 
@@ -114,13 +134,13 @@ This section describes the non-functional requirements for the product.
 
 4.x./NFx0/ System Environment
 
-The software requires Windows 7 or higher. It also requires  the  Framework  to  be  installed  in  Version  x or higher. 
+The software requires Windows 7 or higher. It also requires the Framework to be installed in Version x or higher. 
 The framework is automatically included in the required Windows version.
 
 4.x./NFx0/ Portable Program
 
-The  software  shall  exist  as  a  portable  program. This means, that there is no installation required.
-This can be achieved by packing the necessary files and the runable program in a ZIP file.
+The software shall exist as a portable program. This means, that there is no installation required.
+This can be achieved by packing the necessary files and the runnable program in a ZIP file.
 # References
 
 # Glossary
