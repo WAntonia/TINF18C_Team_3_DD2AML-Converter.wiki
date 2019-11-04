@@ -32,6 +32,8 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 
 
 ## Use Cases
+The software includes a library that can be integrated into other software, a command line interface and a graphical user interface, whereby the library and the command line interface are two independent programs.
+
 <img width="450" alt="UseCases_Library_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152369-cc7ac380-ff43-11e9-93df-6d248be79425.png">
 <img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
 
