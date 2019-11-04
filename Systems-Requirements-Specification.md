@@ -48,7 +48,7 @@ The user can start the conversion with the command line interface to interact wi
 
 ### 7. /LF70/ File conversion GUI
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
-
+<img width="384" alt="GUI DD2AML Converter" src="https://user-images.githubusercontent.com/50714940/68146128-9b949180-ff37-11e9-8bcb-93bb0ef1ba5b.png">
 
 # Product Data
 
