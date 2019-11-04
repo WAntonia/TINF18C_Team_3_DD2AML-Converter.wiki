@@ -36,7 +36,7 @@ The component shall check if it is one of the listed formats and recognize it as
 | filepath | absolute location of the import file |
 
 ### 2. /LF20/ Input validation
-The „Input validation“ shall check if the import file is serializable. In case of a successful serialization the import file is considered valid and the file shall e checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise the file will be accepted.
+The „Input validation“ shall check if the import file is serializable. In case of a successful serialization the import file is considered valid and the file shall be checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise the file will be accepted.
 
 | Input field | Value Range |
 |------------|----------------|
