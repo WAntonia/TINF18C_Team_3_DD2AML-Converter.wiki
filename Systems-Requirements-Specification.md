@@ -16,7 +16,9 @@ The goal of this project is to develop software that supports the conversion of 
 ## Use Cases
 
 # Product Requirements
-The following functionalities shall be supported by the system
+The following functionalities shall be supported by the system.
+
+1./LF10/ File import
 
 # Product Data
 
