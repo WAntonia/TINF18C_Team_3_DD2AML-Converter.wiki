@@ -46,7 +46,7 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the com-mand line|
 
-<img width="5000" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153102-42cbf580-ff45-11e9-9e21-9522f966505b.png">
+<img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155718-837a3d80-ff4a-11e9-98a9-b7d6e30547c7.png">
 
 ### 2. <UC.002> File conversion GUI
 |Related Business Process:|<BP.001>: File conversion|
@@ -58,7 +58,7 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Program is started.|
 
-<img width="5000" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68153118-48c1d680-ff45-11e9-877c-86f86a85a6ae.png">
+<img width="450" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68155737-8d9c3c00-ff4a-11e9-9836-8a2fddeeee01.png">
 
 ### 3. <UC.003> Library usage
 |Related Business Process:|<BP.002>: Library implementation|
@@ -70,8 +70,7 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 |**Involved roles:**|Developer and library|
 |**Triggering Event:**|Developer wants to implement a conversion function to his project.|
 
-<img width="5000" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/56505951/68153128-4d868a80-ff45-11e9-9b79-c711109fcdac.png">
-
+<img width="300" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155733-8bd27880-ff4a-11e9-989f-6386ac3673b8.png">
 
 # Product Requirements
 The following functionalities shall be supported by the system.
