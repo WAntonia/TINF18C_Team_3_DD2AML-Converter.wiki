@@ -1,10 +1,3 @@
-Test Tabelle
-
-| Erste Zeile | Zweite Spalte|
-|------------|----------------|
-|Test Inhalt| Test Inhalt|
-
-
 **Table of Contents**
 - [Introduction](#introduction)
   * [Product Environment](#product-environment)
