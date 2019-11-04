@@ -28,10 +28,13 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 3. COLLADA also integrates motion planning. It describes the connections and relations of moveable objects, which is called Kinematics 
 4. PLCopen XML describes the logic. Internal behavior and states if objects, action-sequences and I/O connections are implemented via this format.
 
-![Product Enviroment](https://user-images.githubusercontent.com/56505951/68145196-90406680-ff35-11e9-97ac-e1d065d7f79e.png)
+<img width="450" alt="Product Enviroment" src="https://user-images.githubusercontent.com/56505951/68145196-90406680-ff35-11e9-97ac-e1d065d7f79e.png">
 
 
 ## Use Cases
+<img width="450" alt="UseCases_Library_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152369-cc7ac380-ff43-11e9-93df-6d248be79425.png">
+<img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
+
 
 # Product Requirements
 The following functionalities shall be supported by the system.
