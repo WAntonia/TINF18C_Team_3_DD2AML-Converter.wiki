@@ -31,17 +31,42 @@ The following functionalities shall be supported by the system.
 Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD, ESI or CSP+ file. 
 The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation the user is asked to import another file.  Otherwise it will continue with the “Input validation".
 
+| Input field | Value Range |
+|------------|----------------|
+| filepath | absolute location of the import file |
+
 ### 2. /LF20/ Input validation
 The „Input validation“ shall check if the import file is serializable. In case of a successful serialization the import file is considered valid and the file shall e checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise the file will be accepted.
- 
+
+| Input field | Value Range |
+|------------|----------------|
+| filepath | absolute location of the import file |
+
 ### 3. /LF30/ Conversion
 The main feature is to convert IODD, ESI and CSP+ files into AML-files. Therefore, the Conversion shall check the certain features of each file format and convert them into the AML notation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “Compressor”.
+
+| Input field | Value Range |
+|------------|----------------|
+| filepath | absolute location of the import file |
+| filetype | the file is either IODD, ESI or CSP+ |
+| outputfilepath (optional) | location where the resulting AMLX package shall be stored |
+| filename (optional)| filename of resulting AMLX package |
 
 ### 4. /LF40/ Compressor
 The Compressor shall collect all files and resources and create the required AMLX package. The AMLX package will contain the generated AML file and all the corresponding files. The name and the output directory of the AMLX package are by default the same as those of the input file.
 
+| Input field | Value Range |
+|------------|----------------|
+| filepath | absolute location of the import file |
+| outputfilepath (optional) | location where the resulting AMLX package shall be stored |
+| filename (optional)| filename of resulting AMLX package |
+
 ### 5. /LF50/ File conversion library
 The library shall provide an API for the file conversion. After acceptance the conversion shall be performed. The resulting AML file will be either returned as a string or stored with its dependencies in an AMLX package. For this, the library uses the “File import” and the “Conversion” component and eventually the “Compressor” to create the AMLX package. 
+
+| Input field | Value Range |
+|------------|----------------|
+| filepath | absolute location of the import file |
 
 ### 6. /LF60/ File conversion command line
 The user can start the conversion with the command line interface to interact with the program. The conversion will use the API of the library. The command line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
