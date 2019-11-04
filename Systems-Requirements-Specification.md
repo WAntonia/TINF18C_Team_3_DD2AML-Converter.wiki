@@ -18,7 +18,7 @@ The goal of this project is to develop software that supports the conversion of 
 # Product Requirements
 The following functionalities shall be supported by the system.
 
-1./LF10/ File import
+### 1. /LF10/ File import
 
 # Product Data
 
