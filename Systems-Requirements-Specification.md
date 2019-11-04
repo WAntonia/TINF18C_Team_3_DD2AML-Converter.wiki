@@ -1,3 +1,10 @@
+Test Tabelle
+
+| Erste Zeile | Zweite Spalte|
+|------------|----------------|
+|Test Inhalt| Test Inhalt|
+
+
 **Table of Contents**
 - [Introduction](#introduction)
   * [Product Environment](#product-environment)
@@ -14,10 +21,6 @@ The goal of this project is to develop software that supports the conversion of 
 ## Product Environment
 ![Product Enviroment](https://user-images.githubusercontent.com/56505951/68145196-90406680-ff35-11e9-97ac-e1d065d7f79e.png)
 
-| Left-aligned | Center-aligned | Right-aligned |
-| :---         |     :---:      |          ---: |
-| git status   | git status     | git status    |
-| git diff     | git diff       | git diff      |
 
 ## Use Cases
 
