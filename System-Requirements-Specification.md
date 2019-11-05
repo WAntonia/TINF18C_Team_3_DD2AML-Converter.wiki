@@ -146,15 +146,15 @@ The system shall work with a valid IODD, ESI or CSP+ file.
 # Non-Functional Requirements
 This section describes the non-functional requirements for the product. 
 
-4.1. /NF10/ System Environment
+### 4.1. /NF10/ System Environment
 The software requires Windows 7 or higher. It also requires the Framework to be installed in Version x or higher. 
 The framework is automatically included in the required Windows version.
 
-4.2. /NF20/ Portable Program
+### 4.2. /NF20/ Portable Program
 The software shall exist as a portable program. This means, that there is no installation required.
 This can be achieved by packing the necessary files and the runnable program in a ZIP file.
 
-4.3. /NF30/ Installation wizard
+### 4.3. /NF30/ Installation wizard
 The software shall be installed using an installation wizard (File Conversion GUI).
 
 ### 4.4. /NF40/ License
