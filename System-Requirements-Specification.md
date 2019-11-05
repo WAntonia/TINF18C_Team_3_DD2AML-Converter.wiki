@@ -130,16 +130,13 @@ The second option for the user to interact with the program is the GUI tool. It 
 
 # Product Data
 
-3.1. /LD10/AML-DD
-
+### 3.1. /LD10/AML-DD
 The system shall create an AML root file with versioning header and a "SystemUnitClass" with the descriptions, identification and interface information of the Profinet Device, also an external Reference to the original file.
 
-3.2. /LD20/AMLX Package
-
+### 3.2. /LD20/AMLX Package
 The system shall store an AMLX file containing the AML root file, the original  file and the device picture file. 
 
-3.3. /LD30/File types
-
+### 3.3. /LD30/File types
 The system shall work with a valid IODD, ESI or CSP+ file.
 
 
