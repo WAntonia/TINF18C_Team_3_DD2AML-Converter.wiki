@@ -49,4 +49,6 @@ The software and the library should be portable. This means that the functionali
 
 ## 3.2  Architectural Model
 
+![IMG-20191105-WA0000](https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg)
+![IMG-20191105-WA0001](https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg)
 
