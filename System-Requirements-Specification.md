@@ -160,3 +160,6 @@ The software shall be published under the AGPL v3.0[6] license.
 # References
 
 # Glossary
+
+AML	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
+GUI	Graphical User Interface
