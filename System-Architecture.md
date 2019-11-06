@@ -78,10 +78,10 @@ This Module contains the logic for converting the input file to a AML file.
 |<MOD.001>|DD2AML.lib|
 |--------------------------|-|
 |**System requirements covered**|/LF10/, /LF20/, /LF30/, /LF40/|
-|**Service**|- Read and parse input file
-- Convert to AML file / AMLX package
-- Return the file/ package|
-|**Precondition:**| - The program must be installed on the device. <br> - “dd2aml” needs to be registered as an environment variable <br> - The DD file must be without errors.|
-|**Postcondition on success:**|The command line should not be closed before the conversion is finished.|
-|**Involved roles:**|User and Converter|
-|**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the com-mand line|
+|**Service**|- Read and parse input file <br> - Convert to AML file / AMLX package <br> - Return the file/ package|
+|**Interfaces**| - Function that has the input format, the path to the input file and the path for the output AMLX package <br> - Function that has the input format, the path to the input file and returns a AML file as a string
+|
+|**External Data**|- Input file <br> - Output file / package
+|
+|**Storage location**|Not yet available|
+|**Open Points**|-|
