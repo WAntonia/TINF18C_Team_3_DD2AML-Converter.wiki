@@ -130,31 +130,31 @@ The second option for the user to interact with the program is the GUI tool. It 
 
 # Product Data
 
-### 3.1. /LD10/AML-DD
+### 1. /LD10/AML-DD
 The system shall create an AML root file with versioning header and a "SystemUnitClass" with the descriptions, identification and interface information of the Profinet Device, also an external Reference to the original file.
 
-### 3.2. /LD20/AMLX Package
-The system shall store an AMLX file containing the AML root file, the original  file and the device picture file. 
+### 2. /LD20/AMLX Package
+The system shall store an AMLX file containing the AML root file, the original file and the device picture file. 
 
-### 3.3. /LD30/File types
+### 3. /LD30/File types
 The system shall work with a valid IODD, ESI or CSP+ file.
 
 
 # Non-Functional Requirements
 This section describes the non-functional requirements for the product. 
 
-### 4.1. /NF10/ System Environment
+### 1. /NF10/ System Environment
 The software requires Windows 7 or higher. It also requires the Framework to be installed in Version x or higher. 
 The framework is automatically included in the required Windows version.
 
-### 4.2. /NF20/ Portable Program
+### 2. /NF20/ Portable Program
 The software shall exist as a portable program. This means, that there is no installation required.
 This can be achieved by packing the necessary files and the runnable program in a ZIP file.
 
-### 4.3. /NF30/ Installation wizard
+### 3. /NF30/ Installation wizard
 The software shall be installed using an installation wizard (File Conversion GUI).
 
-### 4.4. /NF40/ License
+### 4. /NF40/ License
 The software shall be published under the AGPL v3.0[6] license. 
 
 # References
