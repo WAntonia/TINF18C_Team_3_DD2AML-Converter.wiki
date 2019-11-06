@@ -1,15 +1,41 @@
 **Table of Contents**
-- [1.Introduction](#1introduction)
-  * [1.1. Glossar](#11-glossar)
-- [2.System Overview](#2system-overview)
-  * [2.1. System Environment](#21-system-environment)
-  * [2.2. Software Environment](#22-software-environment)
-- [3.Architectural Concept](#3architectural-concept)
-  * [3.1 Quality Goals](#31quality-goals)
-  * [3.2 Architectural Model](#32architectural-model)
-- [4.Systemdesign](#4systemdesign)
-- [5.Subsystemspecification](#5subsystemspecification)
-  * [5.1.<MOD.001>:DD2AML.lib](#51-mod001-dd2amllib)
+- [1. Introduction](#1introduction)
+  * [1.1. Glossar](#11glossar)
+- [2. System Overview](#2system-overview)
+  * [2.1. System Environment](#21system-environment)
+  * [2.2. Software Environment](#22software-environment)
+- [3. Architectural Concept](#3architectural-concept)
+  * [3.1. Quality Goals](#31quality-goals)
+  * [3.2. Architectural Model](#32--architectural-model)
+- [4. Systemdesign](#4systemdesign)
+- [5. Subsystemspecification](#5subsystemspecification)
+  * [5.1. <MOD.001>:DD2AML.lib](#51mod001-dd2amllib)
+  * [5.2. <SUBMOD.001.002>: Converter logic](#52submod001002-converter-logic)
+  * [5.3. <MOD.002>: Compressor](#53mod002-compressor)
+  * [5.4. <MOD.003>: Command Line Tool](#54mod003-command-line-tool)
+  * [5.5. <MOD.004>: GUI Tool](#55mod004-gui-tool)
+  * [5.6. <MOD.005>: Logging](#56mod005-logging)
+- [6.	Technical Concepts](#6technical-concepts)
+  * [6.1. Persistence](#61persistence)
+  * [6.2. User Interface](#62user-interface)
+  * [6.3. Ergonomy](#63ergonomy)
+  * [6.4. Transaction Control](#64transaction-control)
+  * [6.5. Session Control](#65session-control)
+  * [6.6. Communication with other IT Systems](#66communication-with-other-it-systems)
+  * [6.7. Deployment](#67deployment)
+  * [6.8. Data Validation](#68data-validation)
+  * [6.9. Exception Handling](#69exception-handling)
+  * [6.10. Logging](#610-logging)
+  * [6.11. Configurability](#611-configurability)
+  * [6.12. Parallelisation](#612-parallelisation)
+  * [6.13. Internationalisation](#613-internationalisation)
+  * [6.14. Migration](#614-migration)
+  * [6.15. Testability](#615-testability)
+  * [6.16. Scalability](#616-scalability)
+  * [6.17. Availability](#617-availability)
+
+
+
 
 # 1.	Introduction
 
@@ -40,13 +66,13 @@ The system will be based on previous efforts by a team of students who created s
 
 The first part is the library where the conversion will take place. 
 It will have a module to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this module will throw an exception an terminate the process.
-The next module is responsible for the actual conversion. There will be specific conver-sion-rules for each of the three initial formats. There will be a function to create an AML-X package and one to create just the AML file. 
+The next module is responsible for the actual conversion. There will be specific conversion-rules for each of the three initial formats. There will be a function to create an AML-X package and one to create just the AML file. 
 Another module will contain the logic to collect all the dependencies of the AML file and save them all to a new directory. This directory will them have compressed into an AML-X package.
 There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
 
 The second part is the CLI. It will be one way to connect the user to the system.
 
-The third part is the GUI. It will ensure using the converter is accessible to user who are not familiar or comfortable with a CLI.
+The third part is the GUI. It will ensure using the converter is accessible to the user who are not familiar or comfortable with a CLI.
 
 
 ## 3.1.	Quality Goals
@@ -56,12 +82,12 @@ The following quality goals should be achieved by this architecture.
 By offering different tools for different operating scenarios, a high degree of user-friendliness is to be achieved for every type of user.
 
 ### 3.1.2.	Maintainability
-To divide the software into these smaller modules should help to make the software eas-ier to analyze, maintain and modify.
+To divide the software into these smaller modules should help to make the software easier to analyze, maintain and modify.
 
 ### 3.1.3.	Portability
 The software and the library should be portable. This means that the functionality to convert a DD file to AML/AMLX should be easy integrable by other software products.
 
-## 3.2  Architectural Model
+## 3.2.  Architectural Model
 
 <img width="600" alt="Architecture Model" src="https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg">
 
@@ -176,7 +202,7 @@ Not applicable.
 ## 6.10. Logging
 Not applicable. The logging will be specified by the logging module MOD.005.
 
-## 6.11.	Configurability
+## 6.11. Configurability
 Not applicable.
 
 ## 6.12. Parallelisation
@@ -189,7 +215,7 @@ Not applicable.
 Not applicable.
 
 ## 6.15. Testability
-Not applicable.
+The software will be tested with System Unit Tests.
 
 ## 6.16. Scalability
 Not applicable.
