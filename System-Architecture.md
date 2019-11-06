@@ -56,3 +56,18 @@ The system can be divided into two main parts. The execution layer, where the ac
 # 4.	Systemdesign
 ![IMG-20191105-WA0001](https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg)
 
+5.	Subsystemspecification
+5.1.	<MOD.001>: DD2AML.lib
+This Module contains the logic for converting the input file to a AML file.
+
+<MOD.001>	DD2AML.lib
+System requirements covered:	/LF10/, /LF20/, /LF30/, /LF40/
+Service:	•	Read and parse input file
+•	Convert to AML file / AMLX package
+•	Return the file/ package
+Interfaces:	•	Function that has the input format, the path to the input file and the path for the output AMLX package
+•	Function that has the input format, the path to the input file and returns a AML file as a string
+External Data:	•	Input file
+•	Output file / package
+Storage location:	Not yet available
+Open Points:	-
