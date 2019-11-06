@@ -95,7 +95,7 @@ The system can be divided into two main parts. The execution layer, where the ac
 
 # 4.	Systemdesign
 
-<img width="600" alt="System Design" src="https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg">
+<img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg">
 
 # 5.	Subsystemspecification
 ## 5.1.	<MOD.001>: DD2AML.lib
