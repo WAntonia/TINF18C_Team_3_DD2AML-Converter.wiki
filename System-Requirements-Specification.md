@@ -155,7 +155,7 @@ This can be achieved by packing the necessary files and the runnable program in 
 The software shall be installed using an installation wizard (File Conversion GUI).
 
 ### 4. /NF40/ License
-The software shall be published under the AGPL v3.0[6] license. 
+The software shall be published under the AGPL v3.0 license.[1]
 
 # References
 
