@@ -160,7 +160,10 @@ The software shall be published under the AGPL v3.0[6] license.
 # References
 
 # Glossary
+**AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
-**AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.<br>
+**.NET**	The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
+
+**CLI**	The Command Line Interface from Microsoft Windows.
 
 **GUI**	Graphical User Interface
