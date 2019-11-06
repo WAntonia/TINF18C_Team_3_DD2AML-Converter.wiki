@@ -22,7 +22,8 @@ There will be two ways to use the converter. Both require that the supplied file
 The system requires the .NET framework version 4.7 and up in order to run. That frame-work only works on Windows 7 or later. The library can be implemented into any kind of software that utilises the .NET framework 4.7 or later. 
 
 # 3.	Architectural Concept
-The system will be based on previous efforts by a team of students who created some-thing very similar, namely a converter for GSDML files. It can be divided into three mod-ules. 
+
+The system will be based on previous efforts by a team of students who created some-thing very similar, namely a converter for GSDML files. It can be divided into three modules. 
 
 The first part is the library where the conversion will take place. 
 It will have a module to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this module will throw an exception an terminate the process.
@@ -49,12 +50,13 @@ The software and the library should be portable. This means that the functionali
 
 ## 3.2  Architectural Model
 
-![IMG-20191105-WA0000](https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg)
+<img width=„600“ alt=„Architecture Model“ src=„https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg“>
 
 The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer ac-cessible
 
 # 4.	Systemdesign
-![IMG-20191105-WA0001](https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg)
+
+<img width=„600“ alt=„System Design“ src=„https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg“>
 
 # 5.	Subsystemspecification
 ## 5.1.	<MOD.001>: DD2AML.lib
