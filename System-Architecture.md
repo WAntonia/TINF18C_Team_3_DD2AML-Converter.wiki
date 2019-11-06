@@ -75,7 +75,7 @@ The system can be divided into two main parts. The execution layer, where the ac
 ## 5.1.	<MOD.001>: DD2AML.lib
 This Module contains the logic for converting the input file to a AML file.
 
-|Related Business Process:|<BP.001>: File conversion|
+|<MOD.001>|DD2AML.lib|
 |--------------------------|-|
 |**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the command line.|
 |**System Boundary:**|Program itself is the system boundary.|
