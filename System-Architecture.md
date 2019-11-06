@@ -200,7 +200,7 @@ Before a conversion can take place the input file needs to be validated to ensur
 Not applicable.
 
 ## 6.10. Logging
-Not applicable. The logging will be specified by the logging module MOD.005.
+The logging will be specified by the logging module MOD.005.
 
 ## 6.11. Configurability
 Not applicable.
