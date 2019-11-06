@@ -47,6 +47,6 @@ To divide the software into these smaller modules should help to make the softwa
 ### 3.1.3.	Portability
 The software and the library should be portable. This means that the functionality to convert a DD file to AML/AMLX should be easy integrable by other software products.
 
-
+## 3.2  Architectural Model
 
 
