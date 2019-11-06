@@ -21,5 +21,32 @@ There will be two ways to use the converter. Both require that the supplied file
 ## 2.2.	Software Environment
 The system requires the .NET framework version 4.7 and up in order to run. That frame-work only works on Windows 7 or later. The library can be implemented into any kind of software that utilises the .NET framework 4.7 or later. 
 
+# 3.	Architectural Concept
+The system will be based on previous efforts by a team of students who created some-thing very similar, namely a converter for GSDML files. It can be divided into three mod-ules. 
+
+The first part is the library where the conversion will take place. 
+It will have a module to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this module will throw an exception an terminate the process.
+The next module is responsible for the actual conversion. There will be specific conver-sion-rules for each of the three initial formats. There will be a function to create an AML-X package and one to create just the AML file. 
+Another module will contain the logic to collect all the dependencies of the AML file and save them all to a new directory. This directory will them have compressed into an AML-X package.
+There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
+
+The second part is the CLI. It will be one way to connect the user to the system.
+
+The third part is the GUI. It will ensure using the converter is accessible to user who are not familiar or comfortable with a CLI.
+
+
+## 3.1.	Quality Goals
+The following quality goals should be achieved by this architecture.
+
+### 3.1.1.	Usability
+By offering different tools for different operating scenarios, a high degree of user-friendliness is to be achieved for every type of user.
+
+### 3.1.2.	Maintainability
+To divide the software into these smaller modules should help to make the software eas-ier to analyze, maintain and modify.
+
+### 3.1.3.	Portability
+The software and the library should be portable. This means that the functionality to convert a DD file to AML/AMLX should be easy integrable by other software products.
+
+
 
 
