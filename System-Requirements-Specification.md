@@ -158,7 +158,7 @@ The software shall be installed using an installation wizard (File Conversion GU
 The software shall be published under the AGPL v3.0 license.[1]
 
 # References
-
+[1] [Free Software Foundation: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007. retrieved 05.11.2019](https://www.gnu.org/licenses/agpl-3.0.de.html)
 # Glossary
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
