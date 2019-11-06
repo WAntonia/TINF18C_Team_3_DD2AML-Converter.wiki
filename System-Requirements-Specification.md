@@ -6,7 +6,7 @@
 - [Product Data](#product-data)
 - [Non-Functional Requirements](#non-functional-requirements)
 - [References](#references)
-- [Glossary](#glossary)
+- [Glossar](#glossar)
 
 # Introduction
 The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD, CSP+, and ESI to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the three mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more user-friendly.
@@ -159,7 +159,7 @@ The software shall be published under the AGPL v3.0 license.[1]
 
 # References
 [1] [Free Software Foundation: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007. retrieved 05.11.2019](https://www.gnu.org/licenses/agpl-3.0.de.html)
-# Glossary
+# Glossar
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
 **GUI**	Graphical User Interface
