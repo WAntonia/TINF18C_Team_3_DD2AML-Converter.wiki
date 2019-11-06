@@ -1,15 +1,15 @@
 **Table of Contents**
-- [1.    Introduction](#1----introduction)
+- [1.Introduction](#1introduction)
   * [1.1. Glossar](#11-glossar)
-- [2.    System Overview](#2----system-overview)
+- [2.System Overview](#2system-overview)
   * [2.1. System Environment](#21-system-environment)
   * [2.2. Software Environment](#22-software-environment)
-- [3.    Architectural Concept](#3----architectural-concept)
-  * [3.1. Quality Goals](#31-quality-goals)
-  * [3.2  Architectural Model](#32--architectural-model)
-- [4.    Systemdesign](#4----systemdesign)
-- [5.    Subsystemspecification](#5----subsystemspecification)
-  * [5.1. <MOD.001>: DD2AML.lib](#51--mod001---dd2amllib)
+- [3.Architectural Concept](#3architectural-concept)
+  * [3.1 Quality Goals](#31quality-goals)
+  * [3.2 Architectural Model](#32architectural-model)
+- [4.Systemdesign](#4systemdesign)
+- [5.Subsystemspecification](#5subsystemspecification)
+  * [5.1.<MOD.001>:DD2AML.lib](#51-mod001-dd2amllib)
 
 # 1.	Introduction
 
@@ -65,7 +65,7 @@ The software and the library should be portable. This means that the functionali
 
 <img width="600" alt="Architecture Model" src="https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg">
 
-The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer ac-cessible
+The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible
 
 # 4.	Systemdesign
 
@@ -110,7 +110,7 @@ This Module collects al the dependencies and builds an AMLX package from the AML
 |**Open Points**|-|
 
 ## 5.4.	<MOD.003>: Command Line Tool
-This module is about the command line tool. It specifies and implements the exact input and output for the command line interface.
+This module is about the command-line tool. It specifies and implements the exact input and output for the command-line interface.
 
 |<MOD.003>|Command Line Tool|
 |--------------------------|-|
