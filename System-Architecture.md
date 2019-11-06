@@ -144,38 +144,55 @@ This module is all about the graphical tool. It specifies and implements the gra
 |**Storage location**|Not yet available|
 |**Open Points**|-|
 
-#6.	Technical Concepts
-##6.1.	Persistence
+# 6.	Technical Concepts
+
+## 6.1.	Persistence
 Not applicable, because data persistence is not relevant for this kind of project.
-##6.2.	User Interface
+
+## 6.2.	User Interface
  The user interface will be specified in the module specification for MOD.004.
-##6.3.	Ergonomy
+
+## 6.3.	Ergonomy
 Not applicable.
-##6.4.	Transaction Control
+
+## 6.4.	Transaction Control
 Not applicable.
-##6.5.	Session Control
+
+## 6.5.	Session Control
 Not applicable.
-##6.6.	Communication with other IT-Systems
+
+## 6.6.	Communication with other IT-Systems
 Not applicable.
-##6.7.	Deployment
+
+## 6.7.	Deployment
 The CLI tool and GUI tool will be deployed with an installation package (*.msi). The library will be separately available as a NuGet package.
-##6.8.	Data Validation
-Before a conversion can take place the input file needs to be validated to ensure a con-version is possible.
-##6.9.	Exception Handling
+
+## 6.8.	Data Validation
+Before a conversion can take place the input file needs to be validated to ensure a conversion is possible.
+
+## 6.9.	Exception Handling
 Not applicable.
-##6.10.	Logging
+
+## 6.10. Logging
 Not applicable. The logging will be specified by the logging module MOD.005.
-##6.11.	Configurability
+
+## 6.11.	Configurability
 Not applicable.
-##6.12.	Parallelisation
+
+## 6.12. Parallelisation
 Not applicable.
-##6.13.	Internationalisation
+
+## 6.13. Internationalisation
 Not applicable.
-##6.14.	Migration
+
+## 6.14. Migration
 Not applicable.
-##6.15.	Testability
+
+## 6.15. Testability
 Not applicable.
-##6.16.	Scalability
+
+## 6.16. Scalability
 Not applicable.
-##6.17.	Availability
+
+## 6.17. Availability
 Not applicable.
