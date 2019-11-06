@@ -50,13 +50,13 @@ The software and the library should be portable. This means that the functionali
 
 ## 3.2  Architectural Model
 
-<img width="600" alt="Architecture Model“ src=„https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg“>
+<img width="600" alt="Architecture Model" src=" src="https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg">
 
 The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer ac-cessible
 
 # 4.	Systemdesign
 
-<img width="600" alt="System Design“ src=„https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg“>
+<img width="600" alt="System Design" src="https://user-images.githubusercontent.com/56505951/68291311-dc9cbb00-0089-11ea-83cd-cc1cd7ad7747.jpg">
 
 # 5.	Subsystemspecification
 ## 5.1.	<MOD.001>: DD2AML.lib
