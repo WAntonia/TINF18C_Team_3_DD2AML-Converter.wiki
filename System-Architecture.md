@@ -83,3 +83,99 @@ This Module contains the logic for converting the input file to a AML file.
 |**External Data**|- Input file <br> - Output file / package|
 |**Storage location**|Not yet available|
 |**Open Points**|-|
+
+## 5.2.	<SUBMOD.001.002>: Converter logic
+This module performs the conversion. It takes the information from one of the format-classes and builds the AML accordingly.
+
+|<SUBMOD.001.002>|Converter logic|
+|--------------------------|-|
+|**System requirements covered**|/LF30/|
+|**Service**|- Convert to AML file <br> - Return AML file|
+|**Interfaces**| - IODDClass <br> - ESIClass <br> - CSP+Class <br> - Output AML file structure|
+|**External Data**|- Input data from format-class <br> - Output AML file structure|
+|**Storage location**|Not yet available|
+|**Open Points**|-|
+
+
+## 5.3.	<MOD.002>: Compressor
+This Module collects al the dependencies and builds an AMLX package from the AML file and all additional referenced resources.
+
+|<MOD.002>|Compressor|
+|--------------------------|-|
+|**System requirements covered**|/LF40/|
+|**Service**|- Collect all referenced resources <br> - Compress the collected data into AMLX package|
+|**Interfaces**| - File references in AML of input file|
+|**External Data**|- AML file <br> - Input file <br> - AMLX package|
+|**Storage location**|Not yet available|
+|**Open Points**|-|
+
+## 5.4.	<MOD.003>: Command Line Tool
+This module is about the command line tool. It specifies and implements the exact input and output for the command line interface.
+
+|<MOD.003>|Command Line Tool|
+|--------------------------|-|
+|**System requirements covered**|/LF80/|
+|**Service**|- Handle user input <br> - Display information to the user <br> - Handle all kinds of upcoming exceptions (Corrupted DD file, failed conversion, failed compression, ...)|
+|**Interfaces**| - User input (Parameters, DD file path, AMLX output path, ...) <br> - Command line interface (Tool, provided by Windows)|
+|**External Data**|- Converter library|
+|**Storage location**|Not yet available|
+|**Open Points**|-|
+
+## 5.5.	<MOD.004>: GUI Tool
+This module is all about the graphical tool. It specifies and implements the graphical user interface and manages all possible in- and outputs.
+
+|<MOD.004>|GUI Tool|
+|--------------------------|-|
+|**System requirements covered**|/LF90/|
+|**Service**|- Handle user input <br> - Handle all possible outputs, including any kind of occuring exceptions <br> - Display a graphical user interface to the user|
+|**Interfaces**| - User input (DD file path, AMLX output path, trigger to start conversion) <br> - Self-defined graphical interface|
+|**External Data**|- Converter library|
+|**Storage location**|Not yet available|
+|**Open Points**|-|
+
+## 5.6.	<MOD.005>: Logging
+
+|<MOD.005>|Logging|
+|--------------------------|-|
+|**System requirements covered**|-|
+|**Service**|- Specifying an interface for a logger that can be used within the Converter library  <br> - Implementing a logger based on the interface for the command line tool  <br> - Implementing a logger based on the interface for the GUI tool|
+|**Interfaces**| - CLI <br> - GUI|
+|**External Data**|- Log file|
+|**Storage location**|Not yet available|
+|**Open Points**|-|
+
+#6.	Technical Concepts
+##6.1.	Persistence
+Not applicable, because data persistence is not relevant for this kind of project.
+##6.2.	User Interface
+ The user interface will be specified in the module specification for MOD.004.
+##6.3.	Ergonomy
+Not applicable.
+##6.4.	Transaction Control
+Not applicable.
+##6.5.	Session Control
+Not applicable.
+##6.6.	Communication with other IT-Systems
+Not applicable.
+##6.7.	Deployment
+The CLI tool and GUI tool will be deployed with an installation package (*.msi). The library will be separately available as a NuGet package.
+##6.8.	Data Validation
+Before a conversion can take place the input file needs to be validated to ensure a con-version is possible.
+##6.9.	Exception Handling
+Not applicable.
+##6.10.	Logging
+Not applicable. The logging will be specified by the logging module MOD.005.
+##6.11.	Configurability
+Not applicable.
+##6.12.	Parallelisation
+Not applicable.
+##6.13.	Internationalisation
+Not applicable.
+##6.14.	Migration
+Not applicable.
+##6.15.	Testability
+Not applicable.
+##6.16.	Scalability
+Not applicable.
+##6.17.	Availability
+Not applicable.
