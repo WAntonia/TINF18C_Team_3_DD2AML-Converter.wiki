@@ -1,17 +1,17 @@
 **Table of Contents**
-- [Introduction](#introduction)
-  * [Product Environment](#product-environment)
-  * [Use Cases](#use-cases)
-- [Product Requirements](#product-requirements)
-- [Product Data](#product-data)
-- [Non-Functional Requirements](#non-functional-requirements)
-- [References](#references)
-- [Glossar](#glossar)
+- [1. Introduction](#1-introduction)
+  * [1.1. Product Environment](#11-product-environment)
+  * [1.2. Use Cases](#12-use-cases)
+- [2. Product Requirements](#2-product-requirements)
+- [3. Product Data](#3-product-data)
+- [4. Non-Functional Requirements](#4-non-functional-requirements)
+- [5. References](#5-references)
+- [6. Glossar](#6-glossar)
 
-# Introduction
+# 1. Introduction
 The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD, CSP+, and ESI to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the three mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more user-friendly.
 
-## Product Environment
+## 1.1. Product Environment
 The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD, ESI and CSP+ are supported, whereby an independent program only for the conversion of GSD files already exists, which is now extended by the transformation rules mentioned above.
 
 An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, communication and more. It is written in XML format, like AML, which ensures a conversion.
@@ -31,13 +31,13 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 <img width="600" alt="Product Enviroment" src="https://user-images.githubusercontent.com/56505951/68145196-90406680-ff35-11e9-97ac-e1d065d7f79e.png">
 
 
-## Use Cases
+## 1.2. Use Cases
 The software includes a library that can be integrated into other software, a command line interface and a graphical user interface, whereby the library and the command line interface are two independent programs.
 
 <img width="450" alt="UseCases_Library_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152369-cc7ac380-ff43-11e9-93df-6d248be79425.png">
 <img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
 
-### 1. <UC.001> File conversion command line
+### 1.2.1. <UC.001> File conversion command line
 
 |Related Business Process:|<BP.001>: File conversion|
 |--------------------------|-|
@@ -50,7 +50,7 @@ The software includes a library that can be integrated into other software, a co
 
 <img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155718-837a3d80-ff4a-11e9-98a9-b7d6e30547c7.png">
 
-### 2. <UC.002> File conversion GUI
+### 1.2.2. <UC.002> File conversion GUI
 |Related Business Process:|<BP.001>: File conversion|
 |--------------------------|-|
 |**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the GUI.|
@@ -62,7 +62,7 @@ The software includes a library that can be integrated into other software, a co
 
 <img width="450" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68155737-8d9c3c00-ff4a-11e9-9836-8a2fddeeee01.png">
 
-### 3. <UC.003> Library usage
+### 1.2.3. <UC.003> Library usage
 |Related Business Process:|<BP.002>: Library implementation|
 |--------------------------|-|
 |**Use Cases Objective:**|Possibility for a developer to implement this project in their software.|
@@ -74,10 +74,10 @@ The software includes a library that can be integrated into other software, a co
 
 <img width="300" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155733-8bd27880-ff4a-11e9-989f-6386ac3673b8.png">
 
-# Product Requirements
+# 2. Product Requirements
 The following functionalities shall be supported by the system.
 
-### 1. /LF10/ File import
+### 2.1. /LF10/ File import
 Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD, ESI or CSP+ file. 
 The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file.  Otherwise, it will continue with the “Input validation".
 
@@ -85,14 +85,14 @@ The component shall check if it is one of the listed formats and recognize it as
 |------------|----------------|
 | filepath | absolute location of the import file |
 
-### 2. /LF20/ Input validation
+### 2.2. /LF20/ Input validation
 The „Input validation“ shall check if the import file is serializable. In case of a successful serialization, the import file is considered valid and the file shall be checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise, the file will be accepted.
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 
-### 3. /LF30/ Conversion
+### 2.3. /LF30/ Conversion
 The main feature is to convert IODD, ESI and CSP+ files into AML-files. Therefore, the Conversion shall check the certain features of each file format and convert them into the AML notation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “Compressor”.
 
 | Input field | Value Range |
@@ -102,7 +102,7 @@ The main feature is to convert IODD, ESI and CSP+ files into AML-files. Therefor
 | outputfilepath (optional) | location where the resulting AMLX package shall be stored |
 | filename (optional)| filename of resulting AMLX package |
 
-### 4. /LF40/ Compressor
+### 2.4. /LF40/ Compressor
 The Compressor shall collect all files and resources and create the required AMLX package. The AMLX package will contain the generated AML file and all the corresponding files. The name and the output directory of the AMLX package are by default the same as those of the input file.
 
 | Input field | Value Range |
@@ -111,55 +111,55 @@ The Compressor shall collect all files and resources and create the required AML
 | outputfilepath (optional) | location where the resulting AMLX package shall be stored |
 | filename (optional)| filename of resulting AMLX package |
 
-### 5. /LF50/ File conversion library
+### 2.5. /LF50/ File conversion library
 The library shall provide an API for the file conversion. After acceptance, the conversion shall be performed. The resulting AML file will be either returned as a string or stored with its dependencies in an AMLX package. For this, the library uses the “File import” and the “Conversion” component and eventually the “Compressor” to create the AMLX package. 
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 
-### 6. /LF60/ File conversion command line
+### 2.6. /LF60/ File conversion command line
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
 ![CLI DD2AML Converter](https://user-images.githubusercontent.com/50714940/68156522-4ca52700-ff4c-11e9-8fe2-7eac7e5b38b0.png)
 
-### 7. /LF70/ File conversion GUI
+### 2.7. /LF70/ File conversion GUI
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
 
 ![DD2AML Converter](https://user-images.githubusercontent.com/50714940/68156641-837b3d00-ff4c-11e9-8614-7c679f24a7b4.png)
 
-# Product Data
+# 3. Product Data
 
-### 1. /LD10/AML-DD
+### 3.1. /LD10/AML-DD
 The system shall create an AML root file with versioning header and a "SystemUnitClass" with the descriptions, identification and interface information of the Profinet Device, also an external Reference to the original file.
 
-### 2. /LD20/AMLX Package
+### 3.2. /LD20/AMLX Package
 The system shall store an AMLX file containing the AML root file, the original file and the device picture file. 
 
-### 3. /LD30/File types
+### 3.3. /LD30/File types
 The system shall work with a valid IODD, ESI or CSP+ file.
 
 
-# Non-Functional Requirements
+# 4. Non-Functional Requirements
 This section describes the non-functional requirements for the product. 
 
-### 1. /NF10/ System Environment
+### 4.1. /NF10/ System Environment
 The software requires Windows 7 or higher. It also requires the Framework to be installed in Version x or higher. 
 The framework is automatically included in the required Windows version.
 
-### 2. /NF20/ Portable Program
+### 4.2. /NF20/ Portable Program
 The software shall exist as a portable program. This means, that there is no installation required.
 This can be achieved by packing the necessary files and the runnable program in a ZIP file.
 
-### 3. /NF30/ Installation wizard
+### 4.3. /NF30/ Installation wizard
 The software shall be installed using an installation wizard (File Conversion GUI).
 
-### 4. /NF40/ License
+### 4.4. /NF40/ License
 The software shall be published under the AGPL v3.0 license.[1]
 
-# References
+# 5. References
 [1] [Free Software Foundation: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007. retrieved 05.11.2019](https://www.gnu.org/licenses/agpl-3.0.de.html)
-# Glossar
+# 6. Glossar
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
 **GUI**	Graphical User Interface
