@@ -13,7 +13,7 @@
 - [3. Product Data](#3-product-data)
   * [3.1. /LD10/AML-DD](#31-ld10aml-dd)
   * [3.2. /LD20/AMLX Package](#32-ld20amlx-package)
-  * [3.3. /LD30/File types](#33-ld30-file-types)
+  * [3.3. /LD30/File types](#33-ld30file-types)
 - [4. Non-Functional Requirements](#4-non-functional-requirements)
   * [4.1. /NF10/ System Environment](#41-nf10-system-environment)
   * [4.2. /NF20/ Portable Program](#42-nf20-portable-program)
