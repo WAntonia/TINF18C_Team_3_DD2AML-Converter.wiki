@@ -29,7 +29,7 @@ The goal of this project is to develop software that supports the conversion of 
 The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD and CSP+ are supported, whereby an independent program only for the conversion of GSD files al-ready exists, which is now extended by the transformation rules mentioned above.
 
 An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, commu-nication and more. It is written in XML format, like AML, which ensures a conversion.
-CSP+ (Control & Communication Profile) is used to describe components of the CC-Link Fam-ily or those which are compatible with them.
+CSP+ (Control & Communication Profile) is used to describe components of the CC-Link Family or those which are compatible with them.
 
 When working with different device description files, it may be useful to normalize them to make it easier to continue working with them. In this case, the files could be converted to AML, an exchange format developed as an open standard. During conversion, all important data and information are read from the device description file and stored in AML.
 AutomationML (AML) is short for Automation MarkUp Language and is used to describe parts of automation plants as objects. These objects can consist of multiple other objects and be part of a larger assembly of objects. That way AML can be used to describe a single screw or an entire robot with the necessary level of detail. AML makes use of various stand-ards to describe plant components.
@@ -56,7 +56,7 @@ The software includes a library that can be integrated into other software, a co
 |**Precondition:**| - The program must be installed on the device. <br> - “dd2aml” needs to be registered as an environment variable <br> - The DD file must be without errors.|
 |**Postcondition on success:**|The command line should not be closed before the conversion is finished.|
 |**Involved roles:**|User and Converter|
-|**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the com-mand line|
+|**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the command line|
 
 <img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155718-837a3d80-ff4a-11e9-98a9-b7d6e30547c7.png">
 
@@ -77,7 +77,7 @@ The software includes a library that can be integrated into other software, a co
 |--------------------------|-|
 |**Use Cases Objective:**|Possibility for a developer to implement this project in their software.|
 |**System Boundary:**|Program itself is the system boundary.|
-|**Precondition:**|The library needs to have a clearly documented interface and must be downloadable from GitHub or via NuGet. It needs to be published under the AGPL-license.|
+|**Precondition:**|The library needs to have a clearly documented interface and must be downloadable from GitHub.It needs to be published under the AGPL-license.|
 |**Postcondition on success:**|The DD file was successfully converted into an AMLX package.|
 |**Involved roles:**|Developer and library|
 |**Triggering Event:**|Developer wants to implement a conversion function to his project.|
@@ -88,8 +88,7 @@ The software includes a library that can be integrated into other software, a co
 The following functionalities shall be supported by the system.
 
 ### 2.1. /LF10/ File import
-Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD, ESI or CSP+ file. 
-The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file.  Otherwise, it will continue with the “Input validation".
+Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD or CSP+ file. The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file. Otherwise, it will continue with the “Input validation".
 
 | Input field | Value Range |
 |------------|----------------|
@@ -127,6 +126,7 @@ The library shall provide an API for the file conversion. After acceptance, the 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
+| return type | String or AMLX package |
 
 ### 2.6. /LF60/ File conversion command line
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
@@ -138,7 +138,12 @@ The second option for the user to interact with the program is the GUI tool. It 
 
 ![DD2AML Converter](https://user-images.githubusercontent.com/50714940/68156641-837b3d00-ff4c-11e9-8614-7c679f24a7b4.png)
 
+### 2.8. /LF80/ Error handling
+The software shall be able to provide de user with understandable error messages. There-fore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
+
 # 3. Product Data
+
+This section describes the initial Logical Data Model from the previously described function-alities and the context level diagram.   The data requirements describe the (business) data needed by the application system via its interfaces.
 
 ### 3.1. /LD10/AML-DD
 The system shall create an AML root file with versioning header and a "SystemUnitClass" with the descriptions, identification and interface information of the Profinet Device, also an external Reference to the original file.
@@ -147,7 +152,10 @@ The system shall create an AML root file with versioning header and a "SystemUni
 The system shall store an AMLX file containing the AML root file, the original file and the device picture file. 
 
 ### 3.3. /LD30/File types
-The system shall work with a valid IODD, ESI or CSP+ file.
+The system shall work with a valid IODD or CSP+ file.
+
+### 3.4. /LD40/ Installation wizard
+The software shall be installed using an installation wizard (File Conversion GUI).
 
 
 # 4. Non-Functional Requirements
@@ -161,10 +169,7 @@ The framework is automatically included in the required Windows version.
 The software shall exist as a portable program. This means, that there is no installation required.
 This can be achieved by packing the necessary files and the runnable program in a ZIP file.
 
-### 4.3. /NF30/ Installation wizard
-The software shall be installed using an installation wizard (File Conversion GUI).
-
-### 4.4. /NF40/ License
+### 4.3. /NF40/ License
 The software shall be published under the AGPL v3.0 license.[1]
 
 # 5. References
