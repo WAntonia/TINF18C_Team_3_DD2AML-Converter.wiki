@@ -39,7 +39,7 @@
 
 # 1.	Introduction
 
-The goal of this project is to develop a software which supports the conversion from a IODD, ESI or CSP+ file to an AML file or respectively an AMLX package. The main part of this software should be a library that can perform such a conversion. There also should be a command line tool and a tool with a graphical user interface, which use this library to convert GSD files. The whole software is dedicated to the .NET-Platform 4.7 or later.
+The goal of this project is to develop a software which supports the conversion from an IODD or CSP+ file to an AML file or respectively an AMLX package. The main part of this software should be a library that can perform such a conversion. There also should be a command line tool and a tool with a graphical user interface, which use this library to con-vert DD files. The whole software is dedicated to the .NET-Platform 4.7 or later.
 
 ## 1.1.	Glossar
 
@@ -52,13 +52,13 @@ The goal of this project is to develop a software which supports the conversion 
 **GUI**	Graphical User Interface
 
 # 2.	System Overview
-The system will work as follows. The user specifies a file, the system checks the format of that file an validates the syntax. If the syntax is valid the system can either save a new AML-X package in the same directory of return the AML file as a string. 
+The system will work as follows. The user specifies a file, the system checks the format of that file an validates the syntax. If the syntax is valid the system can either save a new AMLX package in the same directory of return the AML file as a string. 
 
 ## 2.1.	System Environment
-There will be two ways to use the converter. Both require that the supplied file is valid. The first is the library which can be implemented into other projects. This will save an AML-X package to a specified location. The second is the CLI or the GUI. They will give the user the option to either create an AML-X package or just an AML file. 
+There will be two ways to use the converter. Both require that the supplied file is valid. The first is the library which can be implemented into other projects. This will save an AMLX package to a specified location. The second is the CLI or the GUI. They will give the user the option to either create an AMLX package or just an AML file. 
 
 ## 2.2.	Software Environment
-The system requires the .NET framework version 4.7 and up in order to run. That frame-work only works on Windows 7 or later. The library can be implemented into any kind of software that utilises the .NET framework 4.7 or later. 
+The system requires the .NET framework version 4.7 and up in order to run. That framework only works on Windows 7 or later. The library can be implemented into any kind of software that utilises the .NET framework 4.7 or later. 
 
 # 3.	Architectural Concept
 
@@ -89,9 +89,9 @@ The software and the library should be portable. This means that the functionali
 
 ## 3.2.  Architectural Model
 
-<img width="600" alt="Architecture Model" src="https://user-images.githubusercontent.com/56505951/68291279-cd1d7200-0089-11ea-80cd-3f19f7fb759f.jpg">
+<img width="600" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79256270-fee00380-7e87-11ea-81ad-ce3dcce66de2.png">
 
-The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible
+The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible.
 
 # 4.	Systemdesign
 
