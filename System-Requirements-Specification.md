@@ -102,12 +102,12 @@ The „Input validation“ shall check if the import file is serializable. In ca
 | filepath | absolute location of the import file |
 
 ### 2.3. /LF30/ Conversion
-The main feature is to convert IODD, ESI and CSP+ files into AML-files. Therefore, the Conversion shall check the certain features of each file format and convert them into the AML notation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “Compressor”.
+The main feature is to convert IODD and CSP+ files into AML-files. Therefore, the Conversion shall check the certain features of each file format and convert them into the AML notation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “Compressor”.
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
-| filetype | the file is either IODD, ESI or CSP+ |
+| filetype | the file is either IODD or CSP+ |
 | outputfilepath (optional) | location where the resulting AMLX package shall be stored |
 | filename (optional)| filename of resulting AMLX package |
 
