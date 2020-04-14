@@ -89,7 +89,7 @@ The software and the library should be portable. This means that the functionali
 
 ## 3.2.  Architectural Model
 
-<img width="600" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79256270-fee00380-7e87-11ea-81ad-ce3dcce66de2.png">
+<img width="400" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79257045-529f1c80-7e89-11ea-96f6-0acc08c3880b.png">
 
 The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible.
 
