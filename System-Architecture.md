@@ -173,52 +173,35 @@ This module is all about the graphical tool. It specifies and implements the gra
 # 6.	Technical Concepts
 
 ## 6.1.	Persistence
-Not applicable, because data persistence is not relevant for this kind of project.
+The goal of this project is to convert a file (GSD, IODD and CSP+) into an AML file. No other data is needed and therefore is data persistence not relevant for this kind of project.
 
 ## 6.2.	User Interface
- The user interface will be specified in the module specification for MOD.004.
+Users can access the conversion library via CLI or GUI. These two options will be specified in the module specification for MOD.003 for the Command Line Tool and MOD.004 for the Graphical User Interface.
 
-## 6.3.	Ergonomy
-Not applicable.
+## 6.3.	Ergonomics
+For the Command Line Tool the ergonomics is not applicable.
+The graphical user interface will follow the standard ergonomic design patterns. For example the font size should be large enough so the user experience is satisfying.
 
-## 6.4.	Transaction Control
-Not applicable.
+## 6.4.	Communication with other IT-Systems
+A developer can implement the library in their own software to interact with other IT-Systems. In addition to that users can use the library to convert their files via GUI or CLI, so no other communication between other IT-Systems are needed.
 
-## 6.5.	Session Control
-Not applicable.
+## 6.5.	Deployment
+The CLI tool and GUI tool will be deployed with an installation package (*.msi).
 
-## 6.6.	Communication with other IT-Systems
-Not applicable.
+## 6.6.	Data Validation
+Before a conversion can take place, the input file (GSM, IODD and CSP+) needs to be validat-ed to ensure a conversion is possible.
 
-## 6.7.	Deployment
-The CLI tool and GUI tool will be deployed with an installation package (*.msi). The library will be separately available as a NuGet package.
+## 6.7.	Exception Handling
+When the input file is validated no other user interaction is needed for the conversion. Therefore no other exception handling is needed.
 
-## 6.8.	Data Validation
-Before a conversion can take place the input file needs to be validated to ensure a conversion is possible.
-
-## 6.9.	Exception Handling
-Not applicable.
-
-## 6.10. Logging
+## 6.8. Logging
 The logging will be specified by the logging module MOD.005.
 
-## 6.11. Configurability
-Not applicable.
+## 6.9. Internationalisation
+The language of the CLI and GUI is English. So are any needed information like the user man-ual and the readme file. For this reason the software can be used internationally. 
 
-## 6.12. Parallelisation
-Not applicable.
+## 6.10. Testability
+The software is composed of different modules. These modules are tested separately. For example for the CLI are dedicated tests described in the MOD.003. To receive an overview about the system tests the system test plan provides more information and the system test report contains all the results.
 
-## 6.13. Internationalisation
-Not applicable.
-
-## 6.14. Migration
-Not applicable.
-
-## 6.15. Testability
-The software will be tested with System Unit Tests.
-
-## 6.16. Scalability
-Not applicable.
-
-## 6.17. Availability
-Not applicable.
+## 6.11. Availability
+The program can be downloaded on GitHub and is therefore for everyone available.
