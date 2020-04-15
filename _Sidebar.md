@@ -2,7 +2,7 @@
 [System Requirements Specification]
 [System Architecture]
 Moduldokumentation
-*[CLI]
+*[CLI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Modul:-CLI)
 *[GUI]
 *[Converter mit Library]
 *[Compressor]
