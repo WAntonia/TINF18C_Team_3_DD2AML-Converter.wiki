@@ -3,7 +3,7 @@
   * [1.1. Product Environment](#11-product-environment)
   * [1.2. Use Cases](#12-use-cases)
 - [2. Product Requirements](#2-product-requirements)
-  * [2.1. /LF10/ File import](#21-lf10-file-import)
+  * [2.1. /LF10/ Format analysis](#21-lf10-format-analysis)
   * [2.2. /LF20/ Input validation](#22-lf20-input-validation)
   * [2.3. /LF30/ Conversion](#23-lf30-conversion)
   * [2.4. /LF40/ Compressor](#24-lf40-compressor)
