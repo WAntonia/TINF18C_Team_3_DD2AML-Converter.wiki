@@ -1,5 +1,5 @@
 **Table of Contents**
-- [1. Scope](#1-)
+- [1. Scope](#1-scope)
 - [2. Definitions](#2-)
 - [3. Module Requirements](#3-)
   * [3.1. User View](#31-)
@@ -18,3 +18,5 @@
   * [9.2. Interface Definitions](#92-)
   * [9.3. Code](#93-)
   * [9.4. Module Test Cases](#94-)
+
+# 1. Scope
