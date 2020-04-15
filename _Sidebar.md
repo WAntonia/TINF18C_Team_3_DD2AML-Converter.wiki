@@ -3,10 +3,10 @@
 * [System Architecture](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Architecture)
 * Moduldokumentation
 ** [CLI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Modul:-CLI)
-** [GUI]
-* *[Converter mit Library]
-* *[Compressor]
-** [Logging]
-* [Systemtestplan]
-* [Systemtestreport]
-* [User Manual]
+** [GUI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Modul:-GUI)
+** [Converter with Library](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Modul:-Conveter-with-Library)
+** [Compressor](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Modul:-Compressor)
+** [Logging](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Modul:-Logging)
+* [Systemtestplan](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
+* [Systemtestreport](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestreport)
+* [User Manual](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/User-Manual)
