@@ -114,7 +114,7 @@ This Module contains the logic for converting the input file to a AML file.
 This module performs the conversion. It takes the information from one of the format-classes and builds the AML accordingly.
 
 |<SUBMOD.001.002>|Converter logic|
-|--------------------------|-|
+|--------------------------|---------------------------------|
 |**System requirements covered**|/LF30/|
 |**Service**|- Convert to AML file <br> - Return AML file|
 |**Interfaces**| - IODDClass <br> - ESIClass <br> - CSP+Class <br> - Output AML file structure|
