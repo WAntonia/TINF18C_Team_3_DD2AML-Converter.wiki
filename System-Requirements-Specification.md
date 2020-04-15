@@ -131,12 +131,8 @@ The library shall provide an API for the file conversion. After acceptance, the 
 ### 2.6. /LF60/ File conversion command line
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
-![CLI DD2AML Converter](https://user-images.githubusercontent.com/50714940/68156522-4ca52700-ff4c-11e9-8fe2-7eac7e5b38b0.png)
-
 ### 2.7. /LF70/ File conversion GUI
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
-
-![DD2AML Converter](https://user-images.githubusercontent.com/50714940/68156641-837b3d00-ff4c-11e9-8614-7c679f24a7b4.png)
 
 ### 2.8. /LF80/ Error handling
 The software shall be able to provide de user with understandable error messages. There-fore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
