@@ -9,7 +9,7 @@
   * [3.2. Architectural Model](#32--architectural-model)
 - [4. Systemdesign](#4systemdesign)
 - [5. Subsystemspecification](#5subsystemspecification)
-  * [5.1. <MOD.001>:DD2AML.lib](#51mod001-dd2amllib)
+  * [5.1. <MOD.001>: DD2AML.lib](#51mod001-dd2amllib)
   * [5.2. <SUBMOD.001.002>: Converter logic](#52submod001002-converter-logic)
   * [5.3. <MOD.002>: Compressor](#53mod002-compressor)
   * [5.4. <MOD.003>: Command Line Tool](#54mod003-command-line-tool)
