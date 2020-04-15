@@ -7,7 +7,7 @@
   * [3.3. Module Context](#33-module-context)
 - [4. Analysis](#4-analysis)
 - [5. Design](#5-design)
-  * [5.1. Risks](#61-risks)
+  * [5.1. Risks](#51-risks)
 - [6. Implementation](#6-implementation)
 - [7. Module Test](#7-module-test)
   * [7.1. Component Testplan](#71-component-testplan)
