@@ -87,7 +87,7 @@ The software includes a library that can be integrated into other software, a co
 # 2. Product Requirements
 The following functionalities shall be supported by the system.
 
-### 2.1. /LF10/ File import
+### 2.1. /LF10/ Format analysis
 Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD or CSP+ file. The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file. Otherwise, it will continue with the “Input validation".
 
 | Input field | Value Range |
