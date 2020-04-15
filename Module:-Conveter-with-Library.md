@@ -20,8 +20,24 @@
   * [9.4. Module Test Cases](#94-module-test-cases)
 
 # 1. Scope
+The Module Documentation (MOD) describes the architecture, the interfaces and the main features of the module. It also describes the module/component test including the results. It can also serve as a programming or integration manual for the module. If there are some risks related to the module itself, they shall be noted and commented within this document. 
 
 # 2. Definitions
+**AML**		Automation Markup Language
+
+**AML DD**	AML Device Description
+
+**AMLX**	AML Package
+
+**CSP+**	Control and Communication System Profile
+
+**IODD**	Input/Output Device Description
+
+**PN**		Profinet
+
+**SAS**		System Architecture Specification
+
+**SRS**		System Requirements Specification
 
 # 3. Module Requirements
 ## 3.1. User View
