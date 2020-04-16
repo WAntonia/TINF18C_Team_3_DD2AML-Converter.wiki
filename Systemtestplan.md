@@ -33,9 +33,9 @@ GUI Graphical User Interface
 The following test objects must be verified: 
 |Ref.-Id|Product Number|Product Name| Product Description|
 |--------------------------|-|-|-|
-|1|Build v1.0 | DD2AML conversion library |Library which is responsible for the conversion to AML |
-|2|Build v1.0 | DD2AML command line interface| CLI for conversion|
-|2|Build v1.0 | DD2AML graphical user interface| GUI for conversion |
+|1|Build v1.0 | DD2AML Conversion Library |Library which is responsible for the conversion to AML |
+|2|Build v1.0 | DD2AML CLI| Command Line Interface for conversion|
+|2|Build v1.0 | DD2AML GUI| Graphical User Interface for conversion |
 
 # 4. Features
 The following requirements must be verified, as long as they are not classified as “not to be tested”.
@@ -57,8 +57,9 @@ The creation of tests will be application case-based. Three main application cas
 
 The Conversion Library contains the main functions of the converter. The correct conversion of an IODD file and a CSP+ file must be tested. The conversion can only be triggered by using the provided interfaces. The functionality of the library is therefore tested particularly using the CLI, which the library uses for the conversion.
 
-The CLI is another main application case. 
+The CLI is another main application case. It is used to pass arguments like the file path of the input file and optionally the output path to the application to start the conversion. As there are several flags that can be passed to the command line tool, the equivalence class method will be used to reduce the number of tests.
 
+The GUI is the last main application case. Unlike the CLI, the Gui provides input fields in which the respective file path is inserted. These fields must be checked.
 # 6. Test Execution Strategy
 Since it is a further development of an already existing software, a complete test is not necessary, but it is still useful. The test should be divided into the following phases:
 
@@ -74,14 +75,19 @@ In the end, the GUI is tested.
 
 # 7. Test Equipment
 No test equipment is required.
+
 # 8. Test Schedule and Budget
+EVENTUELL BILD VON GANNT-CHART EINFÜGEN
+
+Testing of the CLI begins as soon as the CLI is completed. This makes it possible to make necessary corrections quickly.
+
 
 # 9. Test Planning
 |Testsuite|Test objective |Testplan Creator|Testplan Reviewer|Tester|
 |--------------------------|-|-|-|-|
-|TS| |  | | | 
-|TS| |  | | |
-|TS| |  | | |
+|TS-001|Conversion Library | Antonia Wermerskirch |Bastinane Storz|  | 
+|TS-002|Command Line Interface | Antonia Wermerskirch |Bastinane Storz | Lara Mack |
+|TS-003|Graphical User Interface | Antonia Wermerskirch |Bastinane Storz | Bastinane Storz |
 # 10. References / Standards
 [1] SRS TINF18C DD2AML
 
