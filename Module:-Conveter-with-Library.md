@@ -67,8 +67,11 @@ The LF50 requirement states the interface needed to accept the conversion and to
 According to LF80 the system should include error handling. The converter library shall give details about problems in  form of helpful errors messages both to the user and any other de-velopers working with this software.
 
 ## 3.3. Module Context
-The Converter Library is the main engine of the whole system. External systems can use the PIs provided to access the library directly.
-The constructed AML and its resources are passed in the module “Compressor” to build the AMLX package. That uses the module “Logger” to create and write log files.
+The Converter Library is the main engine of the whole system. So all the other modules work together with the Converter module.
+External systems can use the PIs provided to access the library directly.
+The constructed AML and its resources are passed in the module “Compressor” to build the AMLX package. That uses the module “Logger” to create and write log files. To communicate with the user the results are displayed either in the GUI or the CLI modules.
+
+![Komponentendiagramm_Converter](https://user-images.githubusercontent.com/50714940/79440857-ca2e9200-7fd6-11ea-8af8-5c68ea6e8b3c.png)
 
 # 4. Analysis
 The first step is the file validation. This rises a few problems: The file does not only be a valid XML file, but confirm the exact specification (IODD or CSP+).
