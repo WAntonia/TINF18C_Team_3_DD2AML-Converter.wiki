@@ -55,6 +55,8 @@ The information regarding the library shall be accessed by other developers too.
 The Logging module interacts with all other modules. It is called every time an error occurs, a waring must be displayed or information about the program sequence should be logged.
 There is difference between the logging mechanism regarding the library, the GUI tool and the CLI.
 
+![Komponentendiagramm_Converter_Logging](https://user-images.githubusercontent.com/50714940/79441183-3a3d1800-7fd7-11ea-96b5-9fcc3b5490df.png)
+
 # 4. Analysis
 This module deals with warnings, error messages and logging information about the program. This information shall be understandable to users and developers and should be sorted in one log file per execution.
 
