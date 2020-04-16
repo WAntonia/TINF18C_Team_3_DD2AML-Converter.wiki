@@ -64,7 +64,10 @@ Furthermore the module should fulfil the requirements specified in LF80. The use
 
 ## 3.3. Module Context
 The Compressor Module is called from the “Converter” module when it has successfully finished converting the given DD-file into the AML specification. The “Converter’” also provides the necessary information regarding to all resources needed for the AMLX package and the desired output path.
+A existing library can be used to fulfil the task of generating an AMLX package. It be-longs to the AML.Engine NUGet package and it is part of the class “AML.Engine.AmlObjects.AutomationMLContainer.” It is shown as a component in the diagram as well.
 After building the required AMLX package the Compressor returns the output path to the calling module.
+
+![Komponentendiagramm_Compressor](https://user-images.githubusercontent.com/50714940/79440650-8e93c800-7fd6-11ea-9bf9-28d90426be75.png)
 
 # 4. Analysis
 The main goal for this module is to create the AMX package. This process contains packaging all required dependencies regarding to the generated AML file and the AML file itself.
