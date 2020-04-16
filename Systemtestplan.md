@@ -8,20 +8,84 @@
 - [7. Test Equipment](#7-test-equipment)
 - [8. Test Schedule and Budget](#8-test-schedule-and-budget)
 - [9. Test Planning](#9-test-planning)
-- [10. References / Standards](#10-references-standards)
-- [11. Appendix: Testcases](#11-appendix:-testcases)
-  * [11.1. Testsuite < >](#111-testsuite)
-  * [11.2. Testsuite](#112-testsuite)
-  * [11.3. Testsuite](#113-testsuite)
+- [10. References / Standards](#10-references--standards)
+- [11. Appendix: Testcases](#11-appendix-testcases)
+  * [11.1. Testsuite \<TS-001: Conversion Library\>](#111-testsuite-ts-001--conversion-library)
+  * [11.2. Testsuite \<TS-002: Command Line Interface\>](#112-testsuite-ts-002-command-line-interface)
+  * [11.3. Testsuite \<TS-003: Graphical User Interface\>](#113-testsuite-ts-003-graphical-user-interface)
 
 # 1. Scope
+The STP (System Test Plan) specifies the test strategy and test planning. It references tests to be performed to verify the accordance of the demanded features given by the SRS (System Requirements Specification) to the implemented features. The document derived from the STP is the STR (System Test Report) where additionally the results are given. 
+
 # 2. Definitions
+
+TC Testcase
+
+TS Testsuite
+
+MC Multicast
+
+CLI Command Line Interface
+
+GUI Graphical User Interface
+
 # 3. Product Names and Attributes
+The following test objects must be verified: 
+|Ref.-Id|Product Number|Product Name| Product Description|
+|--------------------------|-|-|-|
+|1|Build v1.0 | DD2AML conversion library |Library which is responsible for the conversion to AML |
+|2|Build v1.0 | DD2AML command line interface| CLI for conversion|
+|2|Build v1.0 | DD2AML graphical user interface| GUI for conversion |
+
 # 4. Features
+The following requirements must be verified, as long as they are not classified as “not to be tested”.
+This table shows the test coverage between functionality and test suites or test cases.
+|Req.-Id|Functionality|Prioritiy|Testsuite ID|
+|--------------------------|-|-|-|
+|LF10: Format analysis|Checks which file format was selected |A|TS-001: Conversion Library|
+|LF20: Input validation|Checks whether input file can be serialized|A|TS-001: Conversion Library |
+|LF30: Conversion|Converting an IODD file to AML| A |TS-001: Conversion Library|
+|LF30: Conversion|Converting a CSP+ file to AML | A |TS-001: Conversion Library|
+|LF40: Compressor|Creates the AMLX package | B |TS-001: Conversion Library|
+|LF50: File conversion library| Converts a file to an AML string| B |TS-001: Conversion Library|
+|LF50: File conversion library| Converts a file to an AMLX package| A | TS-001: Conversion Library|
+|LF60: File conversion command line| Conversion using a CLI | A | TS-002: CLI|
+|LF70: File conversion GUI|Conversion using a GUI | B | TS-003: GUI |
+|LF80: Error handling| Provides the user with understandable error messages  | B |TS-001: Conversion Library |
 # 5. Test Preparation Strategy
+The creation of tests will be application case-based. Three main application cases can be identified, the conversion library, the CLI, and the GUI.
+
+The Conversion Library contains the main functions of the converter. The correct conversion of an IODD file and a CSP+ file must be tested. The conversion can only be triggered by using the provided interfaces. The functionality of the library is therefore tested particularly using the CLI, which the library uses for the conversion.
+
+The CLI is another main application case. 
+
 # 6. Test Execution Strategy
+Since it is a further development of an already existing software, a complete test is not necessary, but it is still useful. The test should be divided into the following phases:
+
+1) Command Line Interface 
+2) Conversion Library
+3) Graphical User Interface
+
+Since the CLI is needed for the conversion so that the conversion library can be tested and used, the CLI is tested first. 
+
+To verify that the conversion of an IODD or CSP+ file to an AML file works correctly, which is the main function of the program, it is tested next.
+
+In the end, the GUI is tested.
+
 # 7. Test Equipment
+No test equipment is required.
 # 8. Test Schedule and Budget
+
 # 9. Test Planning
+|Testsuite|Test objective |Testplan Creator|Testplan Reviewer|Tester|
+|--------------------------|-|-|-|-|
+|TS| |  | | | 
+|TS| |  | | |
+|TS| |  | | |
 # 10. References / Standards
+[1] SRS TINF18C DD2AML
+
 # 11. Appendix: Testcases
+## 11.1 Testsuite \<TS-001:  Conversion Library\>
+## 11.2. Testsuite \<TS-002: Command Line Interface\>
+## 11.3. Testsuite \<TS-003: Graphical User Interface\>
