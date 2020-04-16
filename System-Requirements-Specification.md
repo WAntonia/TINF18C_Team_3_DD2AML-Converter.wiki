@@ -23,26 +23,26 @@
 - [6. Glossar](#6-glossar)
 
 # 1. Introduction
-The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD and CSP+ to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the two mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respec-tive input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to per-form the conversions, a command-line program that directly converts the file, and a graph-ical user interface for better usability that has the same features but is more user-friendly.
+The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD and CSP+ to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the two mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more user-friendly.
 
 ## 1.1. Product Environment
 The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD and CSP+ are supported, whereby an independent program only for the conversion of GSD files al-ready exists, which is now extended by the transformation rules mentioned above.
 
-An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, commu-nication and more. It is written in XML format, like AML, which ensures a conversion.
+An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, communication and more. It is written in XML format, like AML, which ensures a conversion.
 CSP+ (Control & Communication Profile) is used to describe components of the CC-Link Family or those which are compatible with them.
 
 When working with different device description files, it may be useful to normalize them to make it easier to continue working with them. In this case, the files could be converted to AML, an exchange format developed as an open standard. During conversion, all important data and information are read from the device description file and stored in AML.
 AutomationML (AML) is short for Automation MarkUp Language and is used to describe parts of automation plants as objects. These objects can consist of multiple other objects and be part of a larger assembly of objects. That way AML can be used to describe a single screw or an entire robot with the necessary level of detail. AML makes use of various stand-ards to describe plant components.
-1.	CAEX (Computer-Aided Engineering Exchange) to describe attributes of objects and their relations in a hierarchical structure. This is called a system topology. In this re-spect, CAEX forms the overarching integration framework of AutomationML.
+1.	CAEX (Computer-Aided Engineering Exchange) to describe attributes of objects and their relations in a hierarchical structure. This is called a system topology. In this respect, CAEX forms the overarching integration framework of AutomationML.
 2.	COLLADA to describe the geometry and 3D models of objects
 3.	COLLADA also integrates motion planning. It describes the connections and relations of moveable objects, which is called Kinematics
-4.	PLCopen XML describes the logic. Internal behaviour and states if objects, action-sequences and I/O connections are implemented via this format.
+4.	PLCopen XML describes the logic. Internal behavior and states if objects, action-sequences and I/O connections are implemented via this format.
 
 <img width="600" alt="Product Enviroment" src="https://user-images.githubusercontent.com/56505951/68145196-90406680-ff35-11e9-97ac-e1d065d7f79e.png">
 
 
 ## 1.2. Use Cases
-The software includes a library that can be integrated into other software, a command line interface and a graphical user interface, whereby the library and the command line interface are two independent programs.
+The software includes a library that can be integrated into other software, a command-line interface and a graphical user interface, whereby the library and the command-line interface are two independent programs.
 
 <img width="450" alt="UseCases_Library_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152369-cc7ac380-ff43-11e9-93df-6d248be79425.png">
 <img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
