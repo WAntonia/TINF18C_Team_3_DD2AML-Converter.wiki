@@ -80,7 +80,9 @@ No test equipment is required.
 EVENTUELL BILD VON GANNT-CHART EINFÜGEN
 
 Testing of the CLI begins as soon as the CLI is completed. This makes it possible to make necessary corrections quickly.
+The conversion library can only be tested once the rules for one input format, but preferably both input formats, have been established. Since only minimal changes are made in the installer of the GUI, the GUI can be tested as soon as all adjustments intended for the GUI have been made. 
 
+No budget is needed for the tests, as they are all performed by hand.
 
 # 9. Test Planning
 |Testsuite|Test objective |Testplan Creator|Testplan Reviewer|Tester|
