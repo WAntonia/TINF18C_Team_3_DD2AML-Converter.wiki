@@ -31,7 +31,7 @@ GUI Graphical User Interface
 
 # 3. Product Names and Attributes
 The following test objects must be verified: 
-|Ref.-Id|Product Number|Product Name| Product Description|
+|Ref.-Id &nbsp; |Product Number|Product Name| Product Description|
 |--------------------------|-|-|-|
 |1|Build v1.0 | DD2AML Conversion Library |Library which is responsible for the conversion to AML |
 |2|Build v1.0 | DD2AML CLI and GUI| Command Line Interface and Graphical User Interface for conversion|
@@ -43,11 +43,9 @@ This table shows the test coverage between functionality and test suites or test
 |--------------------------|-|-|-|
 |LF10: Format analysis|Checks which file format was selected |A|TS-001: Conversion Library|
 |LF20: Input validation|Checks whether input file can be serialized|A|TS-001: Conversion Library |
-|LF30: Conversion|Converting an IODD file to AML| A |TS-001: Conversion Library|
-|LF30: Conversion|Converting a CSP+ file to AML | A |TS-001: Conversion Library|
+|LF30: Conversion|- Converting an IODD file to AML <br> - Converting a CSP+ file to AML | A <br> A |TS-001: Conversion Library||
 |LF40: Compressor|Creates the AMLX package | B |TS-001: Conversion Library|
-|LF50: File conversion library| Converts a file to an AML string| B |TS-001: Conversion Library|
-|LF50: File conversion library| Converts a file to an AMLX package| A | TS-001: Conversion Library|
+|LF50: File conversion library| - Converts a file to an AML string <br>  - Converts a file to an AMLX package| B <br> A |TS-001: Conversion Library|
 |LF60: File conversion command line| Conversion using a CLI | A | TS-002: CLI|
 |LF70: File conversion GUI|Conversion using a GUI | B | TS-003: GUI |
 |LF80: Error handling| Provides the user with understandable error messages  | B |TS-001: Conversion Library |
@@ -73,7 +71,10 @@ To verify that the conversion of an IODD or CSP+ file to an AML file works corre
 In the end, the GUI is tested.
 
 # 7. Test Equipment
-No test equipment is required.
+The following equipment must be available for testing:
+* A computer with Windows 10
+* Installed AutomationML Editor ([Download here](https://www.automationml.org/o.red/uploads/dateien/1581316979-AMLEditor%205.3.3.SetupX64.zip))
+* The DD2AML software to be tested
 
 # 8. Test Schedule and Budget
 EVENTUELL BILD VON GANNT-CHART EINFÜGEN
@@ -86,7 +87,7 @@ No budget is needed for the tests, as they are all performed by hand.
 # 9. Test Planning
 |Testsuite|Test objective &nbsp; |Testplan Creator &nbsp;|Testplan Reviewer &nbsp; |Tester|
 |--------------------------|-|-|-|-|
-|TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz|  | 
+|TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz| Nora Baitinger | 
 |TS-002|Command Line Interface | Antonia Wermerskirch |Bastiane Storz | Lara Mack |
 |TS-003|Graphical User Interface | Antonia Wermerskirch |Bastiane Storz | Bastiane Storz |
 # 10. References / Standards
