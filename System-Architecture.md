@@ -32,7 +32,7 @@
   * [6.14. Migration](#614-migration)
   * [6.15. Testability](#615-testability)
   * [6.16. Scalability](#616-scalability)
-  * [6.17. Availability](#617-availability)
+  * [6.17. Availability](#617--availability)
 
 
 
