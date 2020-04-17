@@ -103,7 +103,7 @@ This Module contains the logic for converting the input file to a AML file.
 
 |<MOD.001>|DD2AML.lib|
 |--------------------------|-|
-|**System requirements covered**|/LF10/, /LF20/, /LF30/, /LF40/|
+|**System requirements covered** <img width=7/>|/LF10/, /LF20/, /LF30/, /LF40/|
 |**Service**|- Read and parse input file <br> - Convert to AML file / AMLX package <br> - Return the file/ package|
 |**Interfaces**| - Function that has the input format, the path to the input file and the path for the output AMLX package <br> - Function that has the input format, the path to the input file and returns a AML file as a string|
 |**External Data**|- Input file <br> - Output file / package|
