@@ -34,13 +34,12 @@ The following test objects must be verified:
 |Ref.-Id|Product Number|Product Name| Product Description|
 |--------------------------|-|-|-|
 |1|Build v1.0 | DD2AML Conversion Library |Library which is responsible for the conversion to AML |
-|2|Build v1.0 | DD2AML CLI| Command Line Interface for conversion|
-|2|Build v1.0 | DD2AML GUI| Graphical User Interface for conversion |
+|2|Build v1.0 | DD2AML CLI and GUI| Command Line Interface and Graphical User Interface for conversion|
 
 # 4. Features
 The following requirements must be verified, as long as they are not classified as “not to be tested”.
 This table shows the test coverage between functionality and test suites or test cases.
-|Req.-Id|Functionality|Prioritiy|Testsuite ID|
+|Req.-Id &nbsp;|Functionality|Prioritiy|Testsuite ID|
 |--------------------------|-|-|-|
 |LF10: Format analysis|Checks which file format was selected |A|TS-001: Conversion Library|
 |LF20: Input validation|Checks whether input file can be serialized|A|TS-001: Conversion Library |
@@ -85,7 +84,7 @@ The conversion library can only be tested once the rules for one input format, b
 No budget is needed for the tests, as they are all performed by hand.
 
 # 9. Test Planning
-|Testsuite|Test objective |Testplan Creator|Testplan Reviewer|Tester|
+|Testsuite|Test objective &nbsp; |Testplan Creator &nbsp;|Testplan Reviewer &nbsp; |Tester|
 |--------------------------|-|-|-|-|
 |TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz|  | 
 |TS-002|Command Line Interface | Antonia Wermerskirch |Bastiane Storz | Lara Mack |
