@@ -49,11 +49,11 @@ The software includes a library that can be integrated into other software, a co
 
 ### 1.2.1. <UC.001> File conversion command line
 
-|Related Business Process: &nbsp;|<BP.001>: File conversion|
+|Related Business Process: |<BP.001>: File conversion|
 |--------------------------|-|
 |**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the command line.|
 |**System Boundary:**|Program itself is the system boundary.|
-|**Precondition:**| - The program must be installed on the device. <br> - “dd2aml” needs to be registered as an environment variable <br> - The DD file must be without errors.|
+|**Precondition:**&nbsp; &nbsp;| - The program must be installed on the device. <br> - “dd2aml” needs to be registered as an environment variable <br> - The DD file must be without errors.|
 |**Postcondition on success:**|The command line should not be closed before the conversion is finished.|
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the command line|
@@ -61,11 +61,11 @@ The software includes a library that can be integrated into other software, a co
 <img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155718-837a3d80-ff4a-11e9-98a9-b7d6e30547c7.png">
 
 ### 1.2.2. <UC.002> File conversion GUI
-|Related Business Process: &nbsp;|<BP.001>: File conversion|
+|Related Business Process: |<BP.001>: File conversion|
 |--------------------------|-|
 |**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the GUI.|
 |**System Boundary:**|Program itself is the system boundary.|
-|**Precondition:**|- The program must be installed on the device. <br> - The DD file must be without errors.|
+|**Precondition:**&nbsp; &nbsp;|- The program must be installed on the device. <br> - The DD file must be without errors.|
 |**Postcondition on success:**|The program should not be closed before the conversion is finished.|
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Program is started.|
@@ -77,7 +77,7 @@ The software includes a library that can be integrated into other software, a co
 |--------------------------|-|
 |**Use Cases Objective:**|Possibility for a developer to implement this project in their software.|
 |**System Boundary:**|Program itself is the system boundary.|
-|**Precondition:** &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;|The library needs to have a clearly documented interface and must be downloadable from GitHub. It needs to be published under the AGPL-license.|
+|**Precondition:** &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;|The library needs to have a clearly documented interface and must be downloadable from GitHub. It needs to be published under the AGPL-license.|
 |**Postcondition on success:**|The DD file was successfully converted into an AMLX package.|
 |**Involved roles:**|Developer and library|
 |**Triggering Event:**|Developer wants to implement a conversion function to his project.|
