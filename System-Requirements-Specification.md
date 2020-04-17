@@ -23,7 +23,7 @@
 - [6. Glossar](#6-glossar)
 
 # 1. Introduction
-The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD and CSP+ to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the two mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more user-friendly.
+The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD and CSP+ to an AutomationML/CAEX V3 file. For this purpose, an already created conversion tool Names GSD2AML will be extended with the two mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more userfriendly.
 
 ## 1.1. Product Environment
 The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD and CSP+ are supported, whereby an independent program only for the conversion of GSD files al-ready exists, which is now extended by the transformation rules mentioned above.
@@ -49,7 +49,7 @@ The software includes a library that can be integrated into other software, a co
 
 ### 1.2.1. <UC.001> File conversion command line
 
-|Related Business Process:|<BP.001>: File conversion|
+|Related Business Process: &nbsp;|<BP.001>: File conversion|
 |--------------------------|-|
 |**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the command line.|
 |**System Boundary:**|Program itself is the system boundary.|
@@ -61,7 +61,7 @@ The software includes a library that can be integrated into other software, a co
 <img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155718-837a3d80-ff4a-11e9-98a9-b7d6e30547c7.png">
 
 ### 1.2.2. <UC.002> File conversion GUI
-|Related Business Process:|<BP.001>: File conversion|
+|Related Business Process: &nbsp;|<BP.001>: File conversion|
 |--------------------------|-|
 |**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the GUI.|
 |**System Boundary:**|Program itself is the system boundary.|
@@ -73,11 +73,11 @@ The software includes a library that can be integrated into other software, a co
 <img width="450" alt="UseCase_GUI_detailliert" src="https://user-images.githubusercontent.com/56505951/68155737-8d9c3c00-ff4a-11e9-9836-8a2fddeeee01.png">
 
 ### 1.2.3. <UC.003> Library usage
-|Related Business Process:|<BP.002>: Library implementation|
+|Related Business Process: |<BP.002>: Library implementation|
 |--------------------------|-|
 |**Use Cases Objective:**|Possibility for a developer to implement this project in their software.|
 |**System Boundary:**|Program itself is the system boundary.|
-|**Precondition:**|The library needs to have a clearly documented interface and must be downloadable from GitHub.It needs to be published under the AGPL-license.|
+|**Precondition:** &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;|The library needs to have a clearly documented interface and must be downloadable from GitHub. It needs to be published under the AGPL-license.|
 |**Postcondition on success:**|The DD file was successfully converted into an AMLX package.|
 |**Involved roles:**|Developer and library|
 |**Triggering Event:**|Developer wants to implement a conversion function to his project.|
@@ -128,18 +128,18 @@ The library shall provide an API for the file conversion. After acceptance, the 
 | filepath | absolute location of the import file |
 | return type | String or AMLX package |
 
-### 2.6. /LF60/ File conversion command line
+### 2.6. /LF60/ File CLI
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
 ### 2.7. /LF70/ File conversion GUI
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
 
 ### 2.8. /LF80/ Error handling
-The software shall be able to provide de user with understandable error messages. There-fore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
+The software shall be able to provide the user with understandable error messages. Therefore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
 
 # 3. Product Data
 
-This section describes the initial Logical Data Model from the previously described function-alities and the context level diagram.   The data requirements describe the (business) data needed by the application system via its interfaces.
+This section describes the initial Logical Data Model from the previously described functionalities and the context level diagram.   The data requirements describe the (business) data needed by the application system via its interfaces.
 
 ### 3.1. /LD10/AML-DD
 The system shall create an AML root file with versioning header and a "SystemUnitClass" with the descriptions, identification and interface information of the Profinet Device, also an external Reference to the original file.
@@ -174,3 +174,13 @@ The software shall be published under the AGPL v3.0 license.[1]
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
 **GUI**	Graphical User Interface
+
+**CLI** Command Line Interface
+
+**IODD**
+
+**CSP+**
+
+**GSD**
+
+**CAEX** Computer-Aided Engineering Exchange
