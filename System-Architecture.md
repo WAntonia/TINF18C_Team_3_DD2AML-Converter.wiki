@@ -19,21 +19,14 @@
   * [6.1. Persistence](#61-persistence)
   * [6.2. User Interface](#62-user-interface)
   * [6.3. Ergonomy](#63-ergonomy)
-  * [6.4. Transaction Control](#64-transaction-control)
-  * [6.5. Session Control](#65-session-control)
-  * [6.6. Communication with other IT Systems](#66-communication-with-other-it-systems)
-  * [6.7. Deployment](#67-deployment)
-  * [6.8. Data Validation](#68-data-validation)
-  * [6.9. Exception Handling](#69-exception-handling)
-  * [6.10. Logging](#610-logging)
-  * [6.11. Configurability](#611-configurability)
-  * [6.12. Parallelisation](#612-parallelisation)
-  * [6.13. Internationalisation](#613-internationalisation)
-  * [6.14. Migration](#614-migration)
-  * [6.15. Testability](#615-testability)
-  * [6.16. Scalability](#616-scalability)
-  * [6.17. Availability](#617-availability)
-
+  * [6.4. Communication with other IT Systems](#64-communication-with-other-it-systems)
+  * [6.6. Deployment](#66-deployment)
+  * [6.7. Data Validation](#67-data-validation)
+  * [6.7. Exception Handling](#67-exception-handling)
+  * [6.8. Logging](#68-logging)
+  * [6.9. Internationalisation](#69-internationalisation)
+  * [6.10. Testability](#610-testability)
+  * [6.11. Availability](#611-availability)
 
 
 
@@ -189,7 +182,7 @@ A developer can implement the library in their own software to interact with oth
 The CLI tool and GUI tool will be deployed with an installation package (*.msi).
 
 ## 6.6.	Data Validation
-Before a conversion can take place, the input file (GSM, IODD and CSP+) needs to be validat-ed to ensure a conversion is possible.
+Before a conversion can take place, the input file (GSD, IODD and CSP+) needs to be validated to ensure conversion is possible.
 
 ## 6.7.	Exception Handling
 When the input file is validated no other user interaction is needed for the conversion. Therefore no other exception handling is needed.
