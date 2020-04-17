@@ -87,9 +87,9 @@ No budget is needed for the tests, as they are all performed by hand.
 # 9. Test Planning
 |Testsuite|Test objective |Testplan Creator|Testplan Reviewer|Tester|
 |--------------------------|-|-|-|-|
-|TS-001|Conversion Library | Antonia Wermerskirch |Bastinane Storz|  | 
-|TS-002|Command Line Interface | Antonia Wermerskirch |Bastinane Storz | Lara Mack |
-|TS-003|Graphical User Interface | Antonia Wermerskirch |Bastinane Storz | Bastinane Storz |
+|TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz|  | 
+|TS-002|Command Line Interface | Antonia Wermerskirch |Bastiane Storz | Lara Mack |
+|TS-003|Graphical User Interface | Antonia Wermerskirch |Bastiane Storz | Bastiane Storz |
 # 10. References / Standards
 [1] SRS TINF18C DD2AML
 
