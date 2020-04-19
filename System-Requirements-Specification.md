@@ -138,7 +138,7 @@ The second option for the user to interact with the program is the GUI tool. It 
 ### 2.8. /LF80/ Error handling
 The software shall be able to provide the user with understandable error messages. Therefore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
 
-### 2.9. /LD90/ Installation wizard
+### 2.9. /LF90/ Installation wizard
 The software shall be installed using an installation wizard (File Conversion GUI).
 
 
