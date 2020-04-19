@@ -32,13 +32,13 @@
 
 # 1.	Introduction
 
-The goal of this project is to develop a software which supports the conversion from an IODD or CSP+ file to an AML file or respectively an AMLX package. The main part of this software should be a library that can perform such a conversion. There also should be a command line tool and a tool with a graphical user interface, which use this library to con-vert DD files. The whole software is dedicated to the .NET-Platform 4.7 or later.
+The goal of this project is to develop a software which supports the conversion from an IODD or CSP+ file to an AML file or respectively an AMLX package. The main part of this software should be a library that can perform such a conversion. There also should be a command line tool and a tool with a graphical user interface, which use this library to convert DD files. The whole software is dedicated to the .NET-Platform 4.7 or later.
 
 ## 1.1.	Glossar
 
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
-**.NET**	The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
+**.NET** The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
 
 **CLI**	The Command Line Interface from Microsoft Windows.
 
