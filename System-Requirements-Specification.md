@@ -111,7 +111,7 @@ The main feature is to convert IODD and CSP+ files into AML-files. Therefore, th
 | outputfilepath (optional) | location where the resulting AMLX package shall be stored |
 | filename (optional)| filename of resulting AMLX package |
 
-### 2.4. /LF40/ Compressor
+### 2.4. /LF40/ AMLX Packager
 The Compressor shall collect all files and resources and create the required AMLX package. The AMLX package will contain the generated AML file and all the corresponding files. The name and the output directory of the AMLX package are by default the same as those of the input file.
 
 | Input field | Value Range |
@@ -128,7 +128,7 @@ The library shall provide an API for the file conversion. After acceptance, the 
 | filepath | absolute location of the import file |
 | return type | String or AMLX package |
 
-### 2.6. /LF60/ File CLI
+### 2.6. /LF60/ File conversion CLI
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
 ### 2.7. /LF70/ File conversion GUI
@@ -136,6 +136,10 @@ The second option for the user to interact with the program is the GUI tool. It 
 
 ### 2.8. /LF80/ Error handling
 The software shall be able to provide the user with understandable error messages. Therefore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
+
+### 2.9. /LD40/ Installation wizard
+The software shall be installed using an installation wizard (File Conversion GUI).
+
 
 # 3. Product Data
 
@@ -150,9 +154,6 @@ The system shall store an AMLX file containing the AML root file, the original f
 ### 3.3. /LD30/File types
 The system shall work with a valid IODD or CSP+ file.
 
-### 3.4. /LD40/ Installation wizard
-The software shall be installed using an installation wizard (File Conversion GUI).
-
 
 # 4. Non-Functional Requirements
 This section describes the non-functional requirements for the product. 
@@ -162,14 +163,15 @@ The software requires Windows 7 or higher. It also requires the Framework to be 
 The framework is automatically included in the required Windows version.
 
 ### 4.2. /NF20/ Portable Program
-The software shall exist as a portable program. This means, that there is no installation required.
-This can be achieved by packing the necessary files and the runnable program in a ZIP file.
+The software shall exist as a portable program. This can be achieved by packing the necessary files and the runnable program in a ZIP file.
+During the installation no registry entry is required. So the installation is only performed for the current local user. Basically it is not an installation, but rather the unpacking of the program files on the PC.
 
 ### 4.3. /NF40/ License
 The software shall be published under the AGPL v3.0 license.[1]
 
 # 5. References
 [1] [Free Software Foundation: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007. retrieved 05.11.2019](https://www.gnu.org/licenses/agpl-3.0.de.html)
+
 # 6. Glossar
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
@@ -185,7 +187,7 @@ The software shall be published under the AGPL v3.0 license.[1]
 
 **GUI**	Graphical User Interface
 
-**GSD** 
+**GSD** General-Station-Description
 
 **IODD** Input/Output Device Description
 
