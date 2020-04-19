@@ -10,6 +10,8 @@
   * [2.5. /LF50/ File conversion library](#25-lf50-file-conversion-library)
   * [2.6. /LF60/ File conversion command line](#26-lf60-file-conversion-command-line)
   * [2.7. /LF70/ File conversion GUI](#27-lf70-file-conversion-gui)
+  * [2.8. /LF80/ Error handling](#28-lf80-error-handling)
+  * [2.9. /LF90/ Installation Wizard](#29-lf90-installation-wizard)
 - [3. Product Data](#3-product-data)
   * [3.1. /LD10/AML-DD](#31-ld10aml-dd)
   * [3.2. /LD20/AMLX Package](#32-ld20amlx-package)
@@ -17,8 +19,7 @@
 - [4. Non-Functional Requirements](#4-non-functional-requirements)
   * [4.1. /NF10/ System Environment](#41-nf10-system-environment)
   * [4.2. /NF20/ Portable Program](#42-nf20-portable-program)
-  * [4.3. /NF30/ Installation wizard](#43-nf30-installation-wizard)
-  * [4.4. /NF40/ License ](#44-nf40-license)
+  * [4.3. /NF40/ License ](#43-nf40-license)
 - [5. References](#5-references)
 - [6. Glossar](#6-glossar)
 
