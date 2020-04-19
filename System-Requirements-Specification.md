@@ -173,14 +173,20 @@ The software shall be published under the AGPL v3.0 license.[1]
 # 6. Glossar
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
-**GUI**	Graphical User Interface
+**AML DD** AML Device Description
+
+**AMLX** AML Package
+
+**CAEX** Computer-Aided Engineering Exchange
 
 **CLI** Command Line Interface
 
-**IODD**
+**CSP+** Control and Communication System Profile
 
-**CSP+**
+**GUI**	Graphical User Interface
 
-**GSD**
+**GSD** 
 
-**CAEX** Computer-Aided Engineering Exchange
+**IODD** Input/Output Device Description
+
+**PN** Profinet
