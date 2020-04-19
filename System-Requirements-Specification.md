@@ -19,7 +19,7 @@
 - [4. Non-Functional Requirements](#4-non-functional-requirements)
   * [4.1. /NF10/ System Environment](#41-nf10-system-environment)
   * [4.2. /NF20/ Portable Program](#42-nf20-portable-program)
-  * [4.3. /NF40/ License ](#43-nf40-license)
+  * [4.3. /NF30/ License ](#43-nf30-license)
 - [5. References](#5-references)
 - [6. Glossar](#6-glossar)
 
@@ -167,7 +167,7 @@ The framework is automatically included in the required Windows version.
 The software shall exist as a portable program. This can be achieved by packing the necessary files and the runnable program in a ZIP file.
 During the installation no registry entry is required. So the installation is only performed for the current local user. Basically it is not an installation, but rather the unpacking of the program files on the PC.
 
-### 4.3. /NF40/ License
+### 4.3. /NF30/ License
 The software shall be published under the AGPL v3.0 license.[1]
 
 # 5. References
