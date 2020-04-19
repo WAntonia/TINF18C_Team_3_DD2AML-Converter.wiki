@@ -190,3 +190,5 @@ The software shall be published under the AGPL v3.0 license.[1]
 **IODD** Input/Output Device Description
 
 **PN** Profinet
+
+**ZIP** (_zipper _) is an archive file format that supports lossless data compression
