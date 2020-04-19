@@ -191,4 +191,4 @@ The software shall be published under the AGPL v3.0 license.[1]
 
 **PN** Profinet
 
-**ZIP** (_zipper _) is an archive file format that supports lossless data compression
+**ZIP** ( _zipper_ ) is an archive file format that supports lossless data compression
