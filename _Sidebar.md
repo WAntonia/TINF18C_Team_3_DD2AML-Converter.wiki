@@ -4,7 +4,7 @@
 * Moduldokumentation
    * [CLI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-CLI)
    * [GUI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-GUI)
-   * [Library]()
+   * [Library](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-Library)
        *[Converter]()
        *[AML Packager]()
    * [Logging](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-Logging)
