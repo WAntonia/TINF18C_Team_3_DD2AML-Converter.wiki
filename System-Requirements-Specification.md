@@ -8,7 +8,7 @@
   * [2.3. /LF30/ Conversion](#23-lf30-conversion)
   * [2.4. /LF40/ AML Packager](#24-lf40-aml-packager)
   * [2.5. /LF50/ Library](#25-lf50-library)
-  * [2.6. /LF60/ Command Line Interface](#26-lf60-command-line-interaface)
+  * [2.6. /LF60/ Command Line Interface](#26-lf60-command-line-interface)
   * [2.7. /LF70/ Graphical User Interface](#27-lf70-graphical-user-interface)
   * [2.8. /LF80/ Error handling](#28-lf80-error-handling)
   * [2.9. /LF90/ Installation Wizard](#29-lf90-installation-wizard)
