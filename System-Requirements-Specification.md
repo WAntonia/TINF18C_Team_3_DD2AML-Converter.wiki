@@ -103,7 +103,7 @@ The „File validation“ shall check if the import file is serializable. In cas
 | filepath | absolute location of the import file |
 
 ### 2.3. /LF30/ Conversion
-The main feature is to convert IODD and CSP+ files into AML-files. Therefore, the “Conver-sion” shall check the certain features of each file format and convert them into the AML no-tation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “AML Packager”.
+The main feature is to convert IODD and CSP+ files into AML-files. Therefore, the “Conversion” shall check the certain features of each file format and convert them into the AML notation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “AML Packager”.
 
 | Input field | Value Range |
 |------------|----------------|
@@ -120,7 +120,7 @@ The “AML Packager” shall collect all files and resources and create the requ
 | filename (optional)| filename of resulting AMLX package |
 
 ### 2.5. /LF50/ Library
-The Library shall be used on its own, so developers can use it in their projects. So after con-verting the given DD-file, the resulting AML file will be either returned as a string or stored with its dependencies in an AML package.
+The Library shall be used on its own, so developers can use it in their projects. So after converting the given DD-file, the resulting AML file will be either returned as a string or stored with its dependencies in an AML package.
 
 | Input field | Value Range |
 |------------|----------------|
