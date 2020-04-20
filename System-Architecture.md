@@ -101,6 +101,7 @@ The system can be divided into two main parts. The execution layer, where the ac
 
 The presentation layer is divided into the two different ways to access the library that contains the conversion rules to generate the requested AML file.
 The first option is the command-line interface and the second the graphical user interface. The GUI will ensure using the library is accessible to the user who is not familiar or comfortable with a CLI.
+
 The second main section is the execution layer that can be divided into the two parts Converter and AML Packager. These two parts combined form the Library that can work as its own and could be used as a stand-alone library by developers.
 
 The Converter module has some tasks to fulfill: First of all it must analyze the format of the given file and check if it is one of the listed ones (IODD, CSP+ and GSD).
