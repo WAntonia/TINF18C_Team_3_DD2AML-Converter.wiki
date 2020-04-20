@@ -4,8 +4,8 @@
 - [2. System Overview](#2system-overview)
   * [2.1. System Environment](#21system-environment)
   * [2.2. Software Environment](#22software-environment)
+  * [2.3. Guality Goals](#23quality-goals)
 - [3. Architectural Concept](#3architectural-concept)
-  * [3.1. Quality Goals](#31quality-goals)
   * [3.2. Architectural Model](#32--architectural-model)
 - [4. Systemdesign](#4systemdesign)
 - [5. Subsystemspecification](#5subsystemspecification)
@@ -64,14 +64,30 @@ There also should be a command line tool and a tool with a graphical user interf
 **IODD**	IO Device Description describes the sensors and other participants in an IO-Link network.
 
 
-# 2.	System Overview
-The system will work as follows. The user specifies a file, the system checks the format of that file an validates the syntax. If the syntax is valid the system can either save a new AMLX package in the same directory of return the AML file as a string. 
+# 2. System Overview
+The system will work as follows: The user specifies a DD-file, the system checks the format of that file and validates the syntax. If the syntax is valid the system performs the conversion to the AML format and the result can either be saved as new AMLX package in the same directory or be returned the AML file as a string. 
 
 ## 2.1.	System Environment
-There will be two ways to use the converter. Both require that the supplied file is valid. The first is the library which can be implemented into other projects. This will save an AMLX package to a specified location. The second is the CLI or the GUI. They will give the user the option to either create an AMLX package or just an AML file. 
+There will be two ways to use the library which contains the transformation rules: As a stand-alone library or as a CLI or GUI Tool. Both require that the supplied DD-file is valid. 
+The first is the library which can be implemented into other projects. So other developers can use the conversion rules and use them for their own projects and define how the result should be used.
+The second is the CLI or the GUI. They will give the user access to the library and the option to either create an AMLX package or just an AML file. Both can be loaded in the AutomationML editor.
 
 ## 2.2.	Software Environment
-The system requires the .NET framework version 4.7 and up in order to run. That framework only works on Windows 7 or later. The library can be implemented into any kind of software that utilises the .NET framework 4.7 or later. 
+The system requires the .NET framework version 4.7 and up in order to run. That framework only works on Windows 7 or later. The library can be implemented into any kind of software that utilities the .NET framework 4.7 or later. 
+
+## 2.3.	Quality Goals
+The following quality goals listed below should be achieved by the following architecture.
+
+### 2.3.1. Usability
+By offering different tools for different operating scenarios, a high degree of user-friendliness is achieved for every type of user. This means, developers, can work with the conversion 
+rules contained in the library and users can either work with the command line interface or when they prefer it, with the graphical user interface.
+
+### 2.3.2. Maintainability
+To divide the software into these smaller modules should help to make the software easier to analyze, maintain and modify.
+
+### 2.3.3. Portability
+The software and the library should be portable. This means that the functionality to convert a DD file to AML/AMLX should be easily integrable by other software products. This is achieved by the three different use cases of the “DD2AML-Converter”. 
+
 
 # 3.	Architectural Concept
 
@@ -87,18 +103,6 @@ The second part is the CLI. It will be one way to connect the user to the system
 
 The third part is the GUI. It will ensure using the converter is accessible to the user who are not familiar or comfortable with a CLI.
 
-
-## 3.1.	Quality Goals
-The following quality goals should be achieved by this architecture.
-
-### 3.1.1.	Usability
-By offering different tools for different operating scenarios, a high degree of user-friendliness is to be achieved for every type of user.
-
-### 3.1.2.	Maintainability
-To divide the software into these smaller modules should help to make the software easier to analyze, maintain and modify.
-
-### 3.1.3.	Portability
-The software and the library should be portable. This means that the functionality to convert a DD file to AML/AMLX should be easy integrable by other software products.
 
 ## 3.2.  Architectural Model
 
