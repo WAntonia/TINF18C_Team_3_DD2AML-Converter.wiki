@@ -111,7 +111,7 @@ In the second part of the Library, the AML packer will create an AMLX package. I
 
 There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
 
-## 3.2. Component diagramm 
+## 3.2. Component diagram 
 
 # 4.	Systemdesign
 
