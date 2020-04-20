@@ -1,5 +1,7 @@
 # Welcome to the DD2AML-Converter wiki!
 
+![Logo](https://user-images.githubusercontent.com/50714940/79757097-e0f91f80-831b-11ea-9681-fcf24288b423.png)
+
 ## The goals of this project
 
 For the conversion of device description files for Profinet devices (called PN-GSD) to AML, a tool called GSD2AML exist. GSDML is short for “General Station Description Markup Language” and AML is short for “Automation Markup Language”. Both formats are based on XML. 
