@@ -4,8 +4,9 @@
 * Moduldokumentation
    * [CLI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-CLI)
    * [GUI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-GUI)
-   * [Converter with Library](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-Conveter-with-Library)
-   * [Compressor](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-Compressor)
+   * [Library]()
+       *[Converter]()
+       *[AML Packager]()
    * [Logging](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Module:-Logging)
 * [Systemtestplan](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
 * [Systemtestreport](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestreport)
