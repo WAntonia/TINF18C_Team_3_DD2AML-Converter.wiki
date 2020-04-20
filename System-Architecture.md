@@ -32,17 +32,37 @@
 
 # 1.	Introduction
 
-The goal of this project is to develop a software which supports the conversion from an IODD or CSP+ file to an AML file or respectively an AMLX package. The main part of this software should be a library that can perform such a conversion. There also should be a command line tool and a tool with a graphical user interface, which use this library to convert DD files. The whole software is dedicated to the .NET-Platform 4.7 or later.
+The goal of this project is to develop a software that supports the conversion from an IODD or CSP+ file to an AML file or respectively an AMLX package.  The main part of this software should be a library that can perform such a conversion. 
+There also should be a command line tool and a tool with a graphical user interface, which use this library to convert DD files.
+
 
 ## 1.1.	Glossar
 
+**.NET**	The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
+
+
 **AML**	Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
 
-**.NET** The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
 
-**CLI**	The Command Line Interface from Microsoft Windows.
+**AML DD** 	AML Device Description
+
+
+**AMLX** 		AML Package
+
+
+**CLI**	The Command Line Interface from Microsoft Windows
+
+
+**GSD** 		General-Station-Description
+
 
 **GUI**	Graphical User Interface
+
+
+**CSP+**	The control and communication profile CSP+ is a specification and description file that contains and provides the necessary data for CC-Link family compatible devices for commissioning, operation and maintenance.
+
+**IODD**	IO Device Description describes the sensors and other participants in an IO-Link network.
+
 
 # 2.	System Overview
 The system will work as follows. The user specifies a file, the system checks the format of that file an validates the syntax. If the syntax is valid the system can either save a new AMLX package in the same directory of return the AML file as a string. 
