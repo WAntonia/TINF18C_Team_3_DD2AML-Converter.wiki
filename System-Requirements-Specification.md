@@ -88,32 +88,30 @@ The software includes a library that can be integrated into other software, a co
 # 2. Product Requirements
 The following functionalities shall be supported by the system.
 
-### 2.1. /LF10/ Format analysis
-Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD or CSP+ file. The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file. Otherwise, it will continue with the “Input validation".
+### 2.1. /LF10/ File format analysis
+Before starting the conversion to AML, it is necessary to import the file the user wants to convert. Therefore, the user selects an IODD or CSP+ file. The component shall check if it is one of the listed formats and recognize it as one of the given formats. In case of violation, the user is asked to import another file. Otherwise, it will continue with the “File validation".
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 
-### 2.2. /LF20/ Input validation
-The „Input validation“ shall check if the import file is serializable. In case of a successful serialization, the import file is considered valid and the file shall be checked for essential data in regard to the conversion. If such data is missing an error shall be reported. Otherwise, the file will be accepted.
+### 2.2. /LF20/ File validation
+The „File validation“ shall check if the import file is serializable. In case of a successful serialization, the import file is considered valid and the file shall be checked for essential data regarding the conversion. If such data is missing an error shall be reported. Otherwise, the file will be accepted.
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 
 ### 2.3. /LF30/ Conversion
-The main feature is to convert IODD and CSP+ files into AML-files. Therefore, the Conversion shall check the certain features of each file format and convert them into the AML notation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “Compressor”.
+The main feature is to convert IODD and CSP+ files into AML-files. Therefore, the “Conver-sion” shall check the certain features of each file format and convert them into the AML no-tation. The conversion results are either returned as a string or stored with its dependencies in an AMLX package. This procedure is described in the component “AML Packager”.
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 | filetype | the file is either IODD or CSP+ |
-| outputfilepath (optional) | location where the resulting AMLX package shall be stored |
-| filename (optional)| filename of resulting AMLX package |
 
-### 2.4. /LF40/ AMLX Packager
-The Compressor shall collect all files and resources and create the required AMLX package. The AMLX package will contain the generated AML file and all the corresponding files. The name and the output directory of the AMLX package are by default the same as those of the input file.
+### 2.4. /LF40/ AML Packager
+The “AML Packager” shall collect all files and resources and create the required AMLX. The package will contain the generated AML file and all the corresponding files. The name and the output directory of the AMLX are by default the same as those of the input file.
 
 | Input field | Value Range |
 |------------|----------------|
@@ -121,25 +119,25 @@ The Compressor shall collect all files and resources and create the required AML
 | outputfilepath (optional) | location where the resulting AMLX package shall be stored |
 | filename (optional)| filename of resulting AMLX package |
 
-### 2.5. /LF50/ File conversion library
-The library shall provide an API for the file conversion. After acceptance, the conversion shall be performed. The resulting AML file will be either returned as a string or stored with its dependencies in an AMLX package. For this, the library uses the “File import” and the “Conversion” component and eventually the “Compressor” to create the AMLX package. 
+### 2.5. /LF50/ Library
+The Library shall be used on its own, so developers can use it in their projects. So after con-verting the given DD-file, the resulting AML file will be either returned as a string or stored with its dependencies in an AML package.
 
 | Input field | Value Range |
 |------------|----------------|
 | filepath | absolute location of the import file |
 | return type | String or AMLX package |
 
-### 2.6. /LF60/ File conversion CLI
+### 2.6. /LF60/ Command Line Interface
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
-### 2.7. /LF70/ File conversion GUI
+### 2.7. /LF70/ Graphical User Interface
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
 
 ### 2.8. /LF80/ Error handling
 The software shall be able to provide the user with understandable error messages. Therefore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
 
 ### 2.9. /LF90/ Installation wizard
-The software shall be installed using an installation wizard (File Conversion GUI).
+The software shall be installed using an installation wizard (Graphical User Interface).
 
 
 # 3. Product Data
