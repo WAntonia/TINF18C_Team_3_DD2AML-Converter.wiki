@@ -6,7 +6,8 @@
   * [2.2. Software Environment](#22software-environment)
   * [2.3. Guality Goals](#23quality-goals)
 - [3. Architectural Concept](#3architectural-concept)
-  * [3.2. Architectural Model](#32--architectural-model)
+  * [3.1. Architectural Model](#31--architectural-model)
+  * [3.2. Component diagram](#32--component-diagram)
 - [4. Systemdesign](#4systemdesign)
 - [5. Subsystemspecification](#5subsystemspecification)
   * [5.1. <MOD.001>: DD2AML.lib](#51mod001-dd2amllib)
@@ -33,8 +34,7 @@
 # 1.	Introduction
 
 The goal of this project is to develop a software that supports the conversion from an IODD or CSP+ file to an AML file or respectively an AMLX package.  The main part of this software should be a library that can perform such a conversion. 
-There also should be a command line tool and a tool with a graphical user interface, which use this library to convert DD files.
-
+There also should be a command-line tool and a tool with a graphical user interface, which uses this library to convert DD files.
 
 ## 1.1.	Glossar
 
@@ -91,24 +91,27 @@ The software and the library should be portable. This means that the functionali
 
 # 3.	Architectural Concept
 
-The system will be based on previous efforts by a team of students who created some-thing very similar, namely a converter for GSDML files. It can be divided into three modules. 
+The system will be based on previous efforts by a team of students who created something very similar, namely a converter for GSDML files.
 
-The first part is the library where the conversion will take place. 
-It will have a module to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this module will throw an exception an terminate the process.
-The next module is responsible for the actual conversion. There will be specific conversion-rules for each of the three initial formats. There will be a function to create an AML-X package and one to create just the AML file. 
-Another module will contain the logic to collect all the dependencies of the AML file and save them all to a new directory. This directory will them have compressed into an AML-X package.
-There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
+## 3.1.  Architectural Model
 
-The second part is the CLI. It will be one way to connect the user to the system.
-
-The third part is the GUI. It will ensure using the converter is accessible to the user who are not familiar or comfortable with a CLI.
-
-
-## 3.2.  Architectural Model
+The system can be divided into two main parts. The execution layer, where the actual con-version takes place and the presentation layer, which makes the execution layer accessible for the user.
 
 <img width="400" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79257045-529f1c80-7e89-11ea-96f6-0acc08c3880b.png">
 
-The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible.
+The presentation layer is divided into the two different ways to access the library that contains the conversion rules to generate the requested AML file.
+The first option is the command-line interface and the second the graphical user interface. The GUI will ensure using the library is accessible to the user who is not familiar or comfortable with a CLI.
+The second main section is the execution layer that can be divided into the two parts Converter and AML Packager. These two parts combined form the Library that can work as its own and could be used as a stand-alone library by developers.
+
+The Converter module has some tasks to fulfill: First of all it must analyze the format of the given file and check if it is one of the listed ones (IODD, CSP+ and GSD).
+It also has to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this will throw an exception and terminate the process. 
+The next task is the actual conversion. There will be specific conversion-rules for each of the three initial formats to generate the corresponding AML file.
+
+In the second part of the Library, the AML packer will create an AMLX package. It contains the logic to collect all the dependencies of the AML file and save them all to a new directory.
+
+There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
+
+## 3.2. Component diagramm 
 
 # 4.	Systemdesign
 
