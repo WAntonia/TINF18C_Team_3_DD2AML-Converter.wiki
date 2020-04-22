@@ -93,7 +93,7 @@ The software and the library should be portable. This means that the functionali
 
 The system will be based on previous efforts by a team of students who created something very similar, namely a converter for GSDML files.
 
-## 3.1.  Architectural Model
+## 3.1. Architectural Model
 
 The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible for the user.
 
@@ -104,7 +104,7 @@ The first option is the command-line interface and the second the graphical user
 
 The second main section is the execution layer that can be divided into the two parts Converter and AML Packager. These two parts combined form the Library that can work as its own and could be used as a stand-alone library by developers.
 
-## 3.2. Component diagram 
+## 3.2. Component diagram
 
 <img width="1000" alt="Component Diagram" src="https://user-images.githubusercontent.com/50714940/79976480-fb0e3b80-849c-11ea-8ab9-0c87b6960922.jpeg">
 
