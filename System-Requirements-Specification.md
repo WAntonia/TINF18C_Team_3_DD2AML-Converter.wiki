@@ -83,7 +83,7 @@ The software includes a library that can be integrated into other software, a co
 |**Involved roles:**|Developer and library|
 |**Triggering Event:**|Developer wants to implement a conversion function to his project.|
 
-<img width="400" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/50714940/79948977-16655080-8475-11ea-8e98-95d84cad5872.png">
+<img width="300" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/50714940/79948977-16655080-8475-11ea-8e98-95d84cad5872.png">
 
 # 2. Product Requirements
 The following functionalities shall be supported by the system.
