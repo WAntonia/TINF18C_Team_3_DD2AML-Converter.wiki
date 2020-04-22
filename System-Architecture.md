@@ -110,7 +110,7 @@ The second main section is the execution layer that can be divided into the two 
 
 The main module of the whole DD2AML Converter is the Library. It is divided into two components. Together they can work as a stand-alone library to fulfill the task of converting a DD-file into the corresponding AML file and create the AMLX package.
 
-The Converter module has some tasks to fulfil: First of all it must analyse the format of the given file and check if it is one of the listed ones (IODD, CSP+ and GSD).
+The Converter module has some tasks to fulfill: First of all it must analyze the format of the given file and check if it is one of the listed ones (IODD, CSP+ and GSD).
 It also has to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this will throw an exception and terminate the process. 
 The next task is the actual conversion. There will be specific conversion-rules for each of the three initial formats to generate the corresponding AML file.
 
