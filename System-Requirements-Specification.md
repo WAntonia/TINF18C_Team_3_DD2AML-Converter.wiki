@@ -133,6 +133,8 @@ The user can start the conversion with the command-line interface to interact wi
 ### 2.7. /LF70/ Graphical User Interface
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
 
+<img width="450" alt="Graphical User Interface" src="https://user-images.githubusercontent.com/50714940/79977735-08c4c080-849f-11ea-8d60-7f3f7c81e9c7.jpeg">
+
 ### 2.8. /LF80/ Error handling
 The software shall be able to provide the user with understandable error messages. Therefore, an error mechanism is implemented. It should be comprehensible what type of problem occurred, so users and other developers who use the library can handle errors easily.
 
