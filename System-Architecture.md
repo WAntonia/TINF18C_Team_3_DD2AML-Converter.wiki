@@ -8,7 +8,7 @@
 - [3. Architectural Concept](#3architectural-concept)
   * [3.1. Architectural Model](#31--architectural-model)
   * [3.2. Component diagram](#32--component-diagram)
-- [4. Systemdesign](#4systemdesign)
+- [4. System design](#4system-design)
 - [5. Subsystemspecification](#5subsystemspecification)
   * [5.1. <MOD.001>: DD2AML.lib](#51mod001-dd2amllib)
   * [5.2. <SUBMOD.001.002>: Converter logic](#52submod001002-converter-logic)
@@ -95,7 +95,7 @@ The system will be based on previous efforts by a team of students who created s
 
 ## 3.1.  Architectural Model
 
-The system can be divided into two main parts. The execution layer, where the actual con-version takes place and the presentation layer, which makes the execution layer accessible for the user.
+The system can be divided into two main parts. The execution layer, where the actual conversion takes place and the presentation layer, which makes the execution layer accessible for the user.
 
 <img width="400" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79961521-22f2a480-8487-11ea-811a-ba87d6f6b19a.jpeg">
 
@@ -104,19 +104,23 @@ The first option is the command-line interface and the second the graphical user
 
 The second main section is the execution layer that can be divided into the two parts Converter and AML Packager. These two parts combined form the Library that can work as its own and could be used as a stand-alone library by developers.
 
-The Converter module has some tasks to fulfill: First of all it must analyze the format of the given file and check if it is one of the listed ones (IODD, CSP+ and GSD).
-It also has to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this will throw an exception and terminate the process. 
-The next task is the actual conversion. There will be specific conversion-rules for each of the three initial formats to generate the corresponding AML file.
-
-In the second part of the Library, the AML packer will create an AMLX package. It contains the logic to collect all the dependencies of the AML file and save them all to a new directory.
-
-There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
-
 ## 3.2. Component diagram 
 
 <img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79964181-9f3ab700-848a-11ea-8389-84965cd70cae.jpg">
 
-# 4.	Systemdesign
+The main module of the whole DD2AML Converter is the Library. It is divided into two components. Together they can work as a stand-alone library to fulfill the task of converting a DD-file into the corresponding AML file and create the AMLX package.
+
+The Converter module has some tasks to fulfil: First of all it must analyse the format of the given file and check if it is one of the listed ones (IODD, CSP+ and GSD).
+It also has to validate the input file with a parser. In case the file is corrupted or contains invalid syntax, this will throw an exception and terminate the process. 
+The next task is the actual conversion. There will be specific conversion-rules for each of the three initial formats to generate the corresponding AML file.
+
+In the second part of the Library, the AML packer will create an AMLX package. It contains the logic to collect all the dependencies of the AML file and save them all to a new directory. It uses the AML Engine to get the task done.
+
+The components CLI and GUI allow the user to access the library and to interact with the other components.
+
+There will also be logging with a logger interface that will be implemented in the other modules to log the errors and warnings that may occur.
+
+# 4.	System design
 
 <img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79961600-4158a000-8487-11ea-831b-91e0fd632fde.jpeg">
 
