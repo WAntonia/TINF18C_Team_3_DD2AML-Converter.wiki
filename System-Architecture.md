@@ -114,7 +114,7 @@ There will also be logging with a logger interface that will be implemented in t
 
 ## 3.2. Component diagram 
 
-<img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79962158-030fb080-8488-11ea-9244-53b78233ad5e.jpeg">
+<img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79964181-9f3ab700-848a-11ea-8389-84965cd70cae.jpg">
 
 # 4.	Systemdesign
 
