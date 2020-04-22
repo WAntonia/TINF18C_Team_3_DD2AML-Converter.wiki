@@ -97,7 +97,7 @@ The system will be based on previous efforts by a team of students who created s
 
 The system can be divided into two main parts. The execution layer, where the actual con-version takes place and the presentation layer, which makes the execution layer accessible for the user.
 
-<img width="400" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79257045-529f1c80-7e89-11ea-96f6-0acc08c3880b.png">
+<img width="400" alt="Architecture Model" src="https://user-images.githubusercontent.com/50714940/79961521-22f2a480-8487-11ea-811a-ba87d6f6b19a.jpeg">
 
 The presentation layer is divided into the two different ways to access the library that contains the conversion rules to generate the requested AML file.
 The first option is the command-line interface and the second the graphical user interface. The GUI will ensure using the library is accessible to the user who is not familiar or comfortable with a CLI.
