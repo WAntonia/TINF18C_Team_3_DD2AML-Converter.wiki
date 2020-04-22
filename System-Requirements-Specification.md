@@ -59,7 +59,7 @@ The software includes a library that can be integrated into other software, a co
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the command line|
 
-<img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/56505951/68155718-837a3d80-ff4a-11e9-98a9-b7d6e30547c7.png">
+<img width="400" alt="UseCase_CommandLine_Detailliert" align=center src="https://user-images.githubusercontent.com/50714940/79948489-4102d980-8474-11ea-8045-51201f3acd57.png">
 
 ### 1.2.2. <UC.002> File conversion GUI
 |Related Business Process: |<BP.001>: File conversion|
