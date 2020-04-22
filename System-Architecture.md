@@ -116,7 +116,7 @@ There will also be logging with a logger interface that will be implemented in t
 
 # 4.	Systemdesign
 
-<img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79256360-28992a80-7e88-11ea-949d-1be648783f8e.png">
+<img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79961600-4158a000-8487-11ea-831b-91e0fd632fde.jpeg">
 
 # 5.	Subsystemspecification
 ## 5.1.	<MOD.001>: DD2AML.lib
