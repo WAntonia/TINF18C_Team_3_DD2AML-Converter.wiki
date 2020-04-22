@@ -59,7 +59,7 @@ The software includes a library that can be integrated into other software, a co
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the command line|
 
-<img width="400" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/50714940/79948489-4102d980-8474-11ea-8045-51201f3acd57.png">
+<img width="450" alt="UseCase_CommandLine_Detailliert" src="https://user-images.githubusercontent.com/50714940/79948489-4102d980-8474-11ea-8045-51201f3acd57.png">
 
 ### 1.2.2. <UC.002> File conversion GUI
 |Related Business Process: |<BP.001>: File conversion|
@@ -83,7 +83,7 @@ The software includes a library that can be integrated into other software, a co
 |**Involved roles:**|Developer and library|
 |**Triggering Event:**|Developer wants to implement a conversion function to his project.|
 
-<img width="300" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/50714940/79948977-16655080-8475-11ea-8e98-95d84cad5872.png">
+<img width="250" alt="UseCase_Library_Detailliert" src="https://user-images.githubusercontent.com/50714940/79948977-16655080-8475-11ea-8e98-95d84cad5872.png">
 
 # 2. Product Requirements
 The following functionalities shall be supported by the system.
