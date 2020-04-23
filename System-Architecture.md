@@ -127,76 +127,75 @@ There will also be logging with a logger interface that will be implemented in t
 # 5.	Subsystemspecification
 ## 5.1.	<MOD.001>: DD2AML.lib
 
-This Module is the most important Module because it contains the logic for converting the input file to a AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies.
+This Module is the most important module because it contains the logic for converting the input file to an AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies.
 
 |<MOD.001>|DD2AML.lib|
 |--------------------------|-|
-|**System requirements covered** <img width=7/>| /LF50/, /LF80/ |
-|**Service**|- Handle incoming conversion requests <br> - Return the file/ package |
+|**System requirements covered** <img width=5/>| /LF50/, /LF80/ |
+|**Service**| - Handle incoming conversion requests <br> - Return the file/ package |
 |**Interfaces**| - Function that has the input format, the path to the input file and the path for the output AMLX package <br> - Function that has the input format, the path to the input file and returns a AML file as a string|
 |**External Data**|- Input file <br> - Output file / package|
 |**Storage location**| TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/ |
-|**Open Points**|-|
 
 ## 5.2.	<SUBMOD.001.002>: Converter
+
 This module performs the conversion. It takes the information from one of the format-classes and builds the AML accordingly.
 
-|<SUBMOD.001.002>|Converter logic|
-|--------------------------|---------------------------------|
-|**System requirements covered**|/LF30/|
-|**Service**|- Convert to AML file <br> - Return AML file|
-|**Interfaces**| - IODDClass <br> - ESIClass <br> - CSP+Class <br> - Output AML file structure|
+|<SUBMOD.001.002>|Converter |
+|----|---|
+|**System requirements covered**|/LF10/, /LF20/, /LF30/ <img width=550/>|
+|**Service**|- Analyse the format type of the file <br> - Read and parse input file (file validation) <br> - Convert to AML file <br> - Return AML file |
+|**Interfaces**| - IODD Class <br> - CSP+ Class <br> - Output AML file structure|
 |**External Data**|- Input data from format-class <br> - Output AML file structure|
-|**Storage location**|Not yet available|
-|**Open Points**|-|
-
+|**Storage location**| TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/Converter.cs |
 
 ## 5.3.	<SUBMOD.001.003>: AML Packager
-This Module collects al the dependencies and builds an AMLX package from the AML file and all additional referenced resources.
 
-|<MOD.002>|Compressor|
-|--------------------------|-|
-|**System requirements covered**|/LF40/|
+This module collects all the dependencies and builds an AMLX package from the AML file and all additional referenced resources.
+
+|<SUBMOD.001.003>| AML Packager|
+|----------|---|
+|**System requirements covered**| /LF40/ <img width=650/>|
 |**Service**|- Collect all referenced resources <br> - Compress the collected data into AMLX package|
 |**Interfaces**| - File references in AML of input file|
 |**External Data**|- AML file <br> - Input file <br> - AMLX package|
-|**Storage location**|Not yet available|
-|**Open Points**|-|
+|**Storage location**| TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/AMLPackager.cs |
 
 ## 5.4.	<MOD.003>: Command Line Tool
-This module is about the command-line tool. It specifies and implements the exact input and output for the command-line interface.
+
+This module is about the Command Line Tool. It specifies and implements the exact input and output for the command line interface.
 
 |<MOD.003>|Command Line Tool|
 |--------------------------|-|
-|**System requirements covered**|/LF80/|
+|**System requirements covered** <img width=5/>| /LF60/ <img width=670/>|
 |**Service**|- Handle user input <br> - Display information to the user <br> - Handle all kinds of upcoming exceptions (Corrupted DD file, failed conversion, failed compression, ...)|
 |**Interfaces**| - User input (Parameters, DD file path, AMLX output path, ...) <br> - Command line interface (Tool, provided by Windows)|
-|**External Data**|- Converter library|
-|**Storage location**|Not yet available|
-|**Open Points**|-|
+|**External Data**|- Library <br> - Logging |
+|**Storage location**| TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.CLI/ |
 
 ## 5.5.	<MOD.004>: Graphical User Interface
+
 This module is all about the graphical tool. It specifies and implements the graphical user interface and manages all possible in- and outputs.
 
-|<MOD.004>|GUI Tool|
+|<MOD.004>| Graphical User Interface |
 |--------------------------|-|
-|**System requirements covered**|/LF90/|
-|**Service**|- Handle user input <br> - Handle all possible outputs, including any kind of occuring exceptions <br> - Display a graphical user interface to the user|
-|**Interfaces**| - User input (DD file path, AMLX output path, trigger to start conversion) <br> - Self-defined graphical interface|
-|**External Data**|- Converter library|
-|**Storage location**|Not yet available|
-|**Open Points**|-|
+|**System requirements covered**| /LF70/ <img width=650/> |
+|**Service**| - Display a graphical user interface to the user <br> - Handle user input <br> - Handle all possible outputs, including any kind of occuring exceptions |
+|**Interfaces**| - User input (DD file path, AMLX output path, trigger to start conversion) <br> - Self-defined graphical interface |
+|**External Data**|- Library <br> - Logging |
+|**Storage location**| TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Gui/ |
 
 ## 5.6.	<MOD.005>: Logging
 
-|<MOD.005>|Logging|
+The logging module provides the logic for logging the systems status and its current state. This information will help the users to understand the converting process and achieve error information if necessary.
+
+|<MOD.005>| Logging |
 |--------------------------|-|
-|**System requirements covered**|-|
+|**System requirements covered**| /LF80/ <img width=650/>|
 |**Service**|- Specifying an interface for a logger that can be used within the Converter library  <br> - Implementing a logger based on the interface for the command line tool  <br> - Implementing a logger based on the interface for the GUI tool|
-|**Interfaces**| - CLI <br> - GUI|
+|**Interfaces**| - self-defined interface for logger |
 |**External Data**|- Log file|
-|**Storage location**|Not yet available|
-|**Open Points**|-|
+|**Storage location**| - TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.CLI/Logger.cs <br> - TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Gui/Logger.cs <br> - TINF18C_Team_3_DD2AML-Convert-er/SOURCE/src/DD2Aml.Lib/Logging/ILoggingService.cs |
 
 # 6.	Technical Concepts
 
