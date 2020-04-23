@@ -10,7 +10,7 @@
   * [3.2. Component diagram](#32-component-diagram)
 - [4. System design](#4system-design)
 - [5. Subsystemspecification](#5subsystemspecification)
-  * [5.1. <MOD.001>: DD2AML.lib](#51mod001-dd2amllib)
+  * [5.1. <MOD.001>: Library](#51mod001-library)
   * [5.2. <SUBMOD.001.002>: Converter](#52submod001002-converter)
   * [5.3. <SUBMOD.001.003>: AML Packager](#53submod001003-aml-packager)
   * [5.4. <MOD.003>: Command Line Tool](#54mod003-command-line-tool)
@@ -125,11 +125,11 @@ There will also be logging with a logger interface that will be implemented in t
 <img width="1000" alt="System Design" src="https://user-images.githubusercontent.com/50714940/79961600-4158a000-8487-11ea-831b-91e0fd632fde.jpeg">
 
 # 5.	Subsystemspecification
-## 5.1.	<MOD.001>: DD2AML.lib
+## 5.1.	<MOD.001>: Library
 
 This Module is the most important module because it contains the logic for converting the input file to an AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies.
 
-|<MOD.001>|DD2AML.lib|
+|<MOD.001>| Library |
 |--------------------------|-|
 |**System requirements covered** <img width=5/>| /LF50/, /LF80/ |
 |**Service**| - Handle incoming conversion requests <br> - Return the file/ package |
@@ -141,7 +141,7 @@ This Module is the most important module because it contains the logic for conve
 
 This module performs the conversion. It takes the information from one of the format-classes and builds the AML accordingly.
 
-|<SUBMOD.001.002>|Converter |
+|<SUBMOD.001.002>| Converter |
 |----|---|
 |**System requirements covered**|/LF10/, /LF20/, /LF30/ <img width=550/>|
 |**Service**|- Analyse the format type of the file <br> - Read and parse input file (file validation) <br> - Convert to AML file <br> - Return AML file |
