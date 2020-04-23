@@ -52,7 +52,7 @@ From the users point of view the compressor should complete the following tasks:
 ## 3.2. Requirements
 The functional requirements mentioned in the SRS LF40 and part of LF80 are implemented by the Compressor module.
 
-According to the LF40 three different exercise shall be accomplished: Collect all the neces-sary resources like the original DD-file, create the required AMLX package and store it at the given output directory. The default directory for the generated package is the same as those of the input file.
+Furthermore the module should fulfill the requirements specified in LF80. The user or any other developer working on the project should receive meaningful exception and error messages that help to identify an eventually occurring problem.
 
 The resulting AMLX package should contain all the dependencies of the AML file:
 1. All graphic files which were used by the original DD-file
@@ -60,30 +60,30 @@ The resulting AMLX package should contain all the dependencies of the AML file:
 3. The original file itself
 4. The generated AML file corresponding to the original DD-file
 
-Furthermore the module should fulfil the requirements specified in LF80. The user or any other developer working on the project should receive meaningful exception and error mes-sages that help to identify the problem.
+Furthermore the module should fulfill the requirements specified in LF80. The user or any other developer working on the project should receive meaningful exception and error messages that help to identify the problem.
 
 ## 3.3. Module Context
-The Compressor Module is called from the “Converter” module when it has successfully finished converting the given DD-file into the AML specification. The “Converter’” also provides the necessary information regarding to all resources needed for the AMLX package and the desired output path.
-A existing library can be used to fulfil the task of generating an AMLX package. It be-longs to the AML.Engine NUGet package and it is part of the class “AML.Engine.AmlObjects.AutomationMLContainer.” It is shown as a component in the diagram as well.
+The Compressor Module is called from the “Converter” module when it has successfully finished converting the given DD-file into the AML specification. The “Converter’” also provides the necessary information regarding all resources needed for the AMLX package and the desired output path.
+An existing library can be used to fulfill the task of generating an AMLX package. It is part of the class “AML.Engine.AmlObjects.AutomationMLContainer” and shown as a component in the diagram as well.
 After building the required AMLX package the Compressor returns the output path to the calling module.
 
-![Komponentendiagramm_Compressor](https://user-images.githubusercontent.com/50714940/79440650-8e93c800-7fd6-11ea-9bf9-28d90426be75.png)
+![Komponentendiagramm_AML_Packager](https://user-images.githubusercontent.com/50714940/80133905-3e9c9e80-859e-11ea-90d5-fa8000f9102a.jpg)
 
 # 4. Analysis
-The main goal for this module is to create the AMX package. This process contains packaging all required dependencies regarding to the generated AML file and the AML file itself.
+The main goal of this module is to create the AMLX package. This process contains packaging all required dependencies regarding to the generated AML file and the AML file itself.
 
-The module needs therefore some information: The desired output directory, the all the dependencies and the AML file.
+Therefore, the module needs some information: The desired output directory, all the dependencies and the AML file.
 
 There are some problems that need to be considered for the implementation: An AMLX package with the same name could already exits at the given output path. In this case there shall be the option to overwrite the existing package.
-The module assumes that the AML file is correct and the list of all given dependencies is complete. However, it needs to find all of the listed files and transfer them to a central place to generate the package. For this purpose the Windows Temp directory is suita-ble.
+The module assumes that the AML file is correct and the list of all given dependencies is complete. However, it needs to find all of the listed files and transfer them to a central place to generate the package. For this purpose the Windows Temp directory is suitable.
 
 To complete the packaging, an existing library can be used. It is part of the AML.Engine NUGet package and can be found in the class “AML.Engine.AmlObjects.AutomationMLContainer.”
 
 # 5. Design
 ## 5.1. Risks
-The Compressor module interacts with the Converter module and while it assumes that all the given information is correct that could be wrong. This would lead to an incom-plete AMLX package or even to a incorrect AML file.
-These problems can be minimised by performing test on all the modules, described in each module documentation and the System Test Plan and the System Test Report.
-One of the biggest problems that could occur working with this module regards the op-erating system. It is possible that right to access the file system and special directories are missing. This risk can be minimised by starting the program with administrator priv-ileges. When users try to start the program without sufficient rights, the user receives a suitable error message.
+The Compressor module interacts with the Converter module and while it assumes that all the given information is correct that could be wrong. This would lead to an incomplete AMLX package or even to an incorrect AML file.
+These problems can be minimized by performing tests on all the modules, described in each module documentation and the System Test Plan and the System Test Report.
+One of the biggest problems that could occur working with this module regards the operating system. It is possible that the right to access the file system and special directories are missing. This risk can be minimized by starting the program with administrator privileges. When users try to start the program without sufficient rights, the user receives a suitable error message.
 
 # 6. Implementation
 
