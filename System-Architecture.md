@@ -11,10 +11,10 @@
 - [4. System design](#4system-design)
 - [5. Subsystemspecification](#5subsystemspecification)
   * [5.1. <MOD.001>: DD2AML.lib](#51mod001-dd2amllib)
-  * [5.2. <SUBMOD.001.002>: Converter logic](#52submod001002-converter-logic)
-  * [5.3. <MOD.002>: Compressor](#53mod002-compressor)
+  * [5.2. <SUBMOD.001.002>: Converter](#52submod001002-converter)
+  * [5.3. <SUBMOD.001.003>: AML Packager](#53submod001003-aml-packager)
   * [5.4. <MOD.003>: Command Line Tool](#54mod003-command-line-tool)
-  * [5.5. <MOD.004>: GUI Tool](#55mod004-gui-tool)
+  * [5.5. <MOD.004>: Graphical User Interface](#55mod004-graphical-user-interface)
   * [5.6. <MOD.005>: Logging](#56mod005-logging)
 - [6.	Technical Concepts](#6technical-concepts)
   * [6.1. Persistence](#61persistence)
@@ -126,18 +126,19 @@ There will also be logging with a logger interface that will be implemented in t
 
 # 5.	Subsystemspecification
 ## 5.1.	<MOD.001>: DD2AML.lib
-This Module contains the logic for converting the input file to a AML file.
+
+This Module is the most important Module because it contains the logic for converting the input file to a AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies.
 
 |<MOD.001>|DD2AML.lib|
 |--------------------------|-|
-|**System requirements covered** <img width=7/>|/LF10/, /LF20/, /LF30/, /LF40/|
-|**Service**|- Read and parse input file <br> - Convert to AML file / AMLX package <br> - Return the file/ package|
+|**System requirements covered** <img width=7/>| /LF50/, /LF80/ |
+|**Service**|- Handle incoming conversion requests <br> - Return the file/ package |
 |**Interfaces**| - Function that has the input format, the path to the input file and the path for the output AMLX package <br> - Function that has the input format, the path to the input file and returns a AML file as a string|
 |**External Data**|- Input file <br> - Output file / package|
-|**Storage location**|Not yet available|
+|**Storage location**| TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/ |
 |**Open Points**|-|
 
-## 5.2.	<SUBMOD.001.002>: Converter logic
+## 5.2.	<SUBMOD.001.002>: Converter
 This module performs the conversion. It takes the information from one of the format-classes and builds the AML accordingly.
 
 |<SUBMOD.001.002>|Converter logic|
@@ -150,7 +151,7 @@ This module performs the conversion. It takes the information from one of the fo
 |**Open Points**|-|
 
 
-## 5.3.	<MOD.002>: Compressor
+## 5.3.	<SUBMOD.001.003>: AML Packager
 This Module collects al the dependencies and builds an AMLX package from the AML file and all additional referenced resources.
 
 |<MOD.002>|Compressor|
@@ -174,7 +175,7 @@ This module is about the command-line tool. It specifies and implements the exac
 |**Storage location**|Not yet available|
 |**Open Points**|-|
 
-## 5.5.	<MOD.004>: GUI Tool
+## 5.5.	<MOD.004>: Graphical User Interface
 This module is all about the graphical tool. It specifies and implements the graphical user interface and manages all possible in- and outputs.
 
 |<MOD.004>|GUI Tool|
