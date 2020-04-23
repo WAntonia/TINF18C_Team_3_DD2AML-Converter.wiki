@@ -69,7 +69,7 @@ To communicate with the user the information is displayed either in the GUI or t
 
 # 5. Design
 ## 5.1. Risks
-This module is the most important part of the entire system, so the risk is the most important to be handled. If the conversion fails, the main purpose of the software is in danger.
+This module the main part of the entire system, so the risk is the most important to be handled. It contains the Converter that is responsible for the conversion. So, if the conversion fails, the main purpose of the software is in danger.
 So when the conversion is not able to complete, the user needs the most accurate message possible to adjust to the problem.
 Another risk is the failure of the “AML Packager” module whose result is needed to return to the user. So eventual errors must be handled with accurate messages to the user.
 
