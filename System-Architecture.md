@@ -106,7 +106,7 @@ The second main section is the execution layer that can be divided into the two 
 
 ## 3.2. Component diagram
 
-<img width="1000" alt="Component Diagram" src="https://user-images.githubusercontent.com/50714940/79976480-fb0e3b80-849c-11ea-8ab9-0c87b6960922.jpeg">
+<img width="1000" alt="Component Diagram" src="https://user-images.githubusercontent.com/50714940/80125141-9254bb00-8591-11ea-918a-a1fac3456b86.jpeg">
 
 The main module of the whole DD2AML Converter is the Library. It is divided into two components. Together they can work as a stand-alone library to fulfill the task of converting a DD-file into the corresponding AML file and create the AMLX package.
 
