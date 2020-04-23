@@ -41,28 +41,28 @@ The Module Documentation (MOD) describes the architecture, the interfaces and th
 
 # 3. Module Requirements
 ## 3.1. User View
-From the users point of the Logging module should implement the following aspects:
+From the users point of view the Logging module should implement the following aspects:
 1. Log information, warnings and error messages regarding the GUI tool in a log file.
 2. Log information, warnings and error messages regarding the CLI tool in a log file and as a console output.
-3. Providing a logging interface so using the library in other applications can be easily accom-plished.
+3. Providing a logging interface for the library.
 
 ## 3.2. Requirements
 The Logging module is linked with the requirements described in LF80.
-It requires the module to set up a possibility to provide the user with error information to han-dle problems. So this module needs to give access to the warnings and error information to the user. Therefore the GUI and the CLI need to be able to display this information. 
+It states that the module requires to set up a possibility to provide the user with error information to handle problems. Therefore the GUI and the CLI need to be able to display this information. 
 The information regarding the library shall be accessed by other developers too.
 
 ## 3.3. Module Context
-The Logging module interacts with all other modules. It is called every time an error occurs, a waring must be displayed or information about the program sequence should be logged.
-There is difference between the logging mechanism regarding the library, the GUI tool and the CLI.
+The Logging module interacts with most of the other modules. It is called every time an error occurs, a warning must be displayed or information about the program sequence should be logged.
+There is a difference between the logging mechanism regarding the library, the GUI tool and the CLI.
 
-![Komponentendiagramm_Converter_Logging](https://user-images.githubusercontent.com/50714940/79441183-3a3d1800-7fd7-11ea-96b5-9fcc3b5490df.png)
+![Komponentendiagramm_Logging](https://user-images.githubusercontent.com/50714940/80134150-9c30eb00-859e-11ea-826e-d42e01ebcb5f.jpg)
 
 # 4. Analysis
 This module deals with warnings, error messages and logging information about the program. This information shall be understandable to users and developers and should be sorted in one log file per execution.
 
 # 5. Design
 ## 5.1. Risks
-The Loging module uses the platform “NLog” as an external reference. The main func-tion of “NLog” is used so the risk of bugs or other changes in this interface is not very high.
+The Logging module uses the platform “NLog” as an external reference. Only the main function of “NLog” is used so the risk of bugs or other changes in this interface is not very high.
 
 # 6. Implementation
 
