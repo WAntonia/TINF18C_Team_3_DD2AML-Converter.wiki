@@ -70,7 +70,7 @@ After building the required AMLX package the Compressor returns the output path 
 ![Komponentendiagramm_AML_Packager](https://user-images.githubusercontent.com/50714940/80133905-3e9c9e80-859e-11ea-90d5-fa8000f9102a.jpg)
 
 # 4. Analysis
-The main goal of this module is to create the AMLX package. This process contains packaging all required dependencies regarding to the generated AML file and the AML file itself.
+The main goal of this module is to create the AMLX package. This process contains packaging all required dependencies regarding to the generated AML file and the AML file itself. The dependencies that refer to the given DD-file, are for example images that need to be considered and included in the package.
 
 Therefore, the module needs some information: The desired output directory, all the dependencies and the AML file.
 
