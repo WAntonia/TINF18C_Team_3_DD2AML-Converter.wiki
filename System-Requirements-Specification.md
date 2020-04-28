@@ -12,6 +12,7 @@
   * [2.7. /LF70/ Graphical User Interface](#27-lf70-graphical-user-interface)
   * [2.8. /LF80/ Error handling](#28-lf80-error-handling)
   * [2.9. /LF90/ Installation Wizard](#29-lf90-installation-wizard)
+  * [2.10. /LF100/ CAEX Version](#210-lf100-caex-version)
 - [3. Product Data](#3-product-data)
   * [3.1. /LD10/AML-DD](#31-ld10aml-dd)
   * [3.2. /LD20/AMLX Package](#32-ld20amlx-package)
@@ -140,6 +141,9 @@ The software shall be able to provide the user with understandable error message
 
 ### 2.9. /LF90/ Installation wizard
 The software shall be installed using an installation wizard (Graphical User Interface).
+
+### 2.10. /LF100/ CAEX Version
+The user shall decide which version of the AutomationML/CAEX he or she wants to have. So the software needs to give the opportunity to choose between the versions 2.15 and 3.0. The conversion into both AML/CAEX versions must be supported by the Library.
 
 
 # 3. Product Data
