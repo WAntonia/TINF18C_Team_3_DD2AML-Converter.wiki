@@ -56,6 +56,8 @@ The LF50 requirement states the Library shall be used as a stand-alone library f
 
 According to LF80 the system should include error handling. The Library shall give details about problems in form of helpful error messages both to the user and any other developers working with this software.
 
+The LF100 requires the implementation of the conversion into the two AML/CAEX versions 2.15 and 3.0.  The user decides the version, either CAEXV2.15 or CAEXV3.0. So, the library must guarantee the right header for the generated AML file corresponding to the given DD-file.
+
 ## 3.3. Module Context
 The Library is the main engine of the whole system. So all the other modules work together with the Library module.
 External systems can use the APIs provided to access the library directly.
