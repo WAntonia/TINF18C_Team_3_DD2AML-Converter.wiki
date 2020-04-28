@@ -131,7 +131,7 @@ This Module is the most important module because it contains the logic for conve
 
 |<MOD.001>| Library |
 |--------------------------|-|
-|**System requirements covered** <img width=5/>| /LF50/, /LF80/ |
+|**System requirements covered** <img width=5/>| /LF50/, /LF80/, /LF100/|
 |**Service**| - Handle incoming conversion requests <br> - Return the file/ package |
 |**Interfaces**| - Function that has the input format, the path to the input file and the path for the output AMLX package <br> - Function that has the input format, the path to the input file and returns a AML file as a string|
 |**External Data**|- Input file <br> - Output file / package|
@@ -167,7 +167,7 @@ This module is about the Command Line Tool. It specifies and implements the exac
 
 |<MOD.003>|Command Line Tool|
 |--------------------------|-|
-|**System requirements covered** <img width=5/>| /LF60/ <img width=670/>|
+|**System requirements covered** <img width=5/>| /LF60/, /LF100/ <img width=670/>|
 |**Service**|- Handle user input <br> - Display information to the user <br> - Handle all kinds of upcoming exceptions (Corrupted DD file, failed conversion, failed compression, ...)|
 |**Interfaces**| - User input (Parameters, DD file path, AMLX output path, ...) <br> - Command line interface (Tool, provided by Windows)|
 |**External Data**|- Library <br> - Logging |
@@ -179,7 +179,7 @@ This module is all about the graphical tool. It specifies and implements the gra
 
 |<MOD.004>| Graphical User Interface |
 |--------------------------|-|
-|**System requirements covered**| /LF70/ <img width=650/> |
+|**System requirements covered**| /LF70/, /LF100/ <img width=650/> |
 |**Service**| - Display a graphical user interface to the user <br> - Handle user input <br> - Handle all possible outputs, including any kind of occuring exceptions |
 |**Interfaces**| - User input (DD file path, AMLX output path, trigger to start conversion) <br> - Self-defined graphical interface |
 |**External Data**|- Library <br> - Logging |
