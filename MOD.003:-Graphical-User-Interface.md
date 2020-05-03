@@ -63,7 +63,7 @@ The user shall decide which version of the AutomationML/CAEX he or she wants to 
 The module offers an interface to use the DD2AML converter for users, who are not familiar using the CLI.
 The GUI needs all parameters, that are required by the converter library to process the conver-sion from the user and validate it. If all inputs are correct, it passes all information to the con-verter and start the conversion process. In this process the GUI gives the information to the converter module and also works with the logging module.
 
-![](![Komponentendiagramm_GUI](https://user-images.githubusercontent.com/55157306/80922217-d444e480-8d7b-11ea-930a-670618ed62b6.jpg))
+<img width="600" alt="Component diagram" src="https://user-images.githubusercontent.com/55157306/80922217-d444e480-8d7b-11ea-930a-670618ed62b6.jpg">
 
 # 4. Analysis
 
