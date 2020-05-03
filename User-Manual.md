@@ -14,16 +14,27 @@
 
 # 1. Glossar
 **.NET**    The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
+
 **AML**  Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
+
 **AML DD**  AML Device Description
+
 **AMLX**  AML Package
+
 **CAEX**  Computer-Aided Engineering Exchange
+
 **CLI**  Command Line Interface
+
 **CSP+** Control and Communication System Profile
+
 **GUI** Graphical User Interface
+
 **GSD** General-Station-Description
+
 **IODD** Input/Output Device Description
+
 **PN** Profinet
+
 **ZIP**   ( zipper ) is an archive file format that supports lossless data compression
 
 # 2. Introduction
