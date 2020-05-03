@@ -1,1 +1,12 @@
-----
+**Table of Contents**
+- [1. Introduction](#1-introduction)
+- [2. Installation](#2-installation)
+  * [2.1. Software requirements](#31-software-requirements)
+  * [2.2. Installation process](#32-installation-process)
+- [3. Command Line Interface](#3-command-line-interface)
+  * [3.1. Usage](#31-usage)
+  * [3.2. Options](#32-options)
+- [4. Graphical User Interface](#3-graphical-user-interface)
+  * [4.1. General](#31-general)
+  * [4.2. Usage](#32-usage)
+- [5. Log files](#5-log-files)
