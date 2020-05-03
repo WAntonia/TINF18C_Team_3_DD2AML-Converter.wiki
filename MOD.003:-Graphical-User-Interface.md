@@ -66,16 +66,85 @@ The GUI needs all parameters, that are required by the converter library to proc
 
 # 4. Analysis
 
+This module is all about providing a GUI to the user to perform a conversion form an GSD, CSP+ or IODD file to an almx package. This GUI must provide the user with the interaction capabilities described in chapter 3.
+
+In order for the user to be able to give the required input, corresponding input options must be available. The required input results from the parameters required by the converter library to convert a GSD, CSP+ or IODD file. These parameters are the path to an existing GSD, CSP+ or IODD file, the path where to save the AMLX package, the information whether an existing file should be overwritten and the information whether the converter should check the input file validity. 
+
+In order to ensure that the converter receives correct input, this module must check if all user inputs are valid.
+
+Furthermore, the user needs the ability to start the conversion and he must be informed of any problems that occur or of the completion of the conversion.
+
 # 5. Design
+
+All required functionalities of this module can be provided in a single dialog window, since only five direct inputs are required from the user. The just named inputs are the input field, output field, conversion button, strict mode and the possibility to choose different CAEX versions.  This dialog window is implemented in the class called “MainWindow”.
+
+This dialog box contains an input field that can be used to specify the input file to be convert-ed. To the right of this input field there is a button which can be used to open an OpenFile Dialog. Optionally, the input file can also be specified via this dialog. 
+In order to make the GUI as user friendly as possible, it is also possible to just drag and drop a valid file into the window. Additionally, the output file for the AMLX package path will be 
+automatically filled with a matched path to the given input file.
+
+In the above-mentioned output field, you can specify the path where the AMLX package should be stored. Furthermore, there is also a button on the right end of the field which can be used to open a dialog for selecting a path, but it is not possible to drag files in here. 
+In both fields, input and output, there is a label in front of it to specify which is for what use case.
+
+To start the conversion there is a button below the input fields. This button is disabled as long as the entries in the input field are not valid. As soon as there are valid, the button is enabled. When the button is pressed, the conversion process is started.
+
+Below the conversion button there is a checkbox, which can be used to specify whether the converter should validate the input file. If this box is unchecked, the converter will not vali-date the given file.
+
+On the right side of the checkbox there is another checkbox where the user can check if he wants the AMLX package in CAEX version 3.0, because the standard conversion version is 2.15.
+
+For even more user friendliness, after a successful conversion the user will be asked, if he wants to open the generated AMLX package in the AutomationML Editor, when its installed on the same system.
+
+[Bild GUI]
+
+In order to guarantee these functionalities, the following functions and event handler must be implemented:
+
+•	“BrowseGsdFile_OnClick”: An event handler that is triggered when the dialog button for selecting the GSD, CSP+ or IODD file is pressed. In this event handler the Open-FileDialog is opened to select the input file. If a valid selection is made, the selected path is written into the corresponding input field.
+
+•	“BrowseAmlFile_OnClick”: An event handler that is triggered when the dialog button for selecting the path for the AMLX file is pressed. In this event handler the Save-FileDialog is opened to select the path. If a valid selection is made, the selected path is written into the corresponding input field.
+
+•	“TxtGsdFile_OnTextChanged”: An event handler that is called when the text in the input field changes. Here the path to the AMLX package is set, if a valid input was made.
+
+•	“MainWindow_OnDragEnter”: An event handler that is called when a file is dragged into the window. This is necessary to determine whether the file may be dropped.
+
+•	“MainWindow_OnPreviewDragOver”: An event handler that is called when a file is moved across the window. This is necessary to determine whether the file may be dropped.
+
+•	“MainWindow_OnDrop”: An event handler that is called when a file is dropped on the window. Here the path of the dropped file is read and written into the input field.
+
+•	“TxtGsdFile_OnDragEnter”: An event handler that is called when a file is dragged in-to the input field. This is necessary to determine whether the file may be dropped.
+
+•	“TxtGsdFile_OnPreviewDragOver”: An event handler that is called when a file is moved across the input field. This is necessary to determine whether the file may be dropped.
+
+•	“TxtGsdFile_OnDrop”: An event handler that is called when a file is dropped on the input field. Here the path of the dropped file is read and written into the input field.
+
+•	“Convert_OnClick”: An event handler that is triggered when the button to start the conversion is pressed. In this event handler the conversion library is called, the parame-ters are passed, and the conversion is started. The errors that can occur during the con-version are also caught here and displayed to the user via a dialog box.
+
+•	“GetAmlEditor”: A helper function that searches for an installed AutomationML edi-tor and returns the path to it if it is found.
+
+The functionality described above can be found in the library path of the project: “[source]/src/Gsd2Aml.Gui/MainWindow.xaml.cs“. 
+All log files can be found in “C:/Users/[your user]/AppData/Local/GSD2AML/Logs/[GUI | CLI]/”.
+
+[Bild Funktionen Visual Studio]
+
 ## 5.1. Risks
 
+Even if the GUI display is based on the .NET framework, which is maintained and tested by Microsoft, it cannot be completely excluded that the application is displayed incorrectly. If the display is incorrect, the application may no longer be usable.
+
+As a 3rd party the WIX Tool and the extension for Visual Studio 2019 is used. It provides us the possibility to make an installer for the GUI because visual studio doesn’t support this function anymore. This is kind of a risk because when the installer should be changed the WIX Tool always need to be available even in the future.
+
 # 6. Implementation
+
+Since all the required functionality was known beforehand and is described in chapter 6 the module simply implements all the listed functions. For that, the .Net IO functionality was used for interacting with the file system and path handling.
+All the functions were put on visibility private except for the “Compress” method which will be the entry point for other modules and programs using this library.
+An end to end test was implemented to ensure that the process is working. 
+The code is documented using C#XML documentation comments. These are machine reada-ble and can therefore be used by different tools to provide useful information to the user of the library.
+
 
 # 7. Module Test
 ## 7.1. Component Testplan
 ## 7.2. Component Testreport
 
 # 8. Summary
+
+The module implements the requirements completely. It is sufficiently tested and deals with all errors by raising them to the caller or by using the logger module to inform the user.
 
 # 9. Appendix
 ## 9.1. References
