@@ -25,8 +25,20 @@ The Module Documentation (MOD) describes the architecture, the interfaces and th
 
 # 2. Definitions
 
+GUI		Graphical User Interface
+AMLX		AML Package
+GSD		General Station Description
+CSP+		Control and Communication System Profile
+IODD		Input/Output Device Description
+CAEX		Computer Aided Engineering Exchange
+CLI		Command Line Interface
+
 # 3. Module Requirements
 ## 3.1. User View
+
+From the user point of view the GUI should complete the following tasks:
+### 1	Offer the possibility to enter a GSD, CSP + or IODD file which the user wants to convert.
+
 ## 3.2. Requirements
 ## 3.3. Module Context
 
