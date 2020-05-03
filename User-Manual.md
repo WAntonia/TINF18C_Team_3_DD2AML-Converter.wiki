@@ -39,17 +39,17 @@
 
 # 2. Introduction
 
-# 4. Installation
+# 3. Installation
 
-## 4.1. Software requirements
-## 4.2. Installation process
+## 3.1. Software requirements
+## 3.2. Installation process
 
-# 5. Command Line Interface
-## 5.1. Usage
-## 5.2. Options
+# 4. Command Line Interface
+## 4.1. Usage
+## 4.2. Options
 
-# 6. Graphical User Interface
-## 6.1. General
-## 6.2. Usage
+# 5. Graphical User Interface
+## 5.1. General
+## 5.2. Usage
 
-# 7. Log files
+# 6. Log files
