@@ -37,7 +37,7 @@ CLI		Command Line Interface
 ## 3.1. User View
 
 From the user point of view the GUI should complete the following tasks:
-### 1	Offer the possibility to enter a GSD, CSP + or IODD file which the user wants to convert.
+1. Offer the possibility to enter a GSD, CSP + or IODD file which the user wants to convert.
 
 ## 3.2. Requirements
 ## 3.3. Module Context
