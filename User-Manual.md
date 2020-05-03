@@ -1,30 +1,30 @@
 **Table of Contents**
 - [1. Glossar](#1-glossar)
-- [2. Introduction](#1-introduction)
-- [3. Installation](#2-installation)
+- [2. Introduction](#2-introduction)
+- [3. Installation](#3-installation)
   * [3.1. Software requirements](#31-software-requirements)
   * [3.2. Installation process](#32-installation-process)
-- [4. Command Line Interface](#3-command-line-interface)
-  * [4.1. Usage](#31-usage)
-  * [4.2. Options](#32-options)
-- [5. Graphical User Interface](#3-graphical-user-interface)
-  * [5.1. General](#31-general)
-  * [5.2. Usage](#32-usage)
-- [6. Log files](#5-log-files)
+- [4. Command Line Interface](#4-command-line-interface)
+  * [4.1. Usage](#41-usage)
+  * [4.2. Options](#42-options)
+- [5. Graphical User Interface](#5-graphical-user-interface)
+  * [5.1. General](#51-general)
+  * [5.2. Usage](#52-usage)
+- [6. Log files](#6-log-files)
 
 # 1. Glossar
-**.NET	**The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
-**AML** Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
-**AML DD** AML Device Description
-**AMLX** AML Package
-**CAEX** Computer-Aided Engineering Exchange
-**CLI **Command Line Interface
+**.NET**    The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
+**AML**  Automation Markup Language is an open standard data format for storing and exchanging plant planning data.
+**AML DD**  AML Device Description
+**AMLX**  AML Package
+**CAEX**  Computer-Aided Engineering Exchange
+**CLI**  Command Line Interface
 **CSP+** Control and Communication System Profile
 **GUI** Graphical User Interface
 **GSD** General-Station-Description
 **IODD** Input/Output Device Description
 **PN** Profinet
-**ZIP **( zipper ) is an archive file format that supports lossless data compression
+**ZIP**   ( zipper ) is an archive file format that supports lossless data compression
 
 # 2. Introduction
 
