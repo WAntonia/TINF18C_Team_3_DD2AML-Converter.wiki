@@ -18,6 +18,8 @@
   * [9.2. Interface Definitions](#92-interface-definitions)
   * [9.3. Code](#93-code)
   * [9.4. Module Test Cases](#94-module-test-cases)
+    - [9.4.1 \<TC-002-001\> (View CLI help text)](#941-tc-002-001-view-cli-help-text)
+    - [9.4.2 \<TC-002-002\> (Converting without output flag)](#942-tc-002-002-converting-without-output-flag)
 
 # 1. Scope
 
@@ -46,3 +48,44 @@
 ## 9.2. Interface Definitions
 ## 9.3. Code
 ## 9.4. Module Test Cases
+
+### 9.4.1 \<TC-002-001\> (View CLI help text)
+|**Testcase ID:**| TC-002-001 |
+|--|--|
+|**Testcase Name:** | View CLI help text |
+|**Req.-ID:**| LF60|
+|**Description:** | The test case verifies that the converter displays all possible functions as help text as soon as the passed argument contains "--help". All other passed arguments are ignored.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|
+
+**Testdata: TD-002-001**
+|**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
+|:-:|-|:-:|:-:|:-:|
+|1|Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|valid|given|given|
+|2|0x1099_BNI CIE-508-105-Z015_2.0_en.cspp|valid|given|given|
+|3|GSDML-V2.33.xml|valid|given|given|
+
+### 9.4.2 \<TC-002-002\> (Converting without output flag)
+|**Testcase ID:**| TC-002-002 |
+|--|--|
+|**Testcase Name:** |Converting without output flag|
+|**Req.-ID:**| LF60|
+|**Description:** | The test case verifies that a conversion is also possible without a given output path.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml
+|The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+
+**Testdata: TD-002-002**
+|**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
+|:-:|-|:-:|:-:|:-:|
+|1|Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|valid|given|given|
+|2|0x1099_BNI CIE-508-105-Z015_2.0_en.cspp|valid|given|given|
+|3|GSDML-V2.33.xml|valid|given|given|
