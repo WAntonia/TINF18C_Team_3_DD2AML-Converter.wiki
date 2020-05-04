@@ -23,15 +23,15 @@ The STP (System Test Plan) specifies the test strategy and test planning. It ref
 
 # 2. Definitions
 
-TC Testcase
+**TC** Testcase
 
-TS Testsuite
+**TS** Testsuite
 
-MC Multicast
+**MC** Multicast
 
-CLI Command Line Interface
+**CLI** Command Line Interface
 
-GUI Graphical User Interface
+**GUI** Graphical User Interface
 
 # 3. Product Names and Attributes
 The following test objects must be verified: 
@@ -83,7 +83,7 @@ The following equipment must be available for testing:
 # 8. Test Schedule and Budget
 EVENTUELL BILD VON GANNT-CHART EINFÜGEN
 
-Testing of the CLI begins as soon as the CLI is completed. This makes it possible to make the necessary corrections quickly.
+The testing of the CLI begins as soon as the CLI is completed. This makes it possible to make the necessary corrections quickly.
 The conversion library can only be tested once the rules for one input format, but preferably both input formats, have been established. Since only minimal changes are made in the installer of the GUI, the GUI can be tested as soon as all adjustments intended for the GUI have been made. 
 
 No budget is needed for the tests, as they are all performed by hand.
@@ -93,7 +93,8 @@ No budget is needed for the tests, as they are all performed by hand.
 |--------------------------|-|-|-|-|
 |TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz| Nora Baitinger | 
 |TS-002|Command Line Interface | Antonia Wermerskirch |Bastiane Storz | Lara Mack |
-|TS-003|Graphical User Interface | Antonia Wermerskirch |Bastiane Storz | Bastiane Storz |
+|TS-003|Graphical User Interface | Antonia Wermerskirch |Bastiane Storz | Antonia Wermerskirch |
+
 # 10. References / Standards
 [1] SRS TINF18C DD2AML
 
