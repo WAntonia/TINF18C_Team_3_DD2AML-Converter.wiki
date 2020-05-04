@@ -10,6 +10,7 @@
   + [7.2 Results of \<TC-003-002\> (GUI Input file selection via file explorer)](#72-tc-003-002-gui-input-file-selection-via-file-explorer)
   + [7.3 Results of \<TC-003-003\> (GUI Input field verification)](#73-results-of-tc-003-003-gui--input-file-selection-via-drag-and-drop)
   + [7.4 Results of \<TC-003-004\> (GUI Output file path generation)](#74-results-of-tc-003-004-gui-output-file-path-generation)
+-[8. References](#8-references)
 
 # 1. Scope
 The TCS / TRP (Test Case Specification / Test Report) describes the environment, the
@@ -160,3 +161,8 @@ The following equipment must be available for testing:
 **Date:** 04.05.2020
 
 **Testcase Result:** PASS
+
+# 8. References
+[1] [SRS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
+
+[2] [STP TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
