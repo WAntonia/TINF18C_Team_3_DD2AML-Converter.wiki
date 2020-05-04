@@ -80,8 +80,7 @@
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml
-|The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
 
 **Testdata: TD-002-002**
 |**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
