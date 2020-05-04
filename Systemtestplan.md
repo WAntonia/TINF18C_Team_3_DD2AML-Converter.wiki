@@ -13,6 +13,10 @@
   * [11.1. Testsuite \<TS-001: Conversion Library\>](#111-testsuite-ts-001--conversion-library)
   * [11.2. Testsuite \<TS-002: Command Line Interface\>](#112-testsuite-ts-002-command-line-interface)
   * [11.3. Testsuite \<TS-003: Graphical User Interface\>](#113-testsuite-ts-003-graphical-user-interface)
+     + [11.3.1 \<TC-003-001\> (GUI Input field verification)](#1131-tc-003-001-gui-input-field-verification)
+     + [11.3.2 \<TC-003-002\> (GUI Input file selection via file explorer)](#1132-tc-003-002-gui-input-file-selection-via-file-explorer)
+     + [11.3.3 \<TC-003-003\> (GUI Input field verification)](#1133-tc-003-003-gui--input-file-selection-via-drag-and-drop)
+     + [11.3.4 \<TC-003-004\> (GUI Output file path generation)](#1134-tc-003-004-gui-output-file-path-generation)
 
 # 1. Scope
 The STP (System Test Plan) specifies the test strategy and test planning. It references tests to be performed to verify the accordance of the demanded features given by the SRS (System Requirements Specification) to the implemented features. The document derived from the STP is the STR (System Test Report) where additionally the results are given. 
@@ -48,7 +52,7 @@ This table shows the test coverage between functionality and test suites or test
 |LF50: File conversion library| - Converts a file to an AML string <br>  - Converts a file to an AMLX package| B <br> A |TS-001: Conversion Library|
 |LF60: File conversion command line| Conversion using a CLI | A | TS-002: CLI|
 |LF70: File conversion GUI|Conversion using a GUI | B | TS-003: GUI |
-|LF80: Error handling| Provides the user with understandable error messages  | B |TS-001: Conversion Library |
+|LF80: Error handling| Provides understandable error messages to the user| B |TS-001: Conversion Library |
 # 5. Test Preparation Strategy
 The creation of tests will be application case-based. Three main application cases can be identified, the conversion library, the CLI, and the GUI.
 
@@ -72,14 +76,14 @@ In the end, the GUI is tested.
 
 # 7. Test Equipment
 The following equipment must be available for testing:
-* A computer with Windows 10
+* A computer with Windows 7 or higher.
 * Installed AutomationML Editor ([Download here](https://www.automationml.org/o.red/uploads/dateien/1581316979-AMLEditor%205.3.3.SetupX64.zip))
-* The DD2AML software to be tested
+* The DD2AML software
 
 # 8. Test Schedule and Budget
 EVENTUELL BILD VON GANNT-CHART EINFÜGEN
 
-Testing of the CLI begins as soon as the CLI is completed. This makes it possible to make necessary corrections quickly.
+Testing of the CLI begins as soon as the CLI is completed. This makes it possible to make the necessary corrections quickly.
 The conversion library can only be tested once the rules for one input format, but preferably both input formats, have been established. Since only minimal changes are made in the installer of the GUI, the GUI can be tested as soon as all adjustments intended for the GUI have been made. 
 
 No budget is needed for the tests, as they are all performed by hand.
@@ -97,3 +101,64 @@ No budget is needed for the tests, as they are all performed by hand.
 ## 11.1 Testsuite \<TS-001:  Conversion Library\>
 ## 11.2. Testsuite \<TS-002: Command Line Interface\>
 ## 11.3. Testsuite \<TS-003: Graphical User Interface\>
+### 11.3.1 \<TC-003-001\> (GUI Input field verification)
+|**Testcase ID:**| TC-003-001 |
+|--|--|
+|**Testcase Name:** | GUI Input field verification |
+|**Req.-ID:**| LF70|
+|**Description:** | Run converter via a graphical user interface with an empty Input field. The test ensures that a conversion is not possible without an input file.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|2|Try to start the conversion by pressing the “Convert” button at the bottom center.|Conversion not possible, because "Convert" button stays deactivated.|
+
+### 11.3.2 \<TC-003-002\> (GUI Input file selection via file explorer)
+|**Testcase ID:**| TC-003-002 |
+|--|--|
+|**Testcase Name:** | GUI Input file selection via file explorer |
+|**Req.-ID:**| LF70|
+|**Description:** |The test verifies that only the permitted file formats can be selected as input via file explorer.
+Permitted file formats: .xml and .cspp. |
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|2|Click on the "..." button at the end of the input text field.|The file explorer opens in a new window.|
+|3|Click on "Files" in the lower right corner directly above the buttons for open and cancel|A drop-down menu opens showing that only file suffix with .xml or .cspp are allowed.|
+
+### 11.3.3 \<TC-003-003\> (GUI Input file selection via drag and drop)
+|**Testcase ID:**| TC-003-003 |
+|--|--|
+|**Testcase Name:** | GUI Input file selection via drag and drop |
+|**Req.-ID:**| LF70|
+|**Description:** |The test verifies that only the permitted file formats can be selected as input via drag and drop
+Permitted file formats: .xml and .cspp|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|2|Open the file explorer and select any file. Drag the selected file and drop it into the GUI input text field.|If the selected file has a valid file suffix, its absolute file path will appear in the input field. If it has an invalid suffix, it is not possible to drop the file into the input field.|
+
+### 11.3.4 \<TC-003-004\> (GUI Output file path generation)
+|**Testcase ID:**| TC-003-004 |
+|--|--|
+|**Testcase Name:** | GUI Output file path generation |
+|**Req.-ID:**| LF70|
+|**Description:** |The test verifies whether an output file is automatically suggested for a given input. This output file should no longer have the file format of the input file in its name.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|2|Select a valid file of IODD, CSP+ or GSD format in the Input text box.|As soon as the file including file path is in the input field, an output file is suggested for the same directory. The output file has the suffix .amlx and does not have the file format of the input file in its name.|
+
+**Testdata: TD-003-004**
+|**Dataset**|**Input File**|**Output File**|
+|:-:|-|-|
+|1|.\Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|.\Balluff-BNI_IOL_355_S02_Z013-20170315.amlx|
+|2|. \0x1099_BNI CIE-508-105-Z015_2.0_en.cspp|.\0x1099_BNI CIE-508-105-Z015_2.0_en.amlx|
+|3|.\GSDML-V2.33.xml|.\V2.33.amlx|
