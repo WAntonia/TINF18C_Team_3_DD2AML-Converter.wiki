@@ -119,8 +119,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |--|--|
 |**Testcase Name:** | GUI Input file selection via file explorer |
 |**Req.-ID:**| LF70|
-|**Description:** |The test verifies that only the permitted file formats can be selected as input via file explorer.
-Permitted file formats: .xml and .cspp. |
+|**Description:** |The test verifies that only the permitted file formats can be selected as input via file explorer. Permitted file formats: .xml and .cspp. |
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
@@ -134,8 +133,7 @@ Permitted file formats: .xml and .cspp. |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via drag and drop |
 |**Req.-ID:**| LF70|
-|**Description:** |The test verifies that only the permitted file formats can be selected as input via drag and drop
-Permitted file formats: .xml and .cspp|
+|**Description:** |The test verifies that only the permitted file formats can be selected as input via drag and drop. Permitted file formats: .xml and .cspp|
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
