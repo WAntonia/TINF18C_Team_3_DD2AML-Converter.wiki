@@ -162,7 +162,7 @@ The module implements the requirements completely. It is sufficiently tested and
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
-|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI window opens.|
 |2|Try to start the conversion by pressing the “Convert” button at the bottom center.|Conversion not possible, because "Convert" button stays deactivated.|
 
 ### 9.4.2 \<TC-003-002\> (GUI Input file selection via file explorer)
@@ -175,7 +175,7 @@ The module implements the requirements completely. It is sufficiently tested and
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
-|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI window opens.|
 |2|Click on the "..." button at the end of the input text field.|The file explorer opens in a new window.|
 |3|Click on "Files" in the lower right corner directly above the buttons for open and cancel|A drop-down menu opens showing that only file suffix with .xml or .cspp are allowed.|
 
@@ -189,7 +189,7 @@ The module implements the requirements completely. It is sufficiently tested and
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
-|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI window opens.|
 |2|Open the file explorer and select any file. Drag the selected file and drop it into the GUI input text field.|If the selected file has a valid file suffix, its absolute file path will appear in the input field. If it has an invalid suffix, it is not possible to drop the file into the input field.|
 
 ### 9.4.4 \<TC-003-004\> (GUI Output file path generation)
@@ -202,7 +202,7 @@ The module implements the requirements completely. It is sufficiently tested and
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
-|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI win-dow opens.|
+|1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI window opens.|
 |2|Select a valid file of IODD, CSP+ or GSD format in the Input text box.|As soon as the file including file path is in the input field, an output file is suggested for the same directory. The output file has the suffix .amlx and does not have the file format of the input file in its name.|
 
 **Testdata: TD-003-004**
