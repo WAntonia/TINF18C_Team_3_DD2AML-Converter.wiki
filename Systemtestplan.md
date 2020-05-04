@@ -96,18 +96,58 @@ No budget is needed for the tests, as they are all performed by hand.
 |TS-003|Graphical User Interface | Antonia Wermerskirch |Bastiane Storz | Antonia Wermerskirch |
 
 # 10. References / Standards
-[1] SRS TINF18C DD2AML
+[1] [SRS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
 
 # 11. Appendix: Testcases
 ## 11.1 Testsuite \<TS-001:  Conversion Library\>
 ## 11.2. Testsuite \<TS-002: Command Line Interface\>
+### 11.2.1 \<TC-002-001\> (View CLI help text)
+|**Testcase ID:**| TC-002-001 |
+|--|--|
+|**Testcase Name:** | View CLI help text |
+|**Req.-ID:**| LF60|
+|**Description:** | The test case verifies that the converter displays all possible functions as help text as soon as the passed argument contains "--help". All other passed arguments are ignored.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|
+
+**Testdata: TD-002-001**
+|**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
+|:-:|-|:-:|:-:|:-:|
+|1|Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|valid|given|given|
+|2|0x1099_BNI CIE-508-105-Z015_2.0_en.cspp|valid|given|given|
+|3|GSDML-V2.33.xml|valid|given|given|
+
+### 11.2.2 \<TC-002-002\> (Converting without output flag)
+|**Testcase ID:**| TC-002-002 |
+|--|--|
+|**Testcase Name:** |Converting without output flag|
+|**Req.-ID:**| LF60|
+|**Description:** | The test case verifies that a conversion is also possible without a given output path.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+
+**Testdata: TD-002-002**
+|**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
+|:-:|-|:-:|:-:|:-:|
+|1|Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|valid|given|given|
+|2|0x1099_BNI CIE-508-105-Z015_2.0_en.cspp|valid|given|given|
+|3|GSDML-V2.33.xml|valid|given|given|
+
 ## 11.3. Testsuite \<TS-003: Graphical User Interface\>
 ### 11.3.1 \<TC-003-001\> (GUI Input field verification)
 |**Testcase ID:**| TC-003-001 |
 |--|--|
 |**Testcase Name:** | GUI Input field verification |
 |**Req.-ID:**| LF70|
-|**Description:** | Run converter via a graphical user interface with an empty Input field. The test ensures that a conversion is not possible without an input file.|
+|**Description:** | Run converter via a graphical user interface with an empty Input field. The test case ensures that a conversion is not possible without an input file.|
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
@@ -120,7 +160,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |--|--|
 |**Testcase Name:** | GUI Input file selection via file explorer |
 |**Req.-ID:**| LF70|
-|**Description:** |The test verifies that only the permitted file formats can be selected as input via file explorer. Permitted file formats: .xml and .cspp. |
+|**Description:** |The test case verifies that only the permitted file formats can be selected as input via file explorer. Permitted file formats: .xml and .cspp. |
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
@@ -134,7 +174,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |--|--|
 |**Testcase Name:** | GUI Input file selection via drag and drop |
 |**Req.-ID:**| LF70|
-|**Description:** |The test verifies that only the permitted file formats can be selected as input via drag and drop. Permitted file formats: .xml and .cspp|
+|**Description:** |The test case verifies that only the permitted file formats can be selected as input via drag and drop. Permitted file formats: .xml and .cspp|
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
@@ -147,7 +187,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |--|--|
 |**Testcase Name:** | GUI Output file path generation |
 |**Req.-ID:**| LF70|
-|**Description:** |The test verifies whether an output file is automatically suggested for a given input. This output file should no longer have the file format of the input file in its name.|
+|**Description:** |The test case verifies whether an output file is automatically suggested for a given input. This output file should no longer have the file format of the input file in its name.|
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
