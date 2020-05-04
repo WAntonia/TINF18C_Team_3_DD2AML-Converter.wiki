@@ -47,6 +47,44 @@ The following equipment must be available for testing:
 # 5. Results of Testsuite Testsuite \<TS-001: Conversion Library\>
 
 # 6. Results of Testsuite Testsuite \<TS-002: Command Line Interface\>
+## 6.1 Results of \<TC-002-001\> (View CLI help text)
+|**Testcase ID:**| TC-002-001 |
+|--|--|
+|**Testcase Name:** | View CLI help text |
+|**Req.-ID:**| LF60|
+|**Test Setup:** | The Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml is used as test file.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|**Actual result**|
+|:-:|-|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.||
+|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.||
+
+**Tester:** Antonia Wermerskirch
+
+**Date:** 04.05.2020
+
+**Testcase Result:** PASS
+
+## 6.2 Results of \<TC-002-002\> (Converting without output flag)
+|**Testcase ID:**| TC-002-002 |
+|--|--|
+|**Testcase Name:** |Converting without output flag|
+|**Req.-ID:**| LF60|
+|**Test Setup:** | The Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml is used as test file.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|**Actual result**|
+|:-:|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+
+**Tester:** Antonia Wermerskirch
+
+**Date:** 04.05.2020
+
+**Testcase Result:** PASS
+
 
 # 7. Results of Testsuite \<TS-003: Graphical User Interface\>
 ## 7.1 Results of \<TC-003-001\> (GUI Input field verification)
