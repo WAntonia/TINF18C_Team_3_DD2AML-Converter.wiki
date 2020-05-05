@@ -91,7 +91,7 @@ On the right side of the checkbox there is another checkbox where the user can c
 
 For even more user-friendliness, after a successful conversion the user will be asked if he wants to open the generated AMLX package in the AutomationML Editor when it's installed on the same system.
 
-<img width="600" alt="DD2AML GUI" src="https://user-images.githubusercontent.com/55157306/81048106-f6458080-8ebb-11ea-933a-32fb145c500b.png">
+<img width="600" alt="DD2AML GUI" src="https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/res/GUI.jpg">
 
 
 In order to guarantee these functionalities, the following functions and event handler must be implemented:
