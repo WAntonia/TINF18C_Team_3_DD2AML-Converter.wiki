@@ -10,8 +10,6 @@
   * [5.1. Risks](#51-risks)
 - [6. Implementation](#6-implementation)
 - [7. Module Test](#7-module-test)
-  * [7.1. Component Testplan](#71-component-testplan)
-  * [7.2. Component Testreport](#72-component-testreport)
 - [8. Summary](#8-summary)
 - [9. Appendix](#9-appendix)
   * [9.1. References](#91-references)
