@@ -141,8 +141,10 @@ The code is documented using C#XML documentation comments. These are machine rea
 
 
 # 7. Module Test
-## 7.1. Component Testplan
-## 7.2. Component Testreport
+
+Automated Unit tests are not possible for the GUI, because there are interactions with the user needed.
+Instead it can be looked to the Module Test Cases in chapter 9.4.
+
 
 # 8. Summary
 
@@ -151,6 +153,8 @@ The module implements the requirements completely. It is sufficiently tested and
 # 9. Appendix
 ## 9.1. References
 * [STP TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
+* [SAS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Architecture)
+
 ## 9.2. Interface Definitions
 ## 9.3. Code
 ## 9.4. Module Test Cases
