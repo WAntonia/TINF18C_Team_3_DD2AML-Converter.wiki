@@ -153,7 +153,6 @@ The module implements the requirements completely. It is sufficiently tested and
 * [STP TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
 * [SAS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Architecture)
 
-## 9.2. Interface Definitions
 ## 9.3. Code
 Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Gui)
 
