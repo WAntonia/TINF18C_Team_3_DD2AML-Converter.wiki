@@ -118,7 +118,7 @@ In order to guarantee these functionalities, the following functions and event h
 
 •	“GetAmlEditor”: A helper function that searches for an installed AutomationML editor and returns the path to it if it is found.
 
-The functionality described above can be found in the library path of the project: “SOURCE/src/Gsd2Aml.Gui/MainWindow.xaml.cs“. 
+The functionality described above can be found in the library path of the project: “SOURCE/src/Dd2Aml.Gui/MainWindow.xaml.cs“. 
 All log files can be found in “C:/Users/[your user]/AppData/Local/GSD2AML/Logs/[GUI | CLI]/”.
 
 <img width="400" alt="DD2AML GUI" src="https://user-images.githubusercontent.com/55157306/81052419-acf92f00-8ec3-11ea-9265-e5c1f7a9bd90.png">
@@ -155,7 +155,7 @@ The module implements the requirements completely. It is sufficiently tested and
 
 ## 9.2. Interface Definitions
 ## 9.3. Code
-Source code can be found “SOURCE/src/Gsd2Aml.Gui“
+Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Gui)
 
 ## 9.4. Module Test Cases
 ### 9.4.1 \<TC-003-001\> (GUI Input field verification)
