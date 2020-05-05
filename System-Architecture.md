@@ -196,7 +196,7 @@ The Logging module provides the logic for logging the systems status and the cur
 |**Service**|- Specifying an interface for a logger that can be used within the Converter library  <br> - Implementing a logger based on the interface for the command line tool  <br> - Implementing a logger based on the interface for the GUI tool|
 |**Interfaces**| - self-defined interface for logger |
 |**External Data**|- Log file|
-|**Storage location**| - [Dd2Aml.CLI/Logger.cs](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.CLI/Logger.cs) <br> - [Dd2Aml.Gui/Logger.cs](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Convert-er/blob/master/SOURCE/src/Dd2Aml.Gui/Logger.cs) <br> - [Dd2Aml.Lib/Logging ](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib/Logging) |
+|**Storage location**| - [Dd2Aml.CLI/Logger.cs](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.CLI/Logger.cs) <br> - [Dd2Aml.Gui/Logger.cs](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Gui/Logger.cs) <br> - [Dd2Aml.Lib/Logging ](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib/Logging) |
 
 # 6.	Technical Concepts
 
