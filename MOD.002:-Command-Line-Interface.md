@@ -1,41 +1,9 @@
 **Table of Contents**
-- [1. Scope](#1-scope)
-
-The Module Documentation (MOD) describes the architecture, the interfaces and the main features of the module. It also describes the module/component test including the results. It can also serve as a programming or integration manual for the module. If there are some risks related to the module itself, they shall be noted and commented within this document. 
-
+- [1. Scope](#1-scope) 
 - [2. Definitions](#2-definitions)
-
-**AML**		Automation Markup Language
-
-**AMLX**		Automation Markup Language Package
-
-**CLI**		Command Line Interface
-
-**CSP+** Control and Communication System Profile
-
-**GSDML**	        General Station Description Markup Language
-
-**IODD**            Input/Output Device Description
-
-**PN**              Profinet
-
 - [3. Module Requirements](#3-module-requirements)
-
   * [3.1. User View](#31-user-view)
-
-From the user's point of view, the module should make it possible to convert a GSD, IODD or CSP+ file into an AML file. This is done by passing the path of the source file with a command line flag. Optionally, the user can specify the output directory of the converted AMLX file. It is also possible for the CLI to output the contents of the AML file in the command line.
-
   * [3.2. Requirements](#32-requirements)
-
-The module has the task of fulfilling the requirements under /LF60/ in the SRS.
-Following features are part of this requirement:
-
-1.	The CLI must be able to create an AML file in an AMLX package or output the contents of the AML file on the command line.
-2.	The user shall be able to specify the output directory via a -o (--output) flag. If an explicit output directory is omitted, the output directory shall be the directory of the GSDML file.
-3.	The user must be able to decide what the name of the resulting AMLX package is. This is done using -o (--output) flags, where a filename plus extension can be specified at the end of the file path.
-4.	The CLI shall provide input validation.
-5.	The CLI shall provide insightful error/help messages to the user.
-
   * [3.3. Module Context](#33-module-context)
 - [4. Analysis](#4-analysis)
 - [5. Design](#5-design)
@@ -55,11 +23,42 @@ Following features are part of this requirement:
 
 # 1. Scope
 
+The Module Documentation (MOD) describes the architecture, the interfaces and the main features of the module. It also describes the module/component test including the results. It can also serve as a programming or integration manual for the module. If there are some risks related to the module itself, they shall be noted and commented within this document.
+
 # 2. Definitions
+
+
+**AML**		Automation Markup Language
+
+**AMLX**		Automation Markup Language Package
+
+**CLI**		Command Line Interface
+
+**CSP+** Control and Communication System Profile
+
+**GSDML**	        General Station Description Markup Language
+
+**IODD**            Input/Output Device Description
+
+**PN**              Profinet
+
 
 # 3. Module Requirements
 ## 3.1. User View
+
+From the user's point of view, the module should make it possible to convert a GSD, IODD or CSP+ file into an AML file. This is done by passing the path of the source file with a command line flag. Optionally, the user can specify the output directory of the converted AMLX file. It is also possible for the CLI to output the contents of the AML file in the command line.
+
 ## 3.2. Requirements
+
+The module has the task of fulfilling the requirements under /LF60/ in the SRS.
+Following features are part of this requirement:
+
+1.	The CLI must be able to create an AML file in an AMLX package or output the contents of the AML file on the command line.
+2.	The user shall be able to specify the output directory via a -o (--output) flag. If an explicit output directory is omitted, the output directory shall be the directory of the GSDML file.
+3.	The user must be able to decide what the name of the resulting AMLX package is. This is done using -o (--output) flags, where a filename plus extension can be specified at the end of the file path.
+4.	The CLI shall provide input validation.
+5.	The CLI shall provide insightful error/help messages to the user.
+
 ## 3.3. Module Context
 
 # 4. Analysis
