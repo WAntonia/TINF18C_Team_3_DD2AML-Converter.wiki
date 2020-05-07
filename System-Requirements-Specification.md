@@ -25,10 +25,10 @@
 - [6. Glossar](#6-glossar)
 
 # 1. Introduction
-The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD and CSP+ to an AutomationML/CAEX V2.15 file or AutomationML/CAEX V3.0. For this purpose, an already created conversion tool Names GSD2AML will be extended with the two mentioned conversion rules. The main function of the software is to convert one file into another. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more userfriendly.
+The goal of this project is to develop software that supports the conversion of a Fieldbus-specific device description file such as IODD and CSP+ to an AutomationML/CAEX V2.15 file or AutomationML/CAEX V3.0. For this purpose, an already created conversion tool named GSD2AML will be extended with the two mentioned conversion rules. The main function of the software is to convert the given device description (DD) file into the corresponding AML file. For this to be possible, the converter must automatically recognize the respective input format so that it can be converted according to the conversion rules. The software should include a library module that allows the software to be used in other projects to perform the conversions, a command-line program that directly converts the file, and a graphical user interface for better usability that has the same features but is more user-friendly.
 
 ## 1.1. Product Environment
-The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD and CSP+ are supported, whereby an independent program only for the conversion of GSD files al-ready exists, which is now extended by the transformation rules mentioned above.
+The software is mainly used by manufacturers and other companies who need to manage various device description files. The device description files of the types GSD, IODD and CSP+ are supported, whereby an independent program only for the conversion of GSD files al-ready exists. Now it will be extended by the transformation rules mentioned above.
 
 An IODD (IO Device Description) file describes the sensors and actuators of a system or components. It also contains information about identity, parameters, process data, communication and more. It is written in XML format, like AML, which ensures a conversion.
 CSP+ (Control & Communication Profile) is used to describe components of the CC-Link Family or those which are compatible with them.
@@ -44,19 +44,19 @@ AutomationML (AML) is short for Automation MarkUp Language and is used to descri
 
 
 ## 1.2. Use Cases
-The software includes a library that can be integrated into other software, a command-line interface and a graphical user interface, whereby the library and the command-line interface are two independent programs.
+The software includes a library that can be integrated into other software, a command-line interface and a graphical user interface, whereby the library and the program available as CLI or GUI are two independent programs.
 
 <img width="450" alt="UseCases_Library_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152369-cc7ac380-ff43-11e9-93df-6d248be79425.png">
-<img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/56505951/68152373-cedd1d80-ff43-11e9-84de-bc3a0216a280.png">
+<img width="450" alt="UseCases_GUI_Übersicht" src="https://user-images.githubusercontent.com/50714940/81335416-e12d4500-90a7-11ea-9d61-464d475d679a.png">
 
 ### 1.2.1. <UC.001> File conversion command line
 
 |Related Business Process: |<BP.001>: File conversion|
 |--------------------------|-|
-|**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the command line.|
+|**Use Cases Objective:**|User wants to convert his DD file to an AMLX file using the command line interface.|
 |**System Boundary:**|Program itself is the system boundary.|
 |<br>**Precondition:** &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;| - The program must be installed on the device. <br> - “dd2aml” needs to be registered as an environment variable <br> - The DD file must be without errors.|
-|**Postcondition on success:**|The command line should not be closed before the conversion is finished.|
+|**Postcondition on success:**|The command line interface should not be closed be-fore the conversion is finished.|
 |**Involved roles:**|User and Converter|
 |**Triggering Event:**|Typing dd2aml file with a valid FILEPATH in the command line|
 
@@ -77,7 +77,7 @@ The software includes a library that can be integrated into other software, a co
 ### 1.2.3. <UC.003> Library usage
 |Related Business Process: |<BP.002>: Library implementation|
 |--------------------------|-|
-|**Use Cases Objective:**|Possibility for a developer to implement this project in their software.|
+|**Use Cases Objective:**|Possibility for a developers to implement this project in their software.|
 |**System Boundary:**|Program itself is the system boundary.|
 |**Precondition:** &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;|The library needs to have a clearly documented interface and must be downloadable from GitHub. It needs to be published under the AGPL-license.|
 |**Postcondition on success:**|The DD file was successfully converted into an AMLX package.|
@@ -131,6 +131,8 @@ The Library shall be used on its own, so developers can use it in their projects
 ### 2.6. /LF60/ Command Line Interface
 The user can start the conversion with the command-line interface to interact with the program. The conversion will use the API of the library. The command-line tool shall provide the requests to the user for the needed inputs and provide error information to the user. The resulting AML file will be either returned as a string or stored with its dependencies in the AMLX package.
 
+<img width="650" alt="Command Line Interface" src="https://user-images.githubusercontent.com/50714940/81335882-9bbd4780-90a8-11ea-8155-e4f7836353e2.png">
+
 ### 2.7. /LF70/ Graphical User Interface
 The second option for the user to interact with the program is the GUI tool. It also uses the API of the library for the conversion. It shall provide the user with the necessary requests to start the conversion and give error information when needed.
 
@@ -157,7 +159,7 @@ The system shall create an AML root file with versioning header and a "SystemUni
 The system shall store an AMLX file containing the AML root file, the original file and the device picture file. 
 
 ### 3.3. /LD30/File types
-The system shall work with a valid IODD or CSP+ file.
+The system shall work with a valid GSD, IODD or CSP+ file.
 
 
 # 4. Non-Functional Requirements
