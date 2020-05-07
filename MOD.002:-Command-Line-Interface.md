@@ -277,6 +277,7 @@ Logs the message according to the log level.
 # 9. Appendix
 ## 9.1. References
 * [STP TINF18C DD2AML ](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
+* [SRS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
 ## 9.2. Interface Definitions
 ## 9.3. Code
 ## 9.4. Module Test Cases
