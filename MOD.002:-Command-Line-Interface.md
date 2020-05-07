@@ -172,6 +172,101 @@ To minimize this risk, the test team performs manual tests against the CLI.
 
 
 # 6. Implementation
+The implementation followed the design described in chapter 5. Tests were repeatedly carried out against DD2AML.Cli to ensure that the program behaved correctly. 
+
+The .NET System.IO library was used for file system and command line interaction.
+
+The logger module DD2AML.Lib was used for logging.
+
+The code was documented with C# XML documentation comments.
+
+## Program
+
+### private static void Main(string[] args)
+
+•	args are the arguments passed to the program
+
+This is the entry point for the application.
+
+## Settings
+
+### internal Settings() { }
+
+Empty constructor for testing purposes.
+
+
+
+### public Settings(IList<string> args)
+
+•	args are the arguments passed to the program
+
+Used to create a Settings object with an argument list.
+
+
+
+
+### internal void CheckCliArguments()
+
+Checks if the user passed:
+1.	the same argument multiple times
+2.	the short and the long version of an argument
+3.	the output and the string flag
+
+
+
+### internal void ParseCliArguments()
+
+Parses the CLI arguments and maps them to Settings properties.
+
+
+
+### private void CheckGsdmlExistence()
+
+Checks whether the specified GSDML file exists.
+
+
+
+### internal void PrintMultipleArgumentError()
+
+Prints an error message if the same argument is used multiple times.
+
+
+## Trigger
+
+### public Trigger(Settings settings)
+
+•	settings is a Settings object with the CLI arguments
+
+Used to create a Trigger object with an Settings object.
+
+
+### public void Convert()
+
+Trigger the Convert() method from the DD2AML.Lib module based on the specified output type.
+
+
+### internal void GetOutputFile()
+
+Checks if the output file is valid. If not, it changes the string:
+1.	outputFile is empty  directory of input file + timestamp.amlx
+2.	outputFile not ending in filename.amlx  outputFile string + timestamp.amlx (e.g. …/test  …/test/timestamp.amlx)
+
+## Util
+
+### public static void PrintHelpText()
+
+Prints the help text and exits the program.
+
+## Logger
+
+### public void Log(LogLevel level, string message)
+
+•	level is the log level
+
+•	message is the message to log
+
+Logs the message according to the log level.
+
 
 # 7. Module Test
 ## 7.1. Component Testplan
