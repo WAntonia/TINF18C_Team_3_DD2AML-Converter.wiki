@@ -61,10 +61,115 @@ Following features are part of this requirement:
 
 ## 3.3. Module Context
 
+This module will use the DD2AML conversion library (DD2AML.Lib) to convert the DD file into an AML file. The DD2AML Conversion Library consists of the following modules:
+ 
+•	Compressor
+
+•	Converter
+
+•	Logger
+
+•	Parser
+
+The CLI implements the logger module to receive error messages from DD2AML.Lib.
+The Logger Module is implemented by passing a Logger object to the library, so the error message can be displayed correctly.  It communicates with the converter by passing the path to the DD file and optionally the output path to the library via the provided interface of DD2AML.Lib in the form of public methods.
+
+
 # 4. Analysis
 
+The main task of DD2AML.Lib is to convert a DD-formatted file into an AMLX file. Here an interface for the function of the conversion is provided. The user can use this with a suitable interface. 
+
+The module DD2AML.Cli provides a suitable interface. This module is used from a command line by connecting to the DD2AML.Lib interface. For this to work, the CLI must first validate the input. This is necessary to verify that the data provided by the user is valid.
+
+A division into several phases is useful to achieve this.
+
+1. Syntactical Analysis
+Analysis whether the formal use of the CLI flags is correct.
+
+2. validation of the input
+This checks whether the specified DD-formatted file and the specified output directory exist. If the output directory does not exist, it should be created. The system then checks whether the user has specified an output name for the AMLX package. If this file already exists, the user is asked whether the file should be overwritten. 
+
+3. triggering the conversion
+Start the conversion using the DD2AML.Lib module
+
 # 5. Design
+The module is split into multiple classes to handle this task. Each of them has their own responsibility.
+
+## Class: Program
+
+The main class is located at ./SOURCE/src/DDAML.Cli/Program.cs. This is the entering point for the application.
+
+### Main
+
+The main method starts the parsing process for the command line arguments and triggers the conversion.
+For this purpose, a Settings object is created which contains the parsed command line arguments. Through this object a trigger object is then used to trigger the conversion process.
+
+## Class: Settings
+
+The purpose of the Settings class is the parsing and storage of the command line arguments. The source file is located at ./SOURCE/src/DD2AML.Cli/Settings.cs.
+
+### CheckCliArguments
+
+This method checks the use of CLI flags for formal correctness. This is done by first iterating over the command line arguments and checking whether the short and long versions of a CLI flag have been used simultaneously. If this is the case, an error message is displayed. Secondly, the uniqueness of each flag used is confirmed. In case this cannot be confirmed, the method "PrintMultipleParameterError" is called to generate an error message. Finally, the simultaneous use of the flags -o (--output) and -s (--string) is checked, which is explicitly not allowed. It also checks which CAEX version should be used.
+
+### ParseCliArguments
+
+This method will map the command line arguments into properties of the settings class.
+
+### CheckGsdmlExistence
+
+This method will check whether the specified DD file exists and show an error message if the file cannot be found.
+
+### PrintMultipleArgumentError
+
+This method will find CLI flags, that were used multiple times, and display an error message.
+
+## Class: Trigger
+
+The main responsibility of this class is to prepare and start the conversion process. The source file is located at ./SOURCE/src/DD2AML.Cli/Trigger.cs.
+
+### Convert
+
+This method will trigger the conversion process by using the Convert method of the DD2AML library.
+
+If the output of the conversion will be an AMLX package, and not just a string, the output path will be verified, and the output directories will be created if they don’t exist.
+
+### GetOutputFile
+
+This method determines the final output directory and file name of the AMLX package. There are three main branches in this function:
+
+1. the user can specify the output using the -o (--output) flag, and the output flags end in the form of "string.string".
+In this case the output path can be returned unchanged.
+
+2. the user specified the output using the -o (--output) flag, but the output flags do not end in the form of "string.string".
+The file name is [timestamp].amlx and will be appended to the output string specified by the user.
+
+3. the user has not specified the output.
+
+The directory of the DD file is used as output directory. The file name is [timestamp].amlx.
+
+
+### CheckOutput
+
+This method will check whether the output file already exists on the file system. The user will be asked whether to overwrite the AMLX package if it already exists. The conversion will be aborted if the file should not be overwritten.
+
+## Class: Util
+
+This class holds utility function, that are used by multiple other classes.
+
+### PrintHelpText
+
+This method will simply print the predefined help text to the command line and end the process.
+
+## Class: Logger
+
+This class is responsible for logging messages. It will implement the logger interface, which is provided by the DD2AML.Lib module.
+
 ## 5.1. Risks
+With the CLI module, there is a risk that the user's input is not sufficiently checked and therefore no corresponding error messages are issued.  Although this is covered by corresponding commands and an attempt is made to handle each possible case individually, there is a small change that a case is not handled sufficiently or not at all.
+
+To minimize this risk, the test team performs manual tests against the CLI.
+
 
 # 6. Implementation
 
