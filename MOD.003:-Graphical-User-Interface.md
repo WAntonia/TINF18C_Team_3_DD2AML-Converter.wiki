@@ -13,9 +13,8 @@
 - [8. Summary](#8-summary)
 - [9. Appendix](#9-appendix)
   * [9.1. References](#91-references)
-  * [9.2. Interface Definitions](#92-interface-definitions)
-  * [9.3. Code](#93-code)
-  * [9.4. Module Test Cases](#94-module-test-cases)
+  * [9.2. Code](#93-code)
+  * [9.3. Module Test Cases](#94-module-test-cases)
 
 # 1. Scope
 
@@ -96,27 +95,27 @@ For even more user-friendliness, after a successful conversion the user will be 
 
 In order to guarantee these functionalities, the following functions and event handler must be implemented:
 
-•	“BrowseGsdFile_OnClick”: An event handler that is triggered when the dialog button for selecting the GSD, CSP+ or IODD file is pressed. In this event handler the Open-FileDialog is opened to select the input file. If a valid selection is made, the selected path is written into the corresponding input field.
+* “BrowseGsdFile_OnClick”: An event handler that is triggered when the dialog button for selecting the GSD, CSP+ or IODD file is pressed. In this event handler the Open-FileDialog is opened to select the input file. If a valid selection is made, the selected path is written into the corresponding input field.
 
-•	“BrowseAmlFile_OnClick”: An event handler that is triggered when the dialog button for selecting the path for the AMLX file is pressed. In this event handler the Save-FileDialog is opened to select the path. If a valid selection is made, the selected path is written into the corresponding input field.
+* “BrowseAmlFile_OnClick”: An event handler that is triggered when the dialog button for selecting the path for the AMLX file is pressed. In this event handler the Save-FileDialog is opened to select the path. If a valid selection is made, the selected path is written into the corresponding input field.
 
-•	“TxtGsdFile_OnTextChanged”: An event handler that is called when the text in the input field changes. Here the path to the AMLX package is set, if a valid input was made.
+* “TxtGsdFile_OnTextChanged”: An event handler that is called when the text in the input field changes. Here the path to the AMLX package is set, if a valid input was made.
 
-•	“MainWindow_OnDragEnter”: An event handler that is called when a file is dragged into the window. This is necessary to determine whether the file may be dropped.
+* “MainWindow_OnDragEnter”: An event handler that is called when a file is dragged into the window. This is necessary to determine whether the file may be dropped.
 
-•	“MainWindow_OnPreviewDragOver”: An event handler that is called when a file is moved across the window. This is necessary to determine whether the file may be dropped.
+* “MainWindow_OnPreviewDragOver”: An event handler that is called when a file is moved across the window. This is necessary to determine whether the file may be dropped.
 
-•	“MainWindow_OnDrop”: An event handler that is called when a file is dropped on the window. Here the path of the dropped file is read and written into the input field.
+* “MainWindow_OnDrop”: An event handler that is called when a file is dropped on the window. Here the path of the dropped file is read and written into the input field.
 
-•	“TxtGsdFile_OnDragEnter”: An event handler that is called when a file is dragged into the input field. This is necessary to determine whether the file may be dropped.
+* “TxtGsdFile_OnDragEnter”: An event handler that is called when a file is dragged into the input field. This is necessary to determine whether the file may be dropped.
 
-•	“TxtGsdFile_OnPreviewDragOver”: An event handler that is called when a file is moved across the input field. This is necessary to determine whether the file may be dropped.
+* “TxtGsdFile_OnPreviewDragOver”: An event handler that is called when a file is moved across the input field. This is necessary to determine whether the file may be dropped.
 
-•	“TxtGsdFile_OnDrop”: An event handler that is called when a file is dropped on the input field. Here the path of the dropped file is read and written into the input field.
+* “TxtGsdFile_OnDrop”: An event handler that is called when a file is dropped on the input field. Here the path of the dropped file is read and written into the input field.
 
-•	“Convert_OnClick”: An event handler that is triggered when the button to start the conversion is pressed. In this event handler the conversion library is called, the parameters are passed, and the conversion is started. The errors that can occur during the conversion are also caught here and displayed to the user via a dialog box.
+* “Convert_OnClick”: An event handler that is triggered when the button to start the conversion is pressed. In this event handler the conversion library is called, the parameters are passed, and the conversion is started. The errors that can occur during the conversion are also caught here and displayed to the user via a dialog box.
 
-•	“GetAmlEditor”: A helper function that searches for an installed AutomationML editor and returns the path to it if it is found.
+* “GetAmlEditor”: A helper function that searches for an installed AutomationML editor and returns the path to it if it is found.
 
 The functionality described above can be found in the library path of the project: “SOURCE/src/Dd2Aml.Gui/MainWindow.xaml.cs“. 
 All log files can be found in “C:/Users/[your user]/AppData/Local/DD2AML/Logs/[GUI | CLI]/”.
@@ -153,11 +152,11 @@ The module implements the requirements completely. It is sufficiently tested and
 * [STP TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
 * [SAS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Architecture)
 
-## 9.3. Code
+## 9.2. Code
 Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Gui)
 
-## 9.4. Module Test Cases
-### 9.4.1 \<TC-003-001\> (GUI Input field verification)
+## 9.3. Module Test Cases
+### 9.3.1 \<TC-003-001\> (GUI Input field verification)
 |**Testcase ID:**| TC-003-001 |
 |--|--|
 |**Testcase Name:** | GUI Input field verification |
@@ -170,7 +169,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI window opens.|
 |2|Try to start the conversion by pressing the “Convert” button at the bottom center.|Conversion not possible, because "Convert" button stays deactivated.|
 
-### 9.4.2 \<TC-003-002\> (GUI Input file selection via file explorer)
+### 9.3.2 \<TC-003-002\> (GUI Input file selection via file explorer)
 |**Testcase ID:**| TC-003-002 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via file explorer |
@@ -184,7 +183,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |2|Click on the "..." button at the end of the input text field.|The file explorer opens in a new window.|
 |3|Click on "Files" in the lower right corner directly above the buttons for open and cancel|A drop-down menu opens showing that only file suffix with .xml or .cspp are allowed.|
 
-### 9.4.3 \<TC-003-003\> (GUI Input file selection via drag and drop)
+### 9.3.3 \<TC-003-003\> (GUI Input file selection via drag and drop)
 |**Testcase ID:**| TC-003-003 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via drag and drop |
@@ -197,7 +196,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |1|Install the DD2AML Software and open the GUI.|The software is installed and the GUI window opens.|
 |2|Open the file explorer and select any file. Drag the selected file and drop it into the GUI input text field.|If the selected file has a valid file suffix, its absolute file path will appear in the input field. If it has an invalid suffix, it is not possible to drop the file into the input field.|
 
-### 9.4.4 \<TC-003-004\> (GUI Output file path generation)
+### 9.3.4 \<TC-003-004\> (GUI Output file path generation)
 |**Testcase ID:**| TC-003-004 |
 |--|--|
 |**Testcase Name:** | GUI Output file path generation |
