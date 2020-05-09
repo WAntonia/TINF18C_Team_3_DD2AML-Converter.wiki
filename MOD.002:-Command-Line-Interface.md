@@ -290,10 +290,10 @@ Logs the message according to the log level.
 |**Description:** | The test case verifies that the converter displays all possible functions as help text as soon as the passed argument contains "--help". All other passed arguments are ignored.|
 
 **Test Steps:**
-|**Step**|**Action**|**Expected result**|**Actual result**|
-|:-:|-|-|-|
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|As long as --help is included in the transfer parameters, the help text is displayed, which gives information about all possible transfer parameters.|
+|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|
 
 **Testdata: TD-002-001**
 |**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
@@ -310,10 +310,10 @@ Logs the message according to the log level.
 |**Description:** | The test case verifies that a conversion is also possible without a given output path.|
 
 **Test Steps:**
-|**Step**|**Action**|**Expected result**|**Actual result**|
-|:-:|-|-|-|
+|**Step**|**Action**|**Expected result**|
+|:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|The output file will be saved in the input directory without further inquiry. If an output file with the same name already exists, the system will first ask whether it is allowed to overwrite it.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
 
 **Testdata: TD-002-002**
 |**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
