@@ -102,7 +102,7 @@ The main class is located at ./SOURCE/src/DDAML.Cli/Program.cs. This is the ente
 ### Main
 
 The main method starts the parsing process for the command line arguments and triggers the conversion.
-For this purpose, a Settings object is created which contains the parsed command line arguments. Through this object a trigger object is then used to trigger the conversion process.
+For this purpose, a Settings object is created which contains the parsed command line arguments. Through this object, a trigger object is then used to trigger the conversion process.
 
 ## Class: Settings
 
@@ -132,14 +132,14 @@ The main responsibility of this class is to prepare and start the conversion pro
 
 This method will trigger the conversion process by using the Convert method of the DD2AML library.
 
-If the output of the conversion will be an AMLX package, and not just a string, the output path will be verified, and the output directories will be created if they don’t exist.
+If the output of the conversion will be an AMLX package and not just a string, the output path will be verified, and the output directories will be created if they don’t exist.
 
 ### GetOutputFile
 
 This method determines the final output directory and file name of the AMLX package. There are three main branches in this function:
 
 1. the user can specify the output using the -o (--output) flag, and the output flags end in the form of "string.string".
-In this case the output path can be returned unchanged.
+In this case, the output path can be returned unchanged.
 
 2. the user specified the output using the -o (--output) flag, but the output flags do not end in the form of "string.string".
 The file name is [timestamp].amlx and will be appended to the output string specified by the user.
@@ -155,7 +155,7 @@ This method will check whether the output file already exists on the file system
 
 ## Class: Util
 
-This class holds utility function, that are used by multiple other classes.
+This class holds a utility function, that is used by multiple other classes.
 
 ### PrintHelpText
 
@@ -237,7 +237,7 @@ Prints an error message if the same argument is used multiple times.
 
 •	settings is a Settings object with the CLI arguments
 
-Used to create a Trigger object with an Settings object.
+Used to create a Trigger object with a Settings object.
 
 
 ### public void Convert()
@@ -277,7 +277,7 @@ Logs the message according to the log level.
 # 9. Appendix
 ## 9.1. References
 * [STP TINF18C DD2AML ](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
-* [SRS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
+* [SAS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Architecture)
 ## 9.2. Interface Definitions
 ## 9.3. Code
 ## 9.4. Module Test Cases
@@ -290,10 +290,10 @@ Logs the message according to the log level.
 |**Description:** | The test case verifies that the converter displays all possible functions as help text as soon as the passed argument contains "--help". All other passed arguments are ignored.|
 
 **Test Steps:**
-|**Step**|**Action**|**Expected result**|
-|:-:|-|-|
-|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|
+|**Step**|**Action**|**Expected result**|**Actual result**|
+|:-:|-|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|As long as --help is included in the transfer parameters, the help text is displayed, which gives information about all possible transfer parameters.|
 
 **Testdata: TD-002-001**
 |**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
@@ -310,10 +310,10 @@ Logs the message according to the log level.
 |**Description:** | The test case verifies that a conversion is also possible without a given output path.|
 
 **Test Steps:**
-|**Step**|**Action**|**Expected result**|
-|:-:|-|-|
-|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+|**Step**|**Action**|**Expected result**|**Actual result**|
+|:-:|-|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|The output file will be saved in the input directory without further inquiry. If an output file with the same name already exists, the system will first ask whether it is allowed to overwrite it.|
 
 **Testdata: TD-002-002**
 |**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
