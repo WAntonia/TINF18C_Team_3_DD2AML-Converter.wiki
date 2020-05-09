@@ -283,6 +283,15 @@ Logs the message according to the log level.
 
 
 ## 7.2. Component Testreport
+|**Test-ID**|**Pass/Fail**|It failed: Test Observation |Date|Tester|
+|:-:|-|:-:|:-:|:-:|
+|TS-001|PASS||09.05.2020|Bastiane Storz |
+|TS-002|PASS||09.05.2020|Bastiane Storz |
+|TS-003|PASS||09.05.2020|Bastiane Storz |
+|TS-004|PASS||09.05.2020|Bastiane Storz |
+|TS-005|PASS||09.05.2020|Bastiane Storz |
+|TS-006|PASS||09.05.2020|Bastiane Storz |
+|TS-007|PASS||09.05.2020|Bastiane Storz |
 
 # 8. Summary
 
@@ -292,6 +301,8 @@ Logs the message according to the log level.
 * [SAS TINF18C DD2AML](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Architecture)
 ## 9.2. Interface Definitions
 ## 9.3. Code
+* [CLI](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.CLI)
+* [CLI Test](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Test/CliTest.cs)
 ## 9.4. Module Test Cases
 
 ### 9.4.1 \<TC-002-001\> (View CLI help text)
