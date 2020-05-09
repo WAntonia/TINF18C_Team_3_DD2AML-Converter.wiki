@@ -95,8 +95,8 @@ No budget is needed for the tests, as they are all performed by hand.
 # 9. Test Planning
 |Testsuite|Test objective &nbsp; |Testplan Creator &nbsp;|Testplan Reviewer &nbsp; |Tester|
 |--------------------------|-|-|-|-|
-|TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz| Nora Baitinger | 
-|TS-002|Command Line Interface | Antonia Wermerskirch |Bastiane Storz | Lara Mack |
+|TS-001|Conversion Library | Antonia Wermerskirch |Bastiane Storz| Antonia Wermerskirch | 
+|TS-002|Command Line Interface | Antonia Wermerskirch |Bastiane Storz | Antonia Wermerskirch |
 |TS-003|Graphical User Interface | Antonia Wermerskirch |Bastiane Storz | Antonia Wermerskirch |
 
 # 10. References / Standards
