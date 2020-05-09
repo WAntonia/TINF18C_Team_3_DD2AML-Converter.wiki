@@ -270,6 +270,18 @@ Logs the message according to the log level.
 
 # 7. Module Test
 ## 7.1. Component Testplan
+ 
+|**Test-ID**|**Feature ID**|**Test Specification**|
+|:-:|-|-|
+|TS-001|LF50| This test is done from a black-box-view. This test verifies that the Trigger.GetOutputFile() method works correctly. |
+|TS-002|LF50 |This test is done from a black-box-view. This test verifies that the Trigger.GetOutputFile() method works correctly with on output parameter. |
+|TS-003|LF80| This test is done from a black-box-view. This test verifies that theSettings.PrintMultipleArgumentError() method correctly throws an error when given an invalid input.|
+|TS-004|LF80 |This test is done from a black-box-view. This test verifies that the Settings.PrintMultipleArgumentError() does not throw an error when the input is valid. |
+|TS-005|LF80| This test is done from a black-box-view. This test verifies that the Settings.CheckCliArguments() method throws an error if the input is invalid. |
+|TS-006|LF80 |This test is done from a black-box-view. This test verifies that the Settings.CheckCliArguments() method does not throw an error if the input is valid.  |
+|TS-007|LF50 |This test is done from a white-box-view. This test verifies that the Settings.ParseCliArguments() method correctly maps the input arguments into the Settings properties.  |
+
+
 ## 7.2. Component Testreport
 
 # 8. Summary
