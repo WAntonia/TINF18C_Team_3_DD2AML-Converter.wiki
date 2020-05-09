@@ -46,6 +46,48 @@ The following equipment must be available for testing:
 * The DD2AML software
  
 # 5. Results of Testsuite Testsuite \<TS-001: Conversion Library\>
+## 5.1 Results of \<TC-001-001\> (File Validation with valid input file)
+|**Testcase ID:**| TC-001-001 |
+|--|--|
+|**Testcase Name:** | File Validation with valid input file |
+|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50|
+|**Test Setup:** | The Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml is used as test file.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|**Actual result**|
+|:-:|-|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|The validation is executed successfully, and the conversion is completed correctly without error message.| |
+|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.| |
+|4|Find the log message that shows that the file was successfully deserialized. It can be found at the beginning of the log file.| The log message  “DD file was deserialized correctly.” should be found approximately in the fourth line of the log.| |
+
+**Tester:** Antonia Wermerskirch
+
+**Date:** 07.05.2020
+
+**Testcase Result:** PASS
+
+## 5.2  Results of \<TC-001-002\> (File Validation with invalid input file)
+
+|**Testcase ID:**| TC-001-001 |
+|--|--|
+|**Testcase Name:** | File Validation with valid input file |
+|**Req.-ID:**| LF20, LF80|
+|**Test Setup:** | The BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml is used as test file.|
+
+**Test Steps:**
+|**Step**|**Action**|**Expected result**|**Actual result**|
+|:-:|-|-|-|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.||
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is aborted after the failed validation.||
+|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.||
+|4|Look at the first error message in the logs.| The error message can be found approximately in the 5th line. Detailed information about the error, as well as line details are given.||
+
+**Tester:** Antonia Wermerskirch
+
+**Date:** 07.05.2020
+
+**Testcase Result:** PASS
 
 # 6. Results of Testsuite Testsuite \<TS-002: Command Line Interface\>
 ## 6.1 Results of \<TC-002-001\> (View CLI help text)
@@ -58,8 +100,8 @@ The following equipment must be available for testing:
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
-|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.||
-|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.||
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid arguments and use the help flag. |Regardless of the other valid arguments, only "--help" is executed and a help text is displayed, showing all possible functions.|As long as --help is included in the transfer parameters, the help text is displayed, which gives information about all possible transfer parameters.|
 
 **Tester:** Antonia Wermerskirch
 
@@ -77,8 +119,8 @@ The following equipment must be available for testing:
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
-|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|The output file will be saved in the input directory without further inquiry. If an output file with the same name already exists, the system will first ask whether it is allowed to overwrite it.|
 
 **Tester:** Antonia Wermerskirch
 
