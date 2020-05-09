@@ -81,7 +81,7 @@ The following equipment must be available for testing:
 * The DD2AML software
 
 # 8. Test Schedule and Budget
-EVENTUELL BILD VON GANNT-CHART EINFÜGEN
+![image](https://user-images.githubusercontent.com/56505951/81472834-b1428680-91fa-11ea-9253-50449584a59f.png)
 
 The testing of the CLI begins as soon as the CLI is completed. This makes it possible to make the necessary corrections quickly.
 The conversion library can only be tested once the rules for one input format, but preferably both input formats, have been established. Since only minimal changes are made in the installer of the GUI, the GUI can be tested as soon as all adjustments intended for the GUI have been made. 
