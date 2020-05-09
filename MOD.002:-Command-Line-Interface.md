@@ -294,6 +294,9 @@ Logs the message according to the log level.
 |TS-007|PASS||09.05.2020|Bastiane Storz |
 
 # 8. Summary
+The main task of this module is the validation of user input. Invalid user inputs are handled by displaying an error message. It tries to cover every possible invalid input. 
+
+It is divided into several classes, which have a clear and defined responsibility. This makes the module easily extendable, as well as the selection of the CAEX version. 
 
 # 9. Appendix
 ## 9.1. References
