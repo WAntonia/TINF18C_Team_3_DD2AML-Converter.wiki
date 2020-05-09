@@ -4,7 +4,11 @@
 - [3. Test Objects](#3-test-objects)
 - [4. Test Equipment](#4-test-equipment)
 - [5. Results of Testsuite Testsuite \<TS-001: Conversion Library\>](#5-results-of-testsuite-ts-001--conversion-library)
+  + [5.1 Results of \<TC-001-001\> (File Validation with valid input file)](#51-results-of-tc-001-001-file-validation-with-valid-input-file)
+  + [5.2 Results of \<TC-001-002\> (File Validation with invalid input file)](#52--results-of-tc-001-002-file-validation-with-invalid-input-file)
 - [6. Results of Testsuite Testsuite \<TS-002: Command Line Interface\>](#6-results-of-testsuite-ts-002-command-line-interface)
+  + [6.1 Results of \<TC-002-001\> (View CLI help text)](#61-results-of-tc-002-001-view-cli-help-text)
+  + [6.2 Results of \<TC-002-002\> (Converting without output flag)](#62-results-of-tc-002-002-converting-without-output-flag)
 - [7. Results of Testsuite \<TS-003: Graphical User Interface\>](#7-results-of-results-of-testsuite-ts-003-graphical-user-interface)
   + [7.1 Results of \<TC-003-001\> (GUI Input field verification)](#71-results-of-tc-003-001-gui-input-field-verification)
   + [7.2 Results of \<TC-003-002\> (GUI Input file selection via file explorer)](#72-tc-003-002-gui-input-file-selection-via-file-explorer)
@@ -57,9 +61,9 @@ The following equipment must be available for testing:
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|The validation is executed successfully, and the conversion is completed correctly without error message.| |
-|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.| |
-|4|Find the log message that shows that the file was successfully deserialized. It can be found at the beginning of the log file.| The log message  “DD file was deserialized correctly.” should be found approximately in the fourth line of the log.| |
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|The validation is executed successfully, and the conversion is completed correctly without error message.|The conversion is completed successfully and the AMLX file can be opened. |
+|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\ AppData\Local\DD2AML\ Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.|After navigating to the CLI log folder, the latest log can be opened. |
+|4|Find the log message that shows that the file was successfully deserialized. It can be found at the beginning of the log file.| The log message  “DD file was deserialized correctly.” should be found approximately in the fourth line of the log.| An INFO log message with the text "DD file was deserialized correctly." could be found in the 5th line.|
 
 **Tester:** Antonia Wermerskirch
 
@@ -78,10 +82,10 @@ The following equipment must be available for testing:
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
-|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.||
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is aborted after the failed validation.||
-|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.||
-|4|Look at the first error message in the logs.| The error message can be found approximately in the 5th line. Detailed information about the error, as well as line details are given.||
+|1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is aborted after the failed validation.|The conversion is terminated with an error message. |
+|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\ AppData\Local\DD2AML\ Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.| After navigating to the CLI log folder, the latest log can be opened.|
+|4|Look at the first error message in the logs.| The error message can be found approximately in the 5th line. Detailed information about the error, as well as line details are given.| The error message was found in the 5th line. In the test case it contains the following: The 'Feature' start tag on line 31 position 8 does not match the end tag of 'Features'. Line 33, position 9.|
 
 **Tester:** Antonia Wermerskirch
 
