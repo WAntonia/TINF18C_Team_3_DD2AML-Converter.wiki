@@ -131,6 +131,7 @@ The code for this module can be found at four different locations:
 | Test-ID | Name | Description | 
 |---------|------|-------------|
 | 1 | TestCLILogging | This test verifies if the CLI creates log files and writes logs into this file. |
+
 | Test Step | Test Action | Expected Result |
 |-----------|-------------|-----------------|
 | 1 | Create new dd2Aml.CLI logger. | |
@@ -141,6 +142,7 @@ The code for this module can be found at four different locations:
 |---------|------|-------------|
 | 2 | TestGuiLogging | This test verifies if the GUI creates log files and writes logs into this file. |
 | Test Step | Test Action | Expected Result |
+
 |-----------|-------------|-----------------|
 | 1 | Create new dd2Aml.CLI logger. | |
 | 2 | Log messages with log levels ‘Info’, ‘Warning’, ‘Error’ and ‘Fatal.| Log file is created and log messages appear in the file. |
