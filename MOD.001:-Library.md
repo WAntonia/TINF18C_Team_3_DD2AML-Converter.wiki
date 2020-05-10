@@ -10,14 +10,10 @@
   * [5.1. Risks](#51-risks)
 - [6. Implementation](#6-implementation)
 - [7. Module Test](#7-module-test)
-  * [7.1. Component Testplan](#71-component-testplan)
-  * [7.2. Component Testreport](#72-component-testreport)
 - [8. Summary](#8-summary)
 - [9. Appendix](#9-appendix)
   * [9.1. References](#91-references)
-  * [9.2. Interface Definitions](#92-interface-definitions)
-  * [9.3. Code](#93-code)
-  * [9.4. Module Test Cases](#94-module-test-cases)
+  * [9.2. Code](#93-code)
 
 # 1. Scope
 The Module Documentation (MOD) describes the architecture, the interfaces and the main features of the module. It also describes the module/component test including the results. It can also serve as a programming or integration manual for the module. If there are some risks related to the module itself, they shall be noted and commented within this document.
@@ -41,50 +37,102 @@ The Module Documentation (MOD) describes the architecture, the interfaces and th
 
 # 3. Module Requirements
 ## 3.1. User View
-This Module is the most important module because it contains the logic for converting the input file to an AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies. This module contains the submodules “Convert-er” and “AML Packager” both described in an additional module documentation.
+This Module is the most important module because it contains the logic for converting the input file to an AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies. This module contains the submodules “Converter” and “AML Packager” both described in an additional module documentation.
 
 So from the users perspective, the module is supposed to:
-1. Contain the important classes “Converter” and “AMLPackager”
-2. Provide the logging interface for the conversion
-3. Contain the necessary data about the DD-file formats and the AML format
-4. Work for developers as a stand-alone library
+1.	Contain the important functionalities to convert a DD file and package it to the AMLX
+2.	Provide the logging interface for the conversion
+3.	Contain the necessary data about the DD-file formats and the AML formats in both CAEX Versions
+4.	Contain the ruleset used for the conversion
+5.	Provide a stand-alone library for developers
+
+The Library module can be used as a stand-alone library. This means that this module can be separated from the rest of the project and it will work on its own. The purpose is that developers can implement the library in their own projects.
 
 ## 3.2. Requirements
 The Library implements the requirements LF50 and part of LF80.
 
-The LF50 requirement states the Library shall be used as a stand-alone library for developers. So, it needs to start the conversion and return either the generated AML as string or all dependencies within the AMLX package. Therefore the needed components (“Converter” and AML Packager”) must be coordinated and the output files shall be provided to the user.
+The LF50 requirement states the Library shall be used as a stand-alone library for developers. So, it needs to start the conversion and return either the generated AML as string or all dependencies within the AMLX package. Therefore the needed components (“Converter” and AML Packager”) must be coordinated and the output files shall be provided to the user. But most of all the library must contain the conversion rules.
 
-According to LF80 the system should include error handling. The Library shall give details about problems in form of helpful error messages both to the user and any other developers working with this software.
-
-The LF100 requires the implementation of the conversion into the two AML/CAEX versions 2.15 and 3.0.  The user decides the version, either CAEXV2.15 or CAEXV3.0. So, the library must guarantee the right header for the generated AML file corresponding to the given DD-file.
+According to LF80 the system should include error handling. The Library shall give details about problems in  form of helpful error messages both to the user and any other developers working with this software.
 
 ## 3.3. Module Context
-The Library is the main engine of the whole system. So all the other modules work together with the Library module.
+The Library is the main engine of the whole system. So all the other modules work together with the Library module directly or indirectly.
+
 External systems can use the APIs provided to access the library directly.
-The AML file constructed by the “Converter” and its resources are passed to the module “AML packager” to build the AMLX package. 
-The Library also uses the module “Logger” to create and write log files. 
-To communicate with the user the information is displayed either in the GUI or the CLI modules.
+The AML file constructed by the “Converter” and its resources are passed to the module “AML pack-ager” to build the AMLX package. 
+The Library also uses the module “Logger” to create and write log files.
+
+To communicate with the user, the Library uses its submodules. For instance, the “Converter” provides the necessary information either to the “Graphical User Interface” or the “Command Line Interface”. These procedures are shown and described in additional module documentations.
 
 ![Komponentendiagramm_Library](https://user-images.githubusercontent.com/50714940/80136560-2af33700-85a2-11ea-89fa-e5fe65d2c15a.jpg)
 
 # 4. Analysis
+The Library module needs to be able to convert a given DD-file into the corresponding AML file and generate the AML Package.
+
+Therefore, the module contains two other modules, the “Converter” and the “AML Packager”, as well as other important information needed for the conversion process.
+
+The Library module is a collection of different modules and files that are important to complete the conversion. The purpose of this module is to collect the needed program code and files to deliver the requested stand-alone library. 
+
+The essential element of the Library is the ruleset for the conversion.
+Some questions remain open:
+* How flexible is the ruleset?
+* Is the ruleset easily extendable?
+* Can all of the provided information in the given DD-file converted to AML?
 
 # 5. Design
+Based on the fact, that this module contains a lot of different files and program code, it is important to understand the file structure and coherences of the DD2AML.Lib folder.
+
+Structure of the DD2AML.Lib
+
+First of all, this part of the program can be found under TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/. This folder contains all the necessary information to convert and log the process of converting a DD-file into the corresponding AML file.
+
+Below the important folders and files are listed:
+
+* **Logging/**
+This folder contains the logging service which is responsible for the log levels during the conversion process.
+* **Models/**
+This folder contains the classes representing the different file formats: AML, GSD, IODD and CSP+. For each of the requested CAEX Versions of the AML file, a different AML class is need-ed. The folder also contains the xsd files that were the foundation for the format classes.
+* **Properties/**
+The AssemblyInfo.cs is the content of this folder.
+* **AML2/**
+In this folder the most important information is saved. It contains the ruleset for the conversion of the DD-files into the AML CAEX Version 2.15. So, there are three xml-files for each of the given DD-file formats (GSD, IODD and CSP+).
+* **AML3/**
+Like the folder above, this folder contains the ruleset for the conversion into the AML CAEX Version 3.0. Therefore, there are also three different xml-files each representing one of the formats.
+* **AMLPackager.cs**
+This is the class responsible for the creation of the AML Package. It is described explicitly in the module documentation “AML Packager”.
+* **Converter.cs**
+This class file is one of the files that ensures the conversion and is described in the additional module documentation “Converter”.
+* **Util.cs**
+The Util.cs class is the second part of the “Converter” described in its module documentation as well. It is a helper class created to maintain clarity and comprehensibility.
+
 ## 5.1. Risks
-This module the main part of the entire system, so the risk is the most important to be handled. It contains the Converter that is responsible for the conversion. So, if the conversion fails, the main purpose of the software is in danger.
+This module is the main part of the entire system, so the risk is the most important to be handled. It contains the “Converter” that is responsible for the conversion. So, if the conversion fails, the main purpose of the software is in danger.
 So when the conversion is not able to complete, the user needs the most accurate message possible to adjust to the problem.
 Another risk is the failure of the “AML Packager” module whose result is needed to return to the user. So eventual errors must be handled with accurate messages to the user.
+
+These modules are described separately, so their risks and how to handle them, can be read in the mentioned module documentations.
+
+However, this module contains the ruleset for the conversion and the descriptions of how a valid IODD or CSP+ must look like. 
+So these rules must be appropriate and cover all the possible tags that a DD-file can include. For this it is very important to have correct and all the possible information about the given device description formats IODD and CSP+. Furthermore it is necessary to develop these rules very carefully and test their correctness most accurately.
 
 # 6. Implementation
 
 # 7. Module Test
-## 7.1. Component Testplan
-## 7.2. Component Testreport
+This Module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. They will be tested together with the “Converter” module that contains the logic for the conversion process. The test plan as well as the results are documented in the separate module documentation.
 
 # 8. Summary
+The Library module is the most important and powerful module of all. It fulfills a lot of tasks and contains the ruleset for all the conversions.
+
+A huge strength of this module is the extensibility to other problems related to conversion from XML based files to AML. For example it is possible to extend the conversion with other rule sets to enable the conversion from other XML based file types like ESI, SDDML, EDS, PB-GSD or XDD.
+
+But the module has its limits: For example it is not possible to re-convert the AML file into one of the given DD-file formats or even re-convert the file back into its original format.
+
+Another issue is the complexity of this module. On the one hand it is powerful but on the other hand, the source code is divided into many files, classes and functions which make it difficult to understand and to extend or enhance it.
+
+The design of the library works but however it would be sensible to restructure and modularize it even further.
 
 # 9. Appendix
 ## 9.1. References
-## 9.2. Interface Definitions
-## 9.3. Code
-## 9.4. Module Test Cases
+
+## 9.2. Code
+The source code to this module can be found: [Dd2Aml.Lib](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib)
