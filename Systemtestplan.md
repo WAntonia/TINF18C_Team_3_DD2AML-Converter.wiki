@@ -52,7 +52,7 @@ This table shows the test coverage between functionality and test suites or test
 |LF10: Format analysis|Checks which file format was selected |A|TS-001: Conversion Library|
 |LF20: Input validation|Checks whether input file can be serialized|A|TS-001: Conversion Library |
 |LF30: Conversion|- Converting an IODD file to AML <br> - Converting a CSP+ file to AML | A <br> A |TS-001: Conversion Library||
-|LF40: Compressor|Creates the AMLX package | B |TS-001: Conversion Library|
+|LF40: AML Packager|Creates the AMLX package | B |TS-001: Conversion Library|
 |LF50: File conversion library| - Converts a file to an AML string <br>  - Converts a file to an AMLX package| B <br> A |TS-001: Conversion Library|
 |LF60: File conversion command line| Conversion using a CLI | A | TS-002: CLI|
 |LF70: File conversion GUI|Conversion using a GUI | B | TS-003: GUI |
