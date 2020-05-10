@@ -118,7 +118,7 @@ So these rules must be appropriate and cover all the possible tags that a DD-fil
 # 6. Implementation
 
 # 7. Module Test
-This Module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. They will be tested together with the “Converter” module that contains the logic for the conversion process. The test plan as well as the results are documented in the separate module documentation.
+This Module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. They will be tested together with the “Converter” module that contains the logic for the conversion process.
 
 # 8. Summary
 The Library module is the most important and powerful module of all. It fulfills a lot of tasks and contains the ruleset for all the conversions.
