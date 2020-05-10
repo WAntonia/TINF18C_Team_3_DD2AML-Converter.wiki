@@ -106,11 +106,7 @@ This class file is one of the files that ensures the conversion and is described
 The Util.cs class is the second part of the “Converter” described in its module documentation as well. It is a helper class created to maintain clarity and comprehensibility.
 
 ## 5.1. Risks
-This module is the main part of the entire system, so the risk is the most important to be handled. It contains the “Converter” that is responsible for the conversion. So, if the conversion fails, the main purpose of the software is in danger.
-So when the conversion is not able to complete, the user needs the most accurate message possible to adjust to the problem.
-Another risk is the failure of the “AML Packager” module whose result is needed to return to the user. So eventual errors must be handled with accurate messages to the user.
-
-These modules are described separately, so their risks and how to handle them, can be read in the mentioned module documentations.
+This module is the main part of the entire system, so the risk is the most important to be handled. It contains the “Converter” that is responsible for the conversion and the “AML Packager” module whose result is needed to return to the user. These modules are described separately, so their risks and how to handle them, can be read in the mentioned module documentations.
 
 However, this module contains the ruleset for the conversion and the descriptions of how a valid IODD or CSP+ must look like. 
 So these rules must be appropriate and cover all the possible tags that a DD-file can include. For this it is very important to have correct and all the possible information about the given device description formats IODD and CSP+. Furthermore it is necessary to develop these rules very carefully and test their correctness most accurately.
