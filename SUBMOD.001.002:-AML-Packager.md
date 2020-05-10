@@ -82,12 +82,12 @@ Therefore, the module needs some information: The desired output directory, all 
 There are some problems that need to be considered for the implementation: An AMLX package with the same name could already exits at the given output path. In this case there shall be the option to overwrite the existing package.
 The module assumes that the AML file is correct and the list of all given dependencies is complete. However, it needs to find all of the listed files and transfer them to a central place to generate the package. For this purpose the Windows Temp directory is suitable.
 
-To complete the packaging, an existing library can be used. It is part of the AML.Engine NUGet pack-age and can be found in the class “AML.Engine.AmlObjects.AutomationMLContainer.”
+To complete the packaging, an existing library can be used. It is part of the AML.Engine NuGet pack-age and can be found in the class “AML.Engine.AmlObjects.AutomationMLContainer.”
 
 # 6. Design
 The following activity diagram shows the process that shall be stared when calling the “compress” method. This method will be the main part of the module. It can be implemented in a single class called AMLPackager.cs.
 
-<img width="600" alt="Activity Diagramm" src="https://user-images.githubusercontent.com/50714940/81501956-52a10980-92db-11ea-8c5c-462a17fea69c.png">
+<img width="800" alt="Activity Diagramm" src="https://user-images.githubusercontent.com/50714940/81501956-52a10980-92db-11ea-8c5c-462a17fea69c.png">
 
 _*Algorithm designed by TINF17C/GSD2AML-Converter Team_
 
@@ -101,30 +101,25 @@ All the functionality described in the module documentation “Compressor” fro
 
 The process described in chapter 8 can be implemented in the class AMLPackager.cs with different methods. Their functionality will be explained in the following:
 
-_1. “Zip”: _
-_A function taking a directory path as input and packaging the content to a .amlx package. It also gets a destination path as input where the resulting zip file is saved. It catches any exceptions and uses the logger module to inform the user using logging level “error”._
-_2. “CreateTmpDirectory”: _
-_A function that takes in a name as input and creates an equally named folder in the Windows-Temp directory and returns the path to it. It catches any exceptions and uses the logger module to inform the user using log-ging level “error”._
-_3. “CopyFile”: _
-_A wrapper function taking a source and a destination path. The function will copy the source file to the destination. It catches any exceptions and uses the logger module to inform the us-er using logging level “error”._
-_4. “DeleteFolder”: _
-_Given a path deletes the folder specified by that path. The function catches any exceptions and uses the logger module to inform the user using logging level “error”._
-_5. “Compress”: _
-_A function wrapping functions 1-4 to an end-to-end process. This function takes as input the path to the AML file, a list of resource paths and the destination. From that it uses functions 1-4 to do the following: _
-_a. Creates a folder called “DD2AML” in the Windows-TMP directory._
-_b. Copies all resources to that folder._
-_c. Copies the AML file to that folder._
-_d. Uses the AML.Engine library to package the content of the “DD2AML” folder. The input destination path includes information about how the package shall be named and where it will be stored. The function catches occurring exceptions and uses the logger module on level “error” to inform the user. On success the function logs a success message on level “info”._
+_**1. “Zip”:**_ <br> _A function taking a directory path as input and packaging the content to a .amlx package. It also gets a destination path as input where the resulting zip file is saved. It catches any exceptions and uses the logger module to inform the user using logging level “error”._ <br>
+_**2. “CreateTmpDirectory”:**_ <br> _A function that takes in a name as input and creates an equally named folder in the Windows-Temp directory and returns the path to it. It catches any exceptions and uses the logger module to inform the user using log-ging level “error”._ <br>
+_**3. “CopyFile”:**_ <br> _A wrapper function taking a source and a destination path. The function will copy the source file to the destination. It catches any exceptions and uses the logger module to inform the us-er using logging level “error”._ <br>
+_**4. “DeleteFolder”:**_ <br> _Given a path deletes the folder specified by that path. The function catches any exceptions and uses the logger module to inform the user using logging level “error”._ <br>
+_**5. “Compress”:**_ <br> _A function wrapping functions 1-4 to an end-to-end process. This function takes as input the path to the AML file, a list of resource paths and the destination. From that it uses functions 1-4 to do the following:_ <br> 
+* _Creates a folder called “DD2AML” in the Windows-TMP directory._
+* _Copies all resources to that folder._
+* _Copies the AML file to that folder._ 
+* _Uses the AML.Engine library to package the content of the “DD2AML” folder. The input destination path includes information about how the package shall be named and where it will be stored. The function catches occurring exceptions and uses the logger module on level “error” to inform the user. On success the function logs a success message on level “info”._
 
-<img width="600" alt="Log File success" src="https://user-images.githubusercontent.com/50714940/81502075-0b674880-92dc-11ea-919c-3ef1ef1b8b44.png">
+<img width="900" alt="Log File success" src="https://user-images.githubusercontent.com/50714940/81502075-0b674880-92dc-11ea-919c-3ef1ef1b8b44.png">
+<br>
+<br>
 
-_6. “CreateDirectory”: _
-_A helper function for creating directories that might or might not already exist. This function is used by “CreateTmpDirectory”._
+_**6. “CreateDirectory”:**_ <br> _A helper function for creating directories that might or might not already exist. This function is used by “CreateTmpDirectory”._
 
 _*Main tasks of the function described by TINF17C/GSD2AML-Converter Team_
 
 All log files mentioned above can be found in “C:/Users/[your user]/AppData/Local/DD2AML/Logs/[GUI | CLI]/”.
-
 
 The .Net IO functionality is used to interact with the file system and handle the different paths.
 All the functions contained in the AMLPackager class are “private” except the “compress” method that is used as an interface. All the other modules and programs that want to use the library can start the packaging process.
@@ -137,14 +132,7 @@ All the source code regarding these four tests are available: [https://github.co
 ## 8.1. Component Testplan
 | Test-ID | Feature ID | Test Specification (Description or TCS) |
 |---------|------------|-----------------------------------------|
-| 1 | LF40 | This test simulates a complete compression process and validates the results. 
-To achieve this kind of test, the AML Packager needs some information:
-1.	Test AML file
-2.	Resource file
-3.	valid destination path
-The AML Packager should compress these files to an AMLX package and stores it to the given destination path.
-The test will be successful, when the package is stored to the correct destination path and if it is complete.
- |
+| 1 | LF40 | This test simulates a complete compression process and validates the results. <br> To achieve this kind of test, the AML Packager needs some information: <br> 1. Test AML file <br> 2. Resource file <br> 3. valid destination path <br> The AML Packager should compress these files to an AMLX package and stores it to the given destination path. The test will be successful, when the package is stored to the correct destination path and if it is complete.|
 | 2 | LF40 | Tests if the AML Packager fails when users forget to enter a name for the AML file that should be packed. |
 | 3 | LF40 | Tests if the AML Packager fails when the destination path is empty. |
 | 4 | LF40 | Tests if the AML Packager works with an empty resource array. |
@@ -169,6 +157,48 @@ The current version of this module stores all the resource files of the given DD
 3. [STR](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestreport)
 
 ## 10.2. Code
-The functionality described above can be found in the library path of the project:[AMLPackager](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Lib/AMLPackager.cs )
+The functionality described above can be found in the library path of the project: [AMLPackager](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Lib/AMLPackager.cs )
 
 ## 10.3. Module Test Cases
+|Test-ID | Name | Description | 
+|--------|------|-------------|
+| 1 | TestAML-Packager | Complete packaging process |
+
+| Step | Action | Expected Result |
+|--------|------|-------------|
+| 1 | Assume a test AML and a test resource file to be given. | |
+| 2 | Call function with test data and an appropriate test directory path “tst/myAMLX.xml”. | myAMLX.xml is created correctly |
+| 3 | Unzip the myAMLX.xml file and compare the content with the test files | The archives con-tent is equal to the test files. |
+
+***
+
+|Test-ID | Name | Description | 
+|--------|------|-------------|
+| 2 | FailOnO-mittedAMLName | Checks if an empty AML name string is passed correctly. |
+
+| Step | Action | Expected Result |
+|--------|------|-------------|
+| 1 | Assume a test AML and a test resource file to be given. | |
+| 2 | Call compress but with empty AML string instead of the file name. | Compress function raises an error.|
+
+***
+
+|Test-ID | Name | Description | 
+|--------|------|-------------|
+| 3 | FailOnO-mittedDes-tina-tionPath | Checks if an empty desti-nation path is handled correctly. |
+
+| Step | Action | Expected Result |
+|--------|------|-------------|
+| 1 | Assume a test AML and a test resource file to be given. | |
+| 2 | Call compress but with an empty destination string. | Compress function raises an error.|
+
+***
+
+|Test-ID | Name | Description | 
+|--------|------|-------------|
+| 4 | TestEmpty-Resources | Checks if an empty resource array is handled correctly. |
+
+| Step | Action | Expected Result |
+|--------|------|-------------|
+| 1 | Assume a test AML and a test resource file to be given. | |
+| 2 | Call compress but with an empty resource array string. | Compress function successfully builds the package.|
