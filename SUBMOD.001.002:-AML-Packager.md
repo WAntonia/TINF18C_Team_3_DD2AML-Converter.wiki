@@ -42,20 +42,22 @@ This document is based on the tool GSD2AML-Converter developed by the TINF17C co
 
 **SRS**		System Requirements Specification
 
+**Temp/TMP**	Temporary, temporary file directory
+
 # 4. Module Requirements
 ## 4.1. User View
-The task of the compressor is to create the AMLX package with all the needed dependencies. These are the original DD-file and the specified resource files. At last the resulting package shall be saved at the given output path.
+The task of the AML Packager is to create the AMLX package with all the needed dependencies. These are the original DD-file and the specified resource files. At last the resulting package shall be saved at the given output path.
 
-From the users point of view the compressor should complete the following tasks:
-1. Accept the converted AML file
-2. Take the specified resource files that contain the original DD-file
-3. Build the AML and all the referenced files into the AMLX package
-4. Save the generated package to the given output path
+From the users point of view the AML Packager should complete the following tasks:
+1.Accept the converted AML file
+2.Take the specified resource files that contain the original DD-file
+3.Build the AML and all the referenced files into the AMLX package
+4.Save the generated package to the given output path
 
 ## 4.2. Requirements
-The functional requirements mentioned in the SRS LF40 and part of LF80 are implemented by the Compressor module.
+The functional requirements mentioned in the SRS LF40 and part of LF80 are implemented by the AML Packager module.
 
-Furthermore the module should fulfill the requirements specified in LF80. The user or any other developer working on the project should receive meaningful exception and error messages that help to identify an eventually occurring problem.
+According to the LF40 three different exercises shall be accomplished: Collect all the necessary resources like the original DD-file, create the required AMLX package and store it at the given output directory. The default directory for the generated package is the same as those of the input file.
 
 The resulting AMLX package should contain all the dependencies of the AML file:
 1. All graphic files which were used by the original DD-file
@@ -63,35 +65,77 @@ The resulting AMLX package should contain all the dependencies of the AML file:
 3. The original file itself
 4. The generated AML file corresponding to the original DD-file
 
-Furthermore the module should fulfill the requirements specified in LF80. The user or any other developer working on the project should receive meaningful exception and error messages that help to identify the problem.
+Furthermore the module should fulfill the requirements specified in LF80. The user or any other developer working on the project should receive meaningful exception and error messages that help to identify an eventually occurring problem.
 
 ## 4.3. Module Context
-The Compressor Module is called from the “Converter” module when it has successfully finished converting the given DD-file into the AML specification. The “Converter’” also provides the necessary information regarding all resources needed for the AMLX package and the desired output path.
+The AML Packager Module is called from the “Converter” module when it has successfully finished converting the given DD-file into the AML specification. The “Converter” also provides the necessary information regarding to all resources needed for the AMLX package and the desired output path.
 An existing library can be used to fulfill the task of generating an AMLX package. It is part of the class “AML.Engine.AmlObjects.AutomationMLContainer” and shown as a component in the diagram as well.
-After building the required AMLX package the Compressor returns the output path to the calling module.
+After building the required AMLX package the AML Packager returns the output path to the calling module.
 
-![Komponentendiagramm_AML_Packager](https://user-images.githubusercontent.com/50714940/80133905-3e9c9e80-859e-11ea-90d5-fa8000f9102a.jpg)
+<img width="600" alt="Component Diagramm AML Packager" src="https://user-images.githubusercontent.com/50714940/80133905-3e9c9e80-859e-11ea-90d5-fa8000f9102a.jpg">
 
 # 5. Analysis
-The main goal of this module is to create the AMLX package. This process contains packaging all required dependencies regarding to the generated AML file and the AML file itself. The dependencies that refer to the given DD-file, are for example images that need to be considered and included in the package.
+The main goal of this module is to create the AMLX package. This process contains packaging all re-quired dependencies regarding to the generated AML file and the AML file itself. The dependencies that refer to the given DD-file, are for example images that need to be considered and included in the package.
 
-Therefore, the module needs some information: The desired output directory, all the dependencies and the AML file.
+Therefore, the module needs some information: The desired output directory, all the dependencies and the AML file. 
 
 There are some problems that need to be considered for the implementation: An AMLX package with the same name could already exits at the given output path. In this case there shall be the option to overwrite the existing package.
 The module assumes that the AML file is correct and the list of all given dependencies is complete. However, it needs to find all of the listed files and transfer them to a central place to generate the package. For this purpose the Windows Temp directory is suitable.
 
-To complete the packaging, an existing library can be used. It is part of the AML.Engine NUGet package and can be found in the class “AML.Engine.AmlObjects.AutomationMLContainer.”
+To complete the packaging, an existing library can be used. It is part of the AML.Engine NUGet pack-age and can be found in the class “AML.Engine.AmlObjects.AutomationMLContainer.”
 
 # 6. Design
+The following activity diagram shows the process that shall be stared when calling the “compress” method. This method will be the main part of the module. It can be implemented in a single class called AMLPackager.cs.
+
+<img width="600" alt="Activity Diagramm" src="https://user-images.githubusercontent.com/50714940/81501956-52a10980-92db-11ea-8c5c-462a17fea69c.png">
+
+_*Algorithm designed by TINF17C/GSD2AML-Converter Team_
+
 ## 6.1. Risks
-The Compressor module interacts with the Converter module and while it assumes that all the given information is correct that could be wrong. This would lead to an incomplete AMLX package or even to an incorrect AML file.
+The AML Packager module interacts with the Converter module and while it assumes that all the given information is correct that could be wrong. This would lead to an incomplete AMLX package or even to an incorrect AML file.
 These problems can be minimized by performing tests on all the modules, described in each module documentation and the System Test Plan and the System Test Report.
 One of the biggest problems that could occur working with this module regards the operating system. It is possible that the right to access the file system and special directories are missing. This risk can be minimized by starting the program with administrator privileges. When users try to start the program without sufficient rights, the user receives a suitable error message.
 
 # 7. Implementation
+All the functionality described in the module documentation “Compressor” from the original developers are still describing the implementation accurately, because there was no addition to make.
+
+The process described in chapter 8 can be implemented in the class AMLPackager.cs with different methods. Their functionality will be explained in the following:
+
+_1. “Zip”: _
+_A function taking a directory path as input and packaging the content to a .amlx package. It also gets a destination path as input where the resulting zip file is saved. It catches any exceptions and uses the logger module to inform the user using logging level “error”._
+_2. “CreateTmpDirectory”: _
+_A function that takes in a name as input and creates an equally named folder in the Windows-Temp directory and returns the path to it. It catches any exceptions and uses the logger module to inform the user using log-ging level “error”._
+_3. “CopyFile”: _
+_A wrapper function taking a source and a destination path. The function will copy the source file to the destination. It catches any exceptions and uses the logger module to inform the us-er using logging level “error”._
+_4. “DeleteFolder”: _
+_Given a path deletes the folder specified by that path. The function catches any exceptions and uses the logger module to inform the user using logging level “error”._
+_5. “Compress”: _
+_A function wrapping functions 1-4 to an end-to-end process. This function takes as input the path to the AML file, a list of resource paths and the destination. From that it uses functions 1-4 to do the following: _
+_a. Creates a folder called “DD2AML” in the Windows-TMP directory._
+_b. Copies all resources to that folder._
+_c. Copies the AML file to that folder._
+_d. Uses the AML.Engine library to package the content of the “DD2AML” folder. The input destination path includes information about how the package shall be named and where it will be stored. The function catches occurring exceptions and uses the logger module on level “error” to inform the user. On success the function logs a success message on level “info”._
+
+<img width="600" alt="Log File success" src="https://user-images.githubusercontent.com/50714940/81502075-0b674880-92dc-11ea-919c-3ef1ef1b8b44.png">
+
+_6.	“CreateDirectory”: _
+_A helper function for creating directories that might or might not already exist. This function is used by “CreateTmpDirectory”._
+
+_*Main tasks of the function described by TINF17C/GSD2AML-Converter Team_
+
+All log files mentioned above can be found in “C:/Users/[your user]/AppData/Local/DD2AML/Logs/[GUI | CLI]/”.
+
+
+The .Net IO functionality is used to interact with the file system and handle the different paths.
+All the functions contained in the AMLPackager class are “private” except the “compress” method that is used as an interface. All the other modules and programs that want to use the library can start the packaging process.
+Additionally, the whole code is documented using C#XML documentation comments. These comments can be read by machines and therefore used to provide useful information to the developers of the stand-alone library.
 
 # 8. Module Test
+The AML Packager module can be tested with four different Unit Tests with the White-Box view.
+All the source code regarding these four tests are available: [https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Test/AmlPackagerTest.cs ](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Test/AmlPackagerTest.cs )
+
 ## 8.1. Component Testplan
+
 ## 8.2. Component Testreport
 
 # 9. Summary
