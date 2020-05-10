@@ -138,6 +138,8 @@ The code for this module can be found at four different locations:
 | 2 | Log messages with log levels   ‘Info’, ‘Warning’, ‘Error’ and ‘Fatal.| Log file is created and log messages appear in the file. |
 | 3 | Log messages with log levels  ‘Off’,  ‘Debug’  and ‘Trace’. | These log messages do not appear in the log file. |
 
+***
+
 | Test-ID | Name | Description | 
 |---------|------|-------------|
 | 2 | TestGuiLogging | This test verifies if the GUI creates log files and writes logs into this file. |
