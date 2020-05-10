@@ -1,7 +1,7 @@
 **Table of Contents**
 - [1. Scope](#1-scope)
-- [2. Definitions](#2-definitions)
-- [3. Author of this document](#3-author-of-this-document)
+- [2. Author of this document](#2-author-of-this-document)
+- [3. Definitions](#3-definitions)
 - [4. Module Requirements](#4-module-requirements)
   * [4.1. User View](#41-user-view)
   * [4.2. Requirements](#42-requirements)
