@@ -133,6 +133,9 @@ The design of the library works but however it would be sensible to restructure 
 
 # 9. Appendix
 ## 9.1. References
+1. [SRS](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
+2. [STP](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
+3. [STR](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestreport)
 
 ## 9.2. Code
 The source code to this module can be found: [Dd2Aml.Lib](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib)
