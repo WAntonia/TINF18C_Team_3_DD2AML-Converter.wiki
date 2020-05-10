@@ -118,7 +118,7 @@ _d. Uses the AML.Engine library to package the content of the “DD2AML” folde
 
 <img width="600" alt="Log File success" src="https://user-images.githubusercontent.com/50714940/81502075-0b674880-92dc-11ea-919c-3ef1ef1b8b44.png">
 
-_6.	“CreateDirectory”: _
+_6. “CreateDirectory”: _
 _A helper function for creating directories that might or might not already exist. This function is used by “CreateTmpDirectory”._
 
 _*Main tasks of the function described by TINF17C/GSD2AML-Converter Team_
@@ -135,12 +135,40 @@ The AML Packager module can be tested with four different Unit Tests with the Wh
 All the source code regarding these four tests are available: [https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Test/AmlPackagerTest.cs ](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Test/AmlPackagerTest.cs )
 
 ## 8.1. Component Testplan
+| Test-ID | Feature ID | Test Specification (Description or TCS) |
+|---------|------------|-----------------------------------------|
+| 1 | LF40 | This test simulates a complete compression process and validates the results. 
+To achieve this kind of test, the AML Packager needs some information:
+1.	Test AML file
+2.	Resource file
+3.	valid destination path
+The AML Packager should compress these files to an AMLX package and stores it to the given destination path.
+The test will be successful, when the package is stored to the correct destination path and if it is complete.
+ |
+| 2 | LF40 | Tests if the AML Packager fails when users forget to enter a name for the AML file that should be packed. |
+| 3 | LF40 | Tests if the AML Packager fails when the destination path is empty. |
+| 4 | LF40 | Tests if the AML Packager works with an empty resource array. |
 
 ## 8.2. Component Testreport
+| Test-ID | Pass/Fail | If failed: Test Oberservation | Date | Tester |
+|---------|-----------|-------------------------------|------|--------|
+| 1 | Pass | - | 10.05.2020 | N.Baitinger |
+| 2 | Pass | - | 10.05.2020 | N.Baitinger |
+| 3 | Pass | - | 10.05.2020 | N.Baitinger |
+| 4 | Pass | - | 10.05.2020 | N.Baitinger |
 
 # 9. Summary
+This module implements all the necessary requirements and it is sufficiently tested. Relevant information regarding the packaging process is logged to inform the user.
+
+The current version of this module stores all the resource files of the given DD-file into the top-level directory of the AMLX directory. To improve this file structure future versions of this AML Packager could distinguish between different types of resources like pictures and the original DD-file for example. All the different types of resources could be stored into different sub-directories. However this feature would not improve the functionality of this module, so the priorities lied elsewhere.
 
 # 10. Appendix
 ## 10.1. References
+1. [SRS](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
+2. [STP](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
+3. [STR](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestreport)
+
 ## 10.2. Code
+The functionality described above can be found in the library path of the project:[AMLPackager](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Lib/AMLPackager.cs )
+
 ## 10.3. Module Test Cases
