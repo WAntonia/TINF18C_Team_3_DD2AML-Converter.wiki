@@ -128,3 +128,13 @@ The code for this module can be found at four different locations:
 * [Logging Variable Converter](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Lib/Converter.cs)
 
 ## 10.3. Module Test Cases
+| Test-ID | Name | Description | 
+|---------|------|-------------|
+| TC-001-002 | File Validation with invalid input file | The test case verifies that errors are detected during the validation of the input file and a corresponding error message is displayed with a description of the error and line details in the log.|
+
+| Test Step | Test Action | Expected Result |
+|-----------|-------------|-----------------|
+| 1 | Install the DD2AML tool and open the CLI by typing cmd in the windows search. | The DD2AML tool is installed on the system. The CLI is open. |
+| 2 | Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml | The conversion is aborted after the failed validation. |
+| 3 | Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI | After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened. |
+| 4 | Look at the first error message in the logs. | The error message can be found ap-proximately in the 5th line. Detailed information about the error, as well as line details are given. |
