@@ -59,6 +59,12 @@ The DD2AML-Converter supports the conversion of syntactically valid GSD, IODD an
 The software requires the .NET Framework to be installed in Version 4.7 or higher. As a result, a PC with Windows 7 SP 1 or later is also required.
 
 ## 3.2. Installation process
+To install the Command Line Interface and the Graphical User Interface, it is sufficient to download the installer available under [Release DD2AML Converter](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/releases). After downloading it, the users only need to follow the guidance of the installation wizard to install the program.
+During the installation process, users can select the installation for all users working on the PC or only the current user. It is also possible to select the folder where the software should be installed and if a desktop icon and/or a shortcut into the start menu shall be created.
+Users have the possibility to repair or uninstall the program using the installer again.
+Please, notice that it is not possible to install only the CLI or the GUI.
+
+The second possibility to get the program, is to download the provided zip file, available under h[Release DD2AML Converter](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/releases) as well, and extracting the content into a folder on the local disk. So, no installation is needed necessarily.
 
 # 4. Command Line Interface
 <img width="800" alt="CLI" src="https://user-images.githubusercontent.com/50714940/81539173-21bee400-9370-11ea-9516-cab5e436d807.png">
