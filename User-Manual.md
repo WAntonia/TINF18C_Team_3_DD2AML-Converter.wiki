@@ -89,7 +89,7 @@ Enter the following parameter to get result shown in the picture below:
 
 You will find the package at your requested output path:
 
-<img width="300" alt="Generated AMLX output path" src="https://user-images.githubusercontent.com/50714940/81536541-094cca80-936c-11ea-9a57-0fd4d609d45c.png">
+<img width="400" alt="Generated AMLX output path" src="https://user-images.githubusercontent.com/50714940/81536541-094cca80-936c-11ea-9a57-0fd4d609d45c.png">
 
 ### 4.3.2. Conversion to string
 Enter the following parameter to get result shown in the picture below:
