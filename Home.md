@@ -1,6 +1,6 @@
 # Welcome to the DD2AML-Converter wiki!
 
-<img width="400" alt="Logot" src="https://user-images.githubusercontent.com/50714940/79757097-e0f91f80-831b-11ea-9681-fcf24288b423.png">
+<img width="400" alt="Logo" src="https://user-images.githubusercontent.com/50714940/79757097-e0f91f80-831b-11ea-9681-fcf24288b423.png">
 
 ## The goals of this project
 
