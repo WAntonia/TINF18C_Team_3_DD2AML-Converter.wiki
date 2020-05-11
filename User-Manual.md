@@ -7,14 +7,14 @@
 - [4. Command Line Interface](#4-command-line-interface)
   * [4.1. Usage](#41-usage)
   * [4.2. Options](#42-options)
-  * [4.3. Examples](#42-examples)
+  * [4.3. Examples](#43-examples)
 - [5. Graphical User Interface](#5-graphical-user-interface)
   * [5.1. General](#51-general)
   * [5.2. Usage](#52-usage)
   * [5.3. Copyright](#52-copyright)
 - [6. Log files](#6-log-files)
-  * [6.1. Storage location](#51-storage-location)
-  * [6.2. Log files](#52-log-files)
+  * [6.1. Storage location](#61-storage-location)
+  * [6.2. Log files](#62-log-files)
 
 # 1. Glossar
 **.NET**    The .NET Framework is a software development and runtime environment developed by Microsoft for Microsoft Windows.
