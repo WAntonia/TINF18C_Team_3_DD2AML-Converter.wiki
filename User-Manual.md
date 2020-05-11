@@ -64,6 +64,13 @@ The software requires the .NET Framework to be installed in Version 4.7 or highe
 <img width="800" alt="CLI" src="https://user-images.githubusercontent.com/50714940/81539173-21bee400-9370-11ea-9516-cab5e436d807.png">
 
 ## 4.1. Usage
+There are two ways how the CLI can output the result of the conversion:
+1. The generated AMLX file containing the AML root file, the original DD-file, and all the other referred files like pictures of the device.
+2. A string containing the content of the AML file.
+
+After the installation of the program is finished, it is possible to call the help using the commands “dd2aml” or “dd2aml –help” in a terminal.
+
+To start the conversion of a DD-file that is one of the listed formats (GSD, IODD or CSP+) to AML the file path must be entered after “dd2aml”.
 
 ## 4.2. Options
 There are also a view different parameters that can be set to influence certain factors of the conversion:
@@ -104,7 +111,7 @@ Enter the following parameter to get result shown in the picture below:
 
 ## 5.1. General
 The graphical user interface is designed especially for users who feel unfamiliar with the command line interface.
-The GUI is also used to convert a DD-file to AML. However, it is only possible to generate an AMLX file containing the AML root file, the original DD-file and the other references of the device descriptions like pictures.
+The GUI is also used to convert a DD-file to AML. However, it is only possible to generate an AMLX file containing the AML root file, the original DD-file, and the other references of the device descriptions like pictures.
 
 ## 5.2. Usage
 ### 5.2.1. Successful conversion
