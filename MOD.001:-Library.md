@@ -53,7 +53,7 @@ The Library implements the requirements LF50 and part of LF80.
 
 The LF50 requirement states the Library shall be used as a stand-alone library for developers. So, it needs to start the conversion and return either the generated AML as string or all dependencies within the AMLX package. Therefore the needed components (“Converter” and AML Packager”) must be co-ordinated and the output files shall be provided to the user. But most of all the library must contain the conversion rules.
 
-According to LF80 the system should include error handling. The Library shall give details about problems in  form of helpful error messages both to the user and any other developers working with this software.
+According to LF80 the system should include error handling. The Library shall give details about problems in the form of helpful error messages both to the user and any other developers working with this software.
 
 ## 3.3. Module Context
 The Library is the main engine of the whole system. So all the other modules work together with the Library module directly or indirectly.
@@ -84,7 +84,7 @@ Based on the fact, that this module contains a lot of different files and progra
 
 **Structure of the DD2AML.Lib**
 
-First of all, this part of the program can be found under [Dd2Aml.Lib](TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/). This folder contains all the necessary information to convert and log the process of converting a DD-file into the corresponding AML file.
+First of all, this part of the program can be found under [Dd2Aml.Lib](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib). This folder contains all the necessary information to convert and log the process of converting a DD-file into the corresponding AML file.
 
 Below the important folders and files are listed:
 
@@ -120,7 +120,9 @@ Below the ruleset for IODD and CSP+ will be explained as well as the models that
 
 
 # 7. Module Test
-This Module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. They will be tested together with the “Converter” module that contains the logic for the conversion process.
+This Library module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. Therefore, no Unit Tests or any other tests are possible for this module.
+
+The system tests that cover the whole functionality of this program contain tests to guarantee the correct function of this module as well. The system test plan provides more information about these tests.
 
 # 8. Summary
 The Library module is the most important and powerful module of all. It fulfills a lot of tasks and contains the ruleset for all the conversions.
