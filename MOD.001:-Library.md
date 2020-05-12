@@ -40,18 +40,18 @@ The Module Documentation (MOD) describes the architecture, the interfaces and th
 This Module is the most important module because it contains the logic for converting the input file to an AML file. It also includes the AML Packer that generates an AMLX with the AML file and all its dependencies. This module contains the submodules “Converter” and “AML Packager” both described in an additional module documentation.
 
 So from the users perspective, the module is supposed to:
-1.	Contain the important functionalities to convert a DD file and package it to the AMLX
-2.	Provide the logging interface for the conversion
-3.	Contain the necessary data about the DD-file formats and the AML formats in both CAEX Versions
-4.	Contain the ruleset used for the conversion
-5.	Provide a stand-alone library for developers
+1. Contain the important functionalities to convert a DD file and package it to the AMLX
+2. Provide the logging interface for the conversion
+3.Contain the necessary data about the DD-file formats and the AML formats in both CAEX Versions
+4. Contain the ruleset used for the conversion
+5. Provide a stand-alone library for developers
 
 The Library module can be used as a stand-alone library. This means that this module can be separated from the rest of the project and it will work on its own. The purpose is that developers can implement the library in their own projects.
 
 ## 3.2. Requirements
 The Library implements the requirements LF50 and part of LF80.
 
-The LF50 requirement states the Library shall be used as a stand-alone library for developers. So, it needs to start the conversion and return either the generated AML as string or all dependencies within the AMLX package. Therefore the needed components (“Converter” and AML Packager”) must be coordinated and the output files shall be provided to the user. But most of all the library must contain the conversion rules.
+The LF50 requirement states the Library shall be used as a stand-alone library for developers. So, it needs to start the conversion and return either the generated AML as string or all dependencies within the AMLX package. Therefore the needed components (“Converter” and AML Packager”) must be co-ordinated and the output files shall be provided to the user. But most of all the library must contain the conversion rules.
 
 According to LF80 the system should include error handling. The Library shall give details about problems in  form of helpful error messages both to the user and any other developers working with this software.
 
@@ -82,9 +82,9 @@ Some questions remain open:
 # 5. Design
 Based on the fact, that this module contains a lot of different files and program code, it is important to understand the file structure and coherences of the DD2AML.Lib folder.
 
-Structure of the DD2AML.Lib
+**Structure of the DD2AML.Lib**
 
-First of all, this part of the program can be found under TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/. This folder contains all the necessary information to convert and log the process of converting a DD-file into the corresponding AML file.
+First of all, this part of the program can be found under [Dd2Aml.Lib](TINF18C_Team_3_DD2AML-Converter/SOURCE/src/DD2Aml.Lib/). This folder contains all the necessary information to convert and log the process of converting a DD-file into the corresponding AML file.
 
 Below the important folders and files are listed:
 
@@ -112,6 +112,12 @@ However, this module contains the ruleset for the conversion and the description
 So these rules must be appropriate and cover all the possible tags that a DD-file can include. For this it is very important to have correct and all the possible information about the given device description formats IODD and CSP+. Furthermore it is necessary to develop these rules very carefully and test their correctness most accurately.
 
 # 6. Implementation
+The implementation of the two modules “Converter” and “AML Packager” is described in sperate module documentations. These will contain the AMLPackager.cs, the Converter.cs and the Util.cs. 
+
+All conversion rules can be found in the folder [Dd2Aml.Lib/AML2](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib/Aml2) for CAEX 2.15 or in the folder [Dd2Aml.Lib/AML3](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/tree/master/SOURCE/src/Dd2Aml.Lib/Aml3) for CAEX 3.0.
+
+Below the ruleset for IODD and CSP+ will be explained as well as the models that represent a valid IODD and CSP+ file.
+
 
 # 7. Module Test
 This Module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. They will be tested together with the “Converter” module that contains the logic for the conversion process.
