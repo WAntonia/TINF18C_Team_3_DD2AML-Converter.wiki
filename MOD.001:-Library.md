@@ -13,7 +13,7 @@
 - [8. Summary](#8-summary)
 - [9. Appendix](#9-appendix)
   * [9.1. References](#91-references)
-  * [9.2. Code](#93-code)
+  * [9.2. Code](#92-code)
 
 # 1. Scope
 The Module Documentation (MOD) describes the architecture, the interfaces and the main features of the module. It also describes the module/component test including the results. It can also serve as a programming or integration manual for the module. If there are some risks related to the module itself, they shall be noted and commented within this document.
