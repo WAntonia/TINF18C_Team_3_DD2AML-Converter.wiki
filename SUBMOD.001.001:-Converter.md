@@ -10,8 +10,6 @@
   * [5.1. Risks](#51-risks)
 - [6. Implementation](#6-implementation)
 - [7. Module Test](#7-module-test)
-  * [7.1. Component Testplan](#71-component-testplan)
-  * [7.2. Component Testreport](#72-component-testreport)
 - [8. Summary](#8-summary)
 - [9. Appendix](#9-appendix)
   * [9.1. References](#91-references)
@@ -53,7 +51,7 @@ So from the users perspective, the module is supposed to:
 4. Return the AML as string or AMLX package
 
 ## 3.2. Requirements
-The Converter implements the requirements LF10, LF20 and LF30.
+The Converter implements the requirements LF10, LF20 and LF30, as well as a part of LF100.
 
 The LF10 requirement describes the necessity to check if the file is one of the listed formats and recognize it as one of them. So before the conversion to AML can start, the imported file format must be verified.
 
@@ -62,8 +60,12 @@ According to the LF020 requirement the module should handle the file validation.
 The LF30 describes the conversion of the specified file. The converter is designed to convert the indicated DD-file to AML. Therefore it works with the specified rules that are different for each of the formats GSD, IODD and CSP+.
 Two public methods provide the external systems with the generated information.
 
+The LF100 requires the implementation of the conversion into the two AML/CAEX versions 2.15 and 3.0.  The user decides the version, either CAEX V2.15 or CAEX V3.0. So, the library must guarantee the right header for the generated AML file corresponding to the given DD-file.
+
 ## 3.3. Module Context
-The Converter is the most important part of the system because it is responsible for the conversion of the given DD-fil. It is part of the “Library”, so naturally it works together with the “AML Packager”. After converting the original DD-file into the corresponding AML file, it is passed to the “AML Packager” that generates the AMLX package.
+The Converter is the most important part of the system because it is responsible for the conversion of the given DD-file. It is part of the “Library”, so naturally it works together with the “AML Packager” and the “Library”. 
+The Converter calls the “Library” to receive the appropriate ruleset for the conversion.
+After converting the original DD-file into the corresponding AML file, it is passed to the “AML Packag-er” that generates the AMLX package.
 The trigger to start the conversion is given from either the Command Line Interface or the Graphical User Interface.
 
 ![Komponentendiagramm_Converter](https://user-images.githubusercontent.com/50714940/80139620-05b4f780-85a7-11ea-8a28-e562f1da2ca6.jpg)
@@ -71,29 +73,65 @@ The trigger to start the conversion is given from either the Command Line Interf
 # 4. Analysis
 The first step is the file format analysis where the Converter needs to check if the given file is one of the listed formats.
 
-The next step is the file validation. This raises a few problems: The file does not only be a valid XML file, but confirm the exact specification (IODD or CSP+).
+The next step is the file validation. This raises a few problems: The file does not only be a valid XML file, but confirm the exact specification (IODD or CSP+). Therefore an exact description about the structure of the given formats must be available.
 
-The main task is the correct translation of the CSP+ and IODD files into corresponding AML elements. This is a major challenge, especially when the formats contain different information to translate. So the main issue is to establish fitting rules to accomplish a corresponding AML.
+The main task is the correct translation of the CSP+ and IODD files into corresponding AML elements. This is a major challenge, especially when the formats contain different information to translate. So the main issue is to establish fitting rules to accomplish a corresponding AML. However the ruleset is described in the module “Library”.
 
-Some questions remain open:
-- How flexible is the ruleset?
-- Is the ruleset easily extendable?
-- Can all of the provided information in the given DD-file converted to AML?
-
+Additionally, the Converter has the task to choose the correct ruleset regarding the CAEX Version the user wants.
 
 # 5. Design
+This module is designed to convert a given DD-file to a corresponding AML file.
+Therefore, it shall have a basic set-up that is composed of five different steps of the conversion process.
+
+In order to start the conversion process either the GUI or the CLI must trigger it. Therefore, they call the “Convert” function of this Converter module.
+
+After triggering the translation the call structure is as follows: Convert -> Handle -> Translate -> TranslateSubProporties -> SetAttributes.
+
+All these steps are functions that will be implemented in the converter and util classes.
+
 ## 5.1. Risks
-This module is the most important part of the entire system, so the risk is the most important to be handled. If the conversion fails, the main purpose of the software is in danger.
-So when the conversion is not able to complete, the user needs the most accurate message possible to adjust to the problem.
-The rules included in the converter are the most complex part of the program, so we as devel-opers of them, need to be very careful while we develop and test them. The only method to guarantee the functionality of the Converter is to test it very carefully and extensively.
+This module is the most important part of the entire system, so handling its risk is extremely important. If the conversion fails, the main purpose of the software is in danger.
+So when the conversion is not able to complete, the user needs a very accurate message, so he or she can adjust to the problem.
+The rules included in the Library module are the most complex part of the program. The only method to guarantee the functionality of the Converter is to test it very carefully and extensively while programming it.
 
 # 6. Implementation
+To handle the five steps of the conversion described in the chapter above the Converter is composed of two different classes:
+* Converter.cs
+* Util.cs
+
+The converter class contains the main part of the conversion logic and the util class as a helper class. It is created to maintain clarity and comprehensibility.
+
+In the following, some of the most important functions are described:
+
+The converter class contains these functions:
+* **Convert() ** <br>
+This function manages the process of the conversion and start the actual conversion of the DD-file.
+There are two of these convert functions: 
+* * The first one is responsible for the conversion to a corresponding AML which con-tents will be stored in a string.
+* * One is responsible for the conversion to an AML package. Therefore it delivers it a list of all the resources that belong to the given DD-file to the AML Packager and start the process of packaging the AMLX.
+Both of these convert function must distinguish between the conversion to the AML CAEX Version 2.15 and CAEX Version 3.0.
+* **StartConversion() ** <br>
+This function starts the file validation if the users activated the “strict mode” and picks the correct translation table for the input file.
+* **Handle()** <br>
+The main purpose of the handle function is to start the actual conversion. It iterates over the DD properties and searches for the appropriate translation rule. To convert the property it calls translate function. The conversion of the whole DD-file is a recursive process.
+* **Translate()** <br>
+This function translates the specified xml element with the given translation rule to AML syntax.
+
+The second class of the Converter module is the util class that contributes to the conversion process with its functions as well:
+* **CheckGsdFileForCorrectness()** <br>
+This function is responsible for the file validation. Therefore, it searches the correct xsd file that contains the specification of the DD file formats and compares it with the given DD-file.
+* **GetOutputFileName()** <br>
+Its duty is to find the correct file name for the conversion to an AML string. In order to do that it searches the input file name for the name and saves it as AML at the input file’s location. 
 
 # 7. Module Test
-## 7.1. Component Testplan
-## 7.2. Component Testreport
+The Converter module contains the logic to convert a given DD-file to AML. Tests of this module aren’t possible without the ruleset that is part of the Library module. Therefore, no Unit Tests or any other tests are possible for this module.
+
+The system tests that cover the whole functionality of this program contain tests to guarantee the correct function of this module as well. The system test plan provides more information about these tests.
 
 # 8. Summary
+The Converter module is a very important part of the program because it is managing the conversion process. It is also a complex module because the translation is fulfilled in many individual steps. Natu-rally, the code for this module isn’t that easy to understand. However, the individual steps are also a strength of this module. Every function is designed to fulfill only one task and therefore can be used again. 
+
+Another advantage is the extensibility of the Library module to other problems related to conversion from XML based files to AML. When the ruleset of the library is extended for example for the conversion of other XML based file types like ESI, SDDML, EDS, PB-GSD or XDD, the converter will provide the logic for the conversion process. The adjustment of the process is thereby minimal.
 
 # 9. Appendix
 ## 9.1. References
