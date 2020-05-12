@@ -13,9 +13,8 @@
 - [8. Summary](#8-summary)
 - [9. Appendix](#9-appendix)
   * [9.1. References](#91-references)
-  * [9.2. Interface Definitions](#92-interface-definitions)
-  * [9.3. Code](#93-code)
-  * [9.4. Module Test Cases](#94-module-test-cases)
+  * [9.2. Code](#92-code)
+  * [9.3. Module Test Cases](#93-system-test-cases)
 
 # 1. Scope
 The Module Documentation (MOD) describes the architecture, the interfaces and the main features of the module. It also describes the module/component test including the results. It can also serve as a programming or integration manual for the module. If there are some risks related to the module itself, they shall be noted and commented within this document. 
@@ -104,13 +103,13 @@ The converter class contains the main part of the conversion logic and the util 
 In the following, some of the most important functions are described:
 
 The converter class contains these functions:
-* **Convert() ** <br>
+* **Convert()** <br>
 This function manages the process of the conversion and start the actual conversion of the DD-file.
 There are two of these convert functions: 
-* * The first one is responsible for the conversion to a corresponding AML which con-tents will be stored in a string.
-* * One is responsible for the conversion to an AML package. Therefore it delivers it a list of all the resources that belong to the given DD-file to the AML Packager and start the process of packaging the AMLX.
+  * The first one is responsible for the conversion to a corresponding AML which con-tents will be stored in a string.
+  * One is responsible for the conversion to an AML package. Therefore it delivers it a list of all the resources that belong to the given DD-file to the AML Packager and start the process of packaging the AMLX.
 Both of these convert function must distinguish between the conversion to the AML CAEX Version 2.15 and CAEX Version 3.0.
-* **StartConversion() ** <br>
+* **StartConversion()** <br>
 This function starts the file validation if the users activated the “strict mode” and picks the correct translation table for the input file.
 * **Handle()** <br>
 The main purpose of the handle function is to start the actual conversion. It iterates over the DD properties and searches for the appropriate translation rule. To convert the property it calls translate function. The conversion of the whole DD-file is a recursive process.
@@ -135,10 +134,17 @@ Another advantage is the extensibility of the Library module to other problems r
 
 # 9. Appendix
 ## 9.1. References
-## 9.2. Interface Definitions
-## 9.3. Code
-## 9.4. Module Test Cases
-### 9.4.1 \<TC-001-001\> (File Validation with valid input file)
+1. [SRS](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/System-Requirements-Specification)
+2. [STP](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestplan)
+3. [STR](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/wiki/Systemtestreport)
+
+## 9.2. Code
+The source code for this module can be found:
+* [Converter.cs](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Lib/Converter.cs)
+* [Util.cs](https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter/blob/master/SOURCE/src/Dd2Aml.Lib/Util.cs )
+
+## 9.3. System Test Cases
+### 9.3.1 \<TC-001-001\> (File Validation with valid input file)
 |**Testcase ID:**| TC-001-001 |
 |--|--|
 |**Testcase Name:** | File Validation with valid input file |
@@ -158,7 +164,7 @@ Another advantage is the extensibility of the Library module to other problems r
 |:-:|-|:-:|:-:|:-:|
 |1|Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|valid|given|given|
 
-### 9.4.2 \<TC-001-002\> (File Validation with invalid input file)
+### 9.3.2 \<TC-001-002\> (File Validation with invalid input file)
 |**Testcase ID:**| TC-001-002 |
 |--|--|
 |**Testcase Name:** | File Validation with invalid input file |
