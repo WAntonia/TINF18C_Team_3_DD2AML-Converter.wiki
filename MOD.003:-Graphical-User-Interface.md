@@ -160,7 +160,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |**Testcase ID:**| TC-003-001 |
 |--|--|
 |**Testcase Name:** | GUI Input field verification |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** | Run converter via a graphical user interface with an empty Input field. The test ensures that a conversion is not possible without an input file.|
 
 **Test Steps:**
@@ -173,7 +173,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |**Testcase ID:**| TC-003-002 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via file explorer |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** |The test verifies that only the permitted file formats can be selected as input via file explorer. Permitted file formats: .xml and .cspp. |
 
 **Test Steps:**
@@ -187,7 +187,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |**Testcase ID:**| TC-003-003 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via drag and drop |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** |The test verifies that only the permitted file formats can be selected as input via drag and drop. Permitted file formats: .xml and .cspp|
 
 **Test Steps:**
@@ -200,7 +200,7 @@ Source code can be found [“SOURCE/src/Dd2Aml.Gui“](https://github.com/WAnton
 |**Testcase ID:**| TC-003-004 |
 |--|--|
 |**Testcase Name:** | GUI Output file path generation |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** |The test verifies whether an output file is automatically suggested for a given input. This output file should no longer have the file format of the input file in its name.|
 
 **Test Steps:**
