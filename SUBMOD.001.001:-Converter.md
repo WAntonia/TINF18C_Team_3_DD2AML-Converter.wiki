@@ -148,14 +148,14 @@ The source code for this module can be found:
 |**Testcase ID:**| TC-001-001 |
 |--|--|
 |**Testcase Name:** | File Validation with valid input file |
-|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50|
+|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50, LF100|
 |**Description:** | The test case verifies that it recognizes if a valid file has been selected. |
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The validation is executed successfully, and the conversion is completed correctly without error message.|
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2|The validation is executed successfully, and the conversion is completed correctly without error message.|
 |3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.|
 |4|Find the log message that shows that the file was successfully deserialized. It can be found at the beginning of the log file.| The log message  “DD file was deserialized correctly.” should be found approximately in the fourth line of the log.|
 
@@ -168,14 +168,14 @@ The source code for this module can be found:
 |**Testcase ID:**| TC-001-002 |
 |--|--|
 |**Testcase Name:** | File Validation with invalid input file |
-|**Req.-ID:**|LF20, LF80|
+|**Req.-ID:**|LF20, LF80, LF100|
 |**Description:** | The test case verifies that errors are detected during the validation of the input file and a corresponding error message is displayed with a description of the error and line details in the log. |
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is aborted after the failed validation.|
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2|The conversion is aborted after the failed validation.|
 |3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.|
 |4|Look at the first error message in the logs.| The error message can be found approximately in the 5th line. Detailed information about the error, as well as line details are given.|
 
