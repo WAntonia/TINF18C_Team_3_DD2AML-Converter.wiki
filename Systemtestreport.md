@@ -54,15 +54,15 @@ The following equipment must be available for testing:
 |**Testcase ID:**| TC-001-001 |
 |--|--|
 |**Testcase Name:** | File Validation with valid input file |
-|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50|
+|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50, LF100|
 |**Test Setup:** | The Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml is used as test file.|
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml|The validation is executed successfully, and the conversion is completed correctly without error message.|The conversion is completed successfully and the AMLX file can be opened. |
-|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\ AppData\Local\DD2AML\ Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.|After navigating to the CLI log folder, the latest log can be opened. |
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2|The validation is executed successfully, and the conversion is completed correctly without error message.|The conversion is completed successfully and the AMLX file can be opened. |
+|3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\ AppData\Local\DD2AML\ Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.| After navigating to the CLI log folder, the latest log can be opened. |
 |4|Find the log message that shows that the file was successfully deserialized. It can be found at the beginning of the log file.| The log message  “DD file was deserialized correctly.” should be found approximately in the fourth line of the log.| An INFO log message with the text "DD file was deserialized correctly." could be found in the 5th line.|
 
 **Tester:** Antonia Wermerskirch
@@ -76,14 +76,14 @@ The following equipment must be available for testing:
 |**Testcase ID:**| TC-001-001 |
 |--|--|
 |**Testcase Name:** | File Validation with valid input file |
-|**Req.-ID:**| LF20, LF80|
+|**Req.-ID:**| LF20, LF80, LF100|
 |**Test Setup:** | The BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml is used as test file.|
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is aborted after the failed validation.|The conversion is terminated with an error message. |
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2|The conversion is aborted after the failed validation.|The conversion is terminated with an error message. |
 |3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\ AppData\Local\DD2AML\ Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.| After navigating to the CLI log folder, the latest log can be opened.|
 |4|Look at the first error message in the logs.| The error message can be found approximately in the 5th line. Detailed information about the error, as well as line details are given.| The error message was found in the 5th line. In the test case it contains the following: The 'Feature' start tag on line 31 position 8 does not match the end tag of 'Features'. Line 33, position 9.|
 
@@ -124,7 +124,7 @@ The following equipment must be available for testing:
 |**Step**|**Action**|**Expected result**|**Actual result**|
 |:-:|-|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|The output file will be saved in the input directory without further inquiry. If an output file with the same name already exists, the system will first ask whether it is allowed to overwrite it.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2|The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|The output file will be saved in the input directory without further inquiry. If an output file with the same name already exists, the system will first ask whether it is allowed to overwrite it.|
 
 **Tester:** Antonia Wermerskirch
 
@@ -138,7 +138,7 @@ The following equipment must be available for testing:
 |**Testcase ID:**| TC-003-001 |
 |--|--|
 |**Testcase Name:** | GUI Input field verification |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Test Setup:** | The DD2AML software should be downloaded and ready to run the setup for installation.|
 
 **Test Steps:**
@@ -156,7 +156,7 @@ The following equipment must be available for testing:
 |**Testcase ID:**| TC-003-002 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via file explorer |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Test Setup:** | The DD2AML software should be downloaded and ready to run the setup for installation.|
 
 **Test Steps:**
@@ -175,7 +175,7 @@ The following equipment must be available for testing:
 |**Testcase ID:**| TC-003-003 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via drag and drop |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Test Setup:** | The DD2AML software should be downloaded and ready to run the setup for installation.|
 
 **Test Steps:**
@@ -193,7 +193,7 @@ The following equipment must be available for testing:
 |**Testcase ID:**| TC-003-004 |
 |--|--|
 |**Testcase Name:** | GUI Output file path generation |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Test Setup:** | The DD2AML software should be downloaded and ready to run the setup for installation. Example files from GSD, IODD and CSP+ must be available.|
 
 **Test Steps:**
