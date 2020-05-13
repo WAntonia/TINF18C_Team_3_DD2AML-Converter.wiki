@@ -187,10 +187,10 @@ The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
 
 **In AML:**
 ```
-5.	<CAEXFile.SystemUnitClassLib>
-6.	  <SystemUnitClassLib CAEXObject.Name="ComponentSystemUnitClassLib">
-7.	  </SystemUnitClassLib>
-8.	</CAEXFile.SystemUnitClassLib>
+1.	<CAEXFile.SystemUnitClassLib>
+2.	  <SystemUnitClassLib CAEXObject.Name="ComponentSystemUnitClassLib">
+3.	  </SystemUnitClassLib>
+4.	</CAEXFile.SystemUnitClassLib>
 ```
 
 ### 8.1.3. DeviceIdentity
@@ -253,22 +253,22 @@ It is translated into AML by the following substitution.
 
 **In AML:**
 ```
-2.	<InternalElement CAEXObject.Name="ManufacturerIcon" CAEXObject.ID="GUID">
-3.	  <SystemUnitClassType.SupportedRoleClass>
-4.	    <Support-edRoleClass SupportedRoleClass.RefRoleClassPath="AutomationMLComponentStandardRCL/ManufacturerIcon" />
-5.	  </SystemUnitClassType.SupportedRoleClass>
-6.	
-7.	  <SystemUnitClassType.ExternalInterface>
-8.	    <ExternalInter-face CAEXObject.Name="ExternalDataConnector" CAEXObject.ID="GUID" ExternalInterface.RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector">
-9.	      <ExternalInterface.Attribute>
-10.	        <Attrib-ute CAEXObject.Name="refURI" Attribute.AttributeDataType="xs:anyURI">
-11.	          <Attribute.Value> Balluff-logo.png </Attribute.Value>
-12.	        </Attribute>
-13.	      </ExternalInterface.Attribute>
-14.	    </ExternalInterface>
-15.	
-16.	  </SystemUnitClassType.ExternalInterface>
-17.	</InternalElement>
+1.	<InternalElement CAEXObject.Name="ManufacturerIcon" CAEXObject.ID="GUID">
+2.	  <SystemUnitClassType.SupportedRoleClass>
+3.	    <Support-edRoleClass SupportedRoleClass.RefRoleClassPath="AutomationMLComponentStandardRCL/ManufacturerIcon" />
+4.	  </SystemUnitClassType.SupportedRoleClass>
+5.	
+6.	  <SystemUnitClassType.ExternalInterface>
+7.	    <ExternalInter-face CAEXObject.Name="ExternalDataConnector" CAEXObject.ID="GUID" ExternalInterface.RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector">
+8.	      <ExternalInterface.Attribute>
+9.	        <Attrib-ute CAEXObject.Name="refURI" Attribute.AttributeDataType="xs:anyURI">
+10.	          <Attribute.Value> Balluff-logo.png </Attribute.Value>
+11.	        </Attribute>
+12.	      </ExternalInterface.Attribute>
+13.	    </ExternalInterface>
+14.	
+15.	  </SystemUnitClassType.ExternalInterface>
+16.	</InternalElement>
 ```
 
 ### 8.1.5. DeviceVariantCollection
