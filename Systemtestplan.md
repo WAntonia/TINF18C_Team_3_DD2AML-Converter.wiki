@@ -56,7 +56,9 @@ This table shows the test coverage between functionality and test suites or test
 |LF50: File conversion library| - Converts a file to an AML string <br>  - Converts a file to an AMLX package| B <br> A |TS-001: Conversion Library|
 |LF60: File conversion command line| Conversion using a CLI | A | TS-002: CLI|
 |LF70: File conversion GUI|Conversion using a GUI | B | TS-003: GUI |
+|LF90: Installation Wizard | Installation Wizard for the GUI| B | TS-001: Conversion Library|
 |LF80: Error handling| Provides understandable error messages to the user| B |TS-001: Conversion Library |
+|LF100: CAEX Version| Verifies the CAEX Version to be used for the conversion | A | TS-001: Conversion Library|
 # 5. Test Preparation Strategy
 The creation of tests will be application case-based. Three main application cases can be identified, the conversion library, the CLI, and the GUI.
 
@@ -108,14 +110,14 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Testcase ID:**| TC-001-001 |
 |--|--|
 |**Testcase Name:** | File Validation with valid input file |
-|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50|
+|**Req.-ID:**| LF20, LF10, LF30, LF40, LF50, LF100|
 |**Description:** | The test case verifies that it recognizes if a valid file has been selected. |
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The validation is executed successfully, and the conversion is completed correctly without error message.|
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2 |The validation is executed successfully, and the conversion is completed correctly without error message.|
 |3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.|
 |4|Find the log message that shows that the file was successfully deserialized. It can be found at the beginning of the log file.| The log message  “DD file was deserialized correctly.” should be found approximately in the fourth line of the log.|
 
@@ -128,14 +130,14 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Testcase ID:**| TC-001-002 |
 |--|--|
 |**Testcase Name:** | File Validation with invalid input file |
-|**Req.-ID:**|LF20, LF80|
+|**Req.-ID:**|LF20, LF80, LF100|
 |**Description:** | The test case verifies that errors are detected during the validation of the input file and a corresponding error message is displayed with a description of the error and line details in the log. |
 
 **Test Steps:**
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is aborted after the failed validation.|
+|2|Select a valid input file for the validation, for example: dd2aml –input /filePathTo/BrokenBalluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2 |The conversion is aborted after the failed validation.|
 |3|Then open the logs of the CLI. These can be found under: C:\Users\USERNAME\AppData\Local\DD2AML\Logs\CLI |After replacing the USERNAME tag with the real username, the CLI folder with all logs opens. The most recent log is opened.|
 |4|Look at the first error message in the logs.| The error message can be found approximately in the 5th line. Detailed information about the error, as well as line details are given.|
 
@@ -176,7 +178,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Step**|**Action**|**Expected result**|
 |:-:|-|-|
 |1|Install the DD2AML tool and open the CLI by typing cmd in the windows search.| The DD2AML tool is installed on the system. The CLI is open.|
-|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml |The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
+|2|Run the DD2AML CLI with valid input flag, for example: dd2aml –input /filePathTo/Balluff-BNI_IOL_355_S02_Z013-20170315-IODD1.1.xml -v 2|The conversion is executed successfully. Since no output path is given, the output file is saved in the file path of the input file.|
 
 **Testdata: TD-002-002**
 |**Dataset**|**File**|**Validation**|Permission Input|Permission Output|
@@ -190,7 +192,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Testcase ID:**| TC-003-001 |
 |--|--|
 |**Testcase Name:** | GUI Input field verification |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** | Run converter via a graphical user interface with an empty Input field. The test case ensures that a conversion is not possible without an input file.|
 
 **Test Steps:**
@@ -203,7 +205,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Testcase ID:**| TC-003-002 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via file explorer |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** |The test case verifies that only the permitted file formats can be selected as input via file explorer. Permitted file formats: .xml and .cspp. |
 
 **Test Steps:**
@@ -217,7 +219,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Testcase ID:**| TC-003-003 |
 |--|--|
 |**Testcase Name:** | GUI Input file selection via drag and drop |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** |The test case verifies that only the permitted file formats can be selected as input via drag and drop. Permitted file formats: .xml and .cspp|
 
 **Test Steps:**
@@ -230,7 +232,7 @@ No budget is needed for the tests, as they are all performed by hand.
 |**Testcase ID:**| TC-003-004 |
 |--|--|
 |**Testcase Name:** | GUI Output file path generation |
-|**Req.-ID:**| LF70|
+|**Req.-ID:**| LF70, LF90|
 |**Description:** |The test case verifies whether an output file is automatically suggested for a given input. This output file should no longer have the file format of the input file in its name.|
 
 **Test Steps:**
