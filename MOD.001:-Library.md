@@ -122,7 +122,7 @@ Below the ruleset for IODD and CSP+ will be explained as well as the models that
 
 ### 8.1.1 ProfileHeader
 
-The IODD <ProfileHeader> contains fixed information to identity the IODD as IODD
+The IODD \<ProfileHeader\> contains fixed information to identity the IODD as IODD
 
 **In IODD:**
 ```
@@ -139,7 +139,7 @@ The IODD <ProfileHeader> contains fixed information to identity the IODD as IODD
 11.	  </ISO15745Reference>
 12.	</ProfileHeader>
 ```
-Instead of storing the IODD information there, the element is replaced by an <AdditionalInfor-mation> element, which contains data about the converter, which was used to create the AML file. When converting to AML, the profile header is differentiated between CAEX 2.15 and CAEX 3.0.
+Instead of storing the IODD information there, the element is replaced by an \<AdditionalInfor-mation\> element, which contains data about the converter, which was used to create the AML file. When converting to AML, the profile header is differentiated between CAEX 2.15 and CAEX 3.0.
 
 **In AML (CAEX 2.15):**
 ```
@@ -174,7 +174,7 @@ Instead of storing the IODD information there, the element is replaced by an <Ad
 ```
 
 ### 8.1.2. ProfileBody
-The part <ProfileBody> contains the description of identity and functionality of the device.
+The part \<ProfileBody\> contains the description of identity and functionality of the device.
 
 **In IODD:**
 ```
@@ -184,6 +184,7 @@ The part <ProfileBody> contains the description of identity and functionality of
 4.	</ProfileBody>
 ```
 The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
+
 **In AML:**
 ```
 5.	<CAEXFile.SystemUnitClassLib>
@@ -193,7 +194,8 @@ The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
 ```
 
 ### 8.1.3. DeviceIdentity
-<DeviceIdentity> contains all information about the vendor. For example, VendorName, VendorId and VendorLogo.
+
+\<DeviceIdentity\> contains all information about the vendor. For example, VendorName, VendorId and VendorLogo.
 
 **In IODD:**
 ```
@@ -241,7 +243,7 @@ The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
 ```
 
 ### 8.1.4. VendorLogo
-<VendorLogo> contains the name of the vendor logo file. 
+\<VendorLogo\> contains the name of the vendor logo file. 
 
 **In IODD:**
 ```
@@ -267,6 +269,73 @@ It is translated into AML by the following substitution.
 16.	  </SystemUnitClassType.ExternalInterface>
 17.	</InternalElement>
 ```
+
+### 8.1.5. DeviceVariantCollection
+Within the \<DeviceIdentity\> element there is a \<DeviceVariantCollection\> element. The element contains device information like name, description and device symbol.
+
+**In IODD:**
+```
+1.	<DeviceVariantCollection>
+2.	<DeviceVariant productId = "BNI00CL" deviceSymbol = "Balluff-BNI_IOL_355_S02_Z013-pic.png" deviceIcon = "Balluff-BNI_IOL_355_S02_Z013-icon.png">
+3.	<Name textId = "TI_Device1_Name"/>
+4.	<Description textId = "TD_Device1_Desc"/>
+5.	</DeviceVariant>
+6.	</DeviceVariantCollection>
+```
+
+**In AML:**
+```
+1.	<InternalElement CAEXObject.Name="DeviceVariantCollection" CAEXObject.ID="GUID">
+2.	<InternalElement CAEXObject.Name="BNI IOL-355-02-Z013" CAEXObject.ID="GUID">
+3.	
+4.	  <SystemUnitClassType.SupportedRoleClass>
+5.	    <SupportedRoleClass SupportedRoleClass.RefRoleClassPath="DD2AML.Lib/"/>
+6.	  </SystemUnitClassType.SupportedRoleClass>
+7.	
+8.	  <SystemUnitClassType.Attribute>
+9.	    <Attribute CAEXObject.Name="productId" Attribute.AttributeDataType="xs:string">
+10.	      <Attribute.Value>BNI00CL</Attribute.Value>
+11.	    </Attribute>
+12.	    <Attrib-ute CAEXObject.Name="Description" Attribute.AttributeDataType="xs:string">
+13.	      <Attribute.Value> Sensor- / Aktorhub mit galvanischer Trennung </Attribute.Value>
+14.	    </Attribute>
+15.	  </SystemUnitClassType.Attribute>
+16.	
+17.	  <SystemUnitClassType.InternalElement>
+18.	    <InternalElement CAEXObject.Name="deviceSymbol" CAEXObject.ID="GUID">
+19.	      <InternalEle-ment.RoleRequirements InternalElement.RoleRequirements.RefBaseRoleClassPath="AutomationMLComponentStandardRCL/ComponentPicture"/>
+20.	
+21.	      <SystemUnitClassType.ExternalInterface>
+22.	        <ExternalInter-face CAEXObject.Name="ExternalDataReference" CAEXObject.ID="GUID" ExternalInterface.RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector">
+23.	          <ExternalInterface.Attribute>
+24.	            <Attrib-ute CAEXObject.Name="refURI" Attribute.AttributeDataType="xs:anyURI">
+25.	              <Attribute.Value> Balluff-BNI_IOL_355_S02_Z013-pic.png </Attribute.Value>
+26.	            </Attribute>
+27.	          </ExternalInterface.Attribute>
+28.	        </ExternalInterface>
+29.	      </SystemUnitClassType.ExternalInterface>
+30.	    </InternalElement>
+31.	
+32.	    <InternalElement CAEXObject.Name="deviceIcon" CAEXObject.ID="GUID">
+33.	      <InternalEle-ment.RoleRequirements InternalElement.RoleRequirements.RefBaseRoleClassPath="AutomationMLComponentStandardRCL/ComponentIcon"/>
+34.	
+35.	      <SystemUnitClassType.ExternalInterface>
+36.	        <ExternalInter-face CAEXObject.Name="ExternalDataReference" CAEXObject.ID="GUID" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector">
+37.	          <ExternalInterface.Attribute>
+38.	            <Attrib-ute CAEXObject.Name="refURI" Attribute.AttributeDataType="xs:anyURI">
+39.	              <Attribute.Value> Balluff-BNI_IOL_355_S02_Z013-icon.png </Attribute.Value>
+40.	            </Attribute>
+41.	          </ExternalInterface.Attribute>
+42.	        </ExternalInterface>
+43.	      </SystemUnitClassType.ExternalInterface>
+44.	    </InternalElement>
+45.	  </SystemUnitClassType.InternalElement>
+46.	</InternalElement>
+47.	
+48.	</InternalElement>
+```
+
+
 
 # 7. Module Test
 This Library module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. Therefore, no Unit Tests or any other tests are possible for this module.
