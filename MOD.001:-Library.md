@@ -118,6 +118,27 @@ All conversion rules can be found in the folder [Dd2Aml.Lib/AML2](https://github
 
 Below the ruleset for IODD and CSP+ will be explained as well as the models that represent a valid IODD and CSP+ file.
 
+## 8.1 IODD
+
+### 8.1.1 ProfileHeader
+
+The IODD <ProfileHeader> contains fixed information to identity the IODD as IODD
+
+**In IODD:**
+```
+1.	<ProfileHeader>
+2.	  <ProfileIdentification>IO Device Profile</ProfileIdentification>
+3.	  <ProfileRevision>1.1</ProfileRevision>
+4.	  <ProfileName>Device Profile for IO Devices</ProfileName>
+5.	  <ProfileSource>IO-Link Consortium</ProfileSource>
+6.	  <ProfileClassID>Device</ProfileClassID>
+7.	  <ISO15745Reference>
+8.	    <ISO15745Part>1</ISO15745Part>
+9.	    <ISO15745Edition>1</ISO15745Edition>
+10.	    <ProfileTechnology>IODD</ProfileTechnology>
+11.	  </ISO15745Reference>
+12.	</ProfileHeader>
+```
 
 # 7. Module Test
 This Library module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. Therefore, no Unit Tests or any other tests are possible for this module.
