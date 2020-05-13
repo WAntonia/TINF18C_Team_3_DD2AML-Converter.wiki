@@ -250,6 +250,7 @@ The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
 1.	<VendorLogo name = "Balluff-logo.png"/>
 ```
 It is translated into AML by the following substitution.
+
 **In AML:**
 ```
 2.	<InternalElement CAEXObject.Name="ManufacturerIcon" CAEXObject.ID="GUID">
