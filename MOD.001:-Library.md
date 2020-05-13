@@ -173,7 +173,7 @@ Instead of storing the IODD information there, the element is replaced by an <Ad
 13.	</AdditionalInformation>
 ```
 
-###8.1.2. ProfileBody
+### 8.1.2. ProfileBody
 The part <ProfileBody> contains the description of identity and functionality of the device.
 
 **In IODD:**
@@ -192,7 +192,7 @@ The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
 8.	</CAEXFile.SystemUnitClassLib>
 ```
 
-###8.1.3. DeviceIdentity
+### 8.1.3. DeviceIdentity
 <DeviceIdentity> contains all information about the vendor. For example, VendorName, VendorId and VendorLogo.
 
 **In IODD:**
@@ -240,7 +240,7 @@ The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
 25.	</InternalElement>
 ```
 
-###8.1.4. VendorLogo
+### 8.1.4. VendorLogo
 <VendorLogo> contains the name of the vendor logo file. 
 
 **In IODD:**
