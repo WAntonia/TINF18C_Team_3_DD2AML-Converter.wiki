@@ -139,6 +139,134 @@ The IODD <ProfileHeader> contains fixed information to identity the IODD as IODD
 11.	  </ISO15745Reference>
 12.	</ProfileHeader>
 ```
+Instead of storing the IODD information there, the element is replaced by an <AdditionalInfor-mation> element, which contains data about the converter, which was used to create the AML file. When converting to AML, the profile header is differentiated between CAEX 2.15 and CAEX 3.0.
+
+**In AML (CAEX 2.15):**
+```
+1.	<AdditionalInformation>
+2.	  <WriterHeader>
+3.	  <WriterName>DHBW Stuttgart TINF18C</WriterName>
+4.	  <WriterID>D331B5B6-C3FA-4D3C-8F6D-93F6F0215EF4</WriterID>
+5.	  <WriterVendor>DD2AML TINF18C</WriterVendor>
+6.	  <WriterVersion>1.0.0</WriterVersion>
+7.	  <WriterRelease>1.0.0</WriterRelease>
+8.	  <LastWritingDateTime></LastWritingDateTime>
+9.	  <WriterProjectTitle>DD2AML Converter</WriterProjectTitle>
+10.	  <WriterProjectID>DD2AML Converter</WriterProjectID>
+11.	  </WriterHeader>
+12.	</AdditionalInformation>
+```
+**In AML (CAEX 3.0):**
+```
+1.	<AdditionalInformation>
+2.	  <SuperiorStandardVersion>AutomationML 2.1</SuperiorStandardVersion>
+3.	  <SourceDocumentInformation 
+4.	    OriginName="DHBW Stuttgart TINF18C" 
+5.	    OriginID="Test"
+6.	    OriginVendor="DD2AML TINF18C"
+7.	    OriginVendorURL="https://github.com/WAntonia/TINF18C_Team_3_DD2AML-Converter"
+8.	    OriginVersion="1.0.0"
+9.	    OriginRelease="1.0.0"
+10.	    OriginProjectTitle="DD2AML Converter"
+11.	    OriginProjectID="DD2AML Converter">
+12.	  </SourceDocumentInformation>
+13.	</AdditionalInformation>
+```
+
+###8.1.2. ProfileBody
+The part <ProfileBody> contains the description of identity and functionality of the device.
+
+**In IODD:**
+```
+1.	<ProfileBody>
+2.	      …
+3.	      …
+4.	</ProfileBody>
+```
+The <ProfileBody> translates in the AML Root file to <SystemUnitClassLib>:
+**In AML:**
+```
+5.	<CAEXFile.SystemUnitClassLib>
+6.	  <SystemUnitClassLib CAEXObject.Name="ComponentSystemUnitClassLib">
+7.	  </SystemUnitClassLib>
+8.	</CAEXFile.SystemUnitClassLib>
+```
+
+###8.1.3. DeviceIdentity
+<DeviceIdentity> contains all information about the vendor. For example, VendorName, VendorId and VendorLogo.
+
+**In IODD:**
+```
+1.	<DeviceIdentity vendorId = "888" vendorName ="Balluff" deviceId = "329494">
+2.	  <VendorText textId = "TI_VendorText"/>
+3.	  <VendorUrl textId = "TI_VendorUrl"/>
+4.	  <VendorLogo name = "Balluff-logo.png"/>
+5.	  <DeviceName textId = "TI_DeviceName"/>
+6.	  <DeviceFamily textId = "TI_DeviceFamily"/>
+7.	  <DeviceVariantCollection>
+8.	    <DeviceVariant productId = "BNI00CL" deviceSymbol = "Balluff-BNI_IOL_355_S02_Z013-pic.png" deviceIcon = "Balluff-BNI_IOL_355_S02_Z013-icon.png">
+9.	      <Name textId = "TI_Device1_Name"/>
+10.	      <Description textId = "TD_Device1_Desc"/>
+11.	    </DeviceVariant>
+12.	  </DeviceVariantCollection>
+13.	</DeviceIdentity>
+```
+**In AML:**
+```
+1.	<InternalElement CAEXObject.Name="DeviceIdentity" CAEXObject.ID="GUID">
+2.	  <SystemUnitClassType.Attribute>
+3.	    <Attribute CAEXObject.Name="VendorId" Attribute.AttributeDataType="xs:integer">
+4.	      <Attribute.Value>888</Attribute.Value>
+5.	    </Attribute>
+6.	    <Attrib-ute CAEXObject.Name="VendorName" Attribute.AttributeDataType="xs:string">
+7.	      <Attribute.Value>Balluff</Attribute.Value>
+8.	    </Attribute>
+9.	    <Attribute CAEXObject.Name="DeviceId" Attribute.AttributeDataType="xs:integer">
+10.	      <Attribute.Value>329494</Attribute.Value>
+11.	    </Attribute>
+12.	    <Attrib-ute CAEXObject.Name="VendorText" Attribute.AttributeDataType="xs:string">
+13.	      <Attribute.Value>innovating automation</Attribute.Value>
+14.	    </Attribute>
+15.	    <Attribute CAEXObject.Name="VendorUrl" Attribute.AttributeDataType="xs:anyURI">
+16.	      <Attribute.Value>http://www.balluff.com/</Attribute.Value>
+17.	    </Attribute>
+18.	    <Attrib-ute CAEXObject.Name="DeviceFamily" Attribute.AttributeDataType="xs:string">
+19.	      <Attribute.Value>BNI - Sensor/Actor hub metal</Attribute.Value>
+20.	    </Attribute>
+21.	    <Attrib-ute CAEXObject.Name="DeviceName" Attribute.AttributeDataType="xs:string">
+22.	      <Attribute.Value>BNI IOL-355-S02-Z013</Attribute.Value>
+23.	    </Attribute>
+24.	  </SystemUnitClassType.Attribute>
+25.	</InternalElement>
+```
+
+###8.1.4. VendorLogo
+<VendorLogo> contains the name of the vendor logo file. 
+
+**In IODD:**
+```
+1.	<VendorLogo name = "Balluff-logo.png"/>
+```
+It is translated into AML by the following substitution.
+**In AML:**
+```
+2.	<InternalElement CAEXObject.Name="ManufacturerIcon" CAEXObject.ID="GUID">
+3.	  <SystemUnitClassType.SupportedRoleClass>
+4.	    <Support-edRoleClass SupportedRoleClass.RefRoleClassPath="AutomationMLComponentStandardRCL/ManufacturerIcon" />
+5.	  </SystemUnitClassType.SupportedRoleClass>
+6.	
+7.	  <SystemUnitClassType.ExternalInterface>
+8.	    <ExternalInter-face CAEXObject.Name="ExternalDataConnector" CAEXObject.ID="GUID" ExternalInterface.RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector">
+9.	      <ExternalInterface.Attribute>
+10.	        <Attrib-ute CAEXObject.Name="refURI" Attribute.AttributeDataType="xs:anyURI">
+11.	          <Attribute.Value> Balluff-logo.png </Attribute.Value>
+12.	        </Attribute>
+13.	      </ExternalInterface.Attribute>
+14.	    </ExternalInterface>
+15.	
+16.	  </SystemUnitClassType.ExternalInterface>
+17.	</InternalElement>
+```
 
 # 7. Module Test
 This Library module contains the rules for the conversion to AML. These can’t be tested without any additional code for the actual conversion process. Therefore, no Unit Tests or any other tests are possible for this module.
