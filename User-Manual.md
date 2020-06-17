@@ -84,7 +84,7 @@ There are also a view different parameters that can be set to influence certain 
 | Parameter | Description and value range |
 |-----------|-----------------------------|
 | -i, --input ‘file’ _(required)_ | The path to the DD-file you want to convert. <br> For example: _‘C:\Users\User\Documents\example-IODD1.1.xml’_ |
-| -o, --output ‘file’_(optional)_ | Set the path of the output directory. Default is the input path of the given DD-file. The path must end with the name of the AMLX pack-age, for example:_‘C:\Users\User\Documents\example_package.amlx’_ |
+| -o, --output ‘file’_(optional)_ | Set the path of the output directory. Default is the input path of the given DD-file. The path must end with the name of the AMLX package, for example:_‘C:\Users\User\Documents\example_package.amlx’_ |
 | -s, --string _(optional)_ | Set the output type to a string instead of storing a file. |
 | -n, --novalidate _(optional)_ | Do not validate the input DD-file. |
 | -v, --version _(optional)_ | Decide the AML CAEX Version. Choose either Version 2.15 or Version 3.0. Users need to enter either 2 (for Version 2.15) or 3 (for Version 3.0). The default value is CAEX Version 2.15. |
